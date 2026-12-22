@@ -142,6 +142,50 @@
 .legacy-album-group .badge-card .tiny{line-height:1.35}
 @media(max-width:450px){.legacy-album-group{padding:10px}.legacy-album-group .badges{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.legacy-album-group .badge-card{padding:9px 4px}.legacy-album-group .badge-card strong{font-size:13px}}
 
+
+/* 2026-12-22: focused, phone-friendly single-step quiz. */
+.quiz-context{border:1px solid #e9ebf5;border-radius:16px;overflow:hidden;background:#f4f6fb;min-width:0}
+.quiz-context summary{padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;color:#5145a8;touch-action:manipulation}
+.quiz-context .material{border:0;border-top:1px solid #e9ebf5;border-radius:0}
+.quiz-context .material.eng{background:#f2f7f4}
+.quiz-context[open] summary{border-bottom:0}
+@media(max-width:760px){
+  .quiz-mode{scroll-padding-top:58px;scroll-padding-bottom:94px}
+  .quiz-mode .topbar{height:48px}
+  .quiz-mode .top-inner{padding:0 10px}
+  .quiz-mode .brand .moon{width:29px;height:29px;font-size:16px}
+  .quiz-mode .wrap{padding:9px 10px calc(98px + env(safe-area-inset-bottom,0px))}
+  .quiz-mode .nav,.quiz-mode .foot{display:none}
+  .quiz-mode .quiz-head{gap:8px;margin-bottom:7px}
+  .quiz-mode .quiz-head .back{padding:7px 10px;min-height:36px}
+  .quiz-mode .quiz-head .track{height:8px}
+  .quiz-mode .quiz-head strong{font-size:12px}
+  .quiz-mode .quiz-meta{margin-bottom:8px!important;gap:6px;flex-wrap:nowrap;align-items:flex-start}
+  .quiz-mode .quiz-meta>div{min-width:0;flex:1}
+  .quiz-mode .quiz-meta .tiny{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+  .quiz-mode .quiz-meta .pill{font-size:11px;padding:3px 7px;line-height:1.5}
+  .quiz-mode .quiz-meta>.pill{flex:none}
+  .quiz-mode .quiz-stage{padding:11px;border-radius:16px}
+  .quiz-mode .quiz-stage.split{gap:9px}
+  .quiz-mode .quiz-context summary{min-height:38px;padding:8px 10px}
+  .quiz-mode .quiz-context .material{padding:9px 10px;line-height:1.55;font-size:15px;max-height:180px;max-height:min(29dvh,210px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .quiz-mode .quiz-context .diagram{max-height:220px}
+  .quiz-mode .question-heading{font-size:19px;line-height:1.42;margin:5px 0 11px}
+  .quiz-mode .options{gap:7px}
+  .quiz-mode .opt{padding:8px 10px;min-height:47px;font-size:16px;line-height:1.35;gap:8px}
+  .quiz-mode .opt .letter{min-width:27px;height:27px}
+  .quiz-mode .opt>span:last-child{min-width:0;overflow-wrap:anywhere}
+  .quiz-mode .field input,.quiz-mode .field textarea{padding:10px 12px;font-size:17px}
+  .quiz-mode .field textarea{min-height:92px}
+  .quiz-mode .scratch{padding:6px 9px;margin-top:6px}
+  .quiz-mode .scratch .back{padding:5px 8px}
+  .quiz-mode .question-area>.quiz-actions{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;padding:9px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:#fff;border-top:1px solid var(--edge);box-shadow:0 -5px 20px #24274c15;gap:9px;flex-wrap:nowrap}
+  .quiz-mode .question-area>.quiz-actions .primary{min-width:0;flex:2;min-height:45px;box-shadow:none}
+  .quiz-mode .question-area>.quiz-actions .plain{flex:1;min-height:45px;white-space:nowrap}
+  .quiz-mode .feedback{margin-top:11px;padding:12px;scroll-margin:58px 0 88px}
+  .quiz-mode .source{margin-top:9px}
+  .quiz-mode .toast{bottom:calc(81px + env(safe-area-inset-bottom,0px))}
+}
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner">
@@ -200,7 +244,7 @@ function art(icon,c=0,locked=false,shape='round'){return legacyMedal(LEGACY_ICON
 function legacyAlbum(rows){const awardLabels=Object.fromEntries(rows.map(([id,name])=>[LEGACY_AWARDS[id],{id,name}]));return LEGACY_BADGES.series.map(g=>'<section class="legacy-album-group" data-series="'+esc(g.id)+'"><h3>'+esc(g.name)+'</h3><div class="badges">'+LEGACY_BADGES.badges.filter(b=>b.series===g.id).map(b=>{let a=awardLabels[b.id],earned=a&&state.awards[a.id];return '<div class="badge-card">'+legacyMedal(b.id,!!a&&!earned)+'<strong>'+esc(b.name)+'</strong><span class="tiny">'+(a?esc(a.name)+' · '+(earned?'已解锁':'未解锁'):'原版图鉴')+'</span></div>'}).join('')+'</div></section>').join('')}
 
 function nav(){let labels=[['home','🏠','首页'],['math','📐','数学'],['english','🔤','英语'],['errors','📒','错题'],['treasure','💎','宝箱'],['report','📊','学习报告']];NAV.innerHTML=labels.map(([id,ico,label])=>'<button data-action="'+id+'" class="'+(screen===id?'active':'')+'">'+ico+' '+label+'</button>').join('')}
-function render(){stopTimer();nav();updateStats();if(screen==='home')home();if(screen==='math'||screen==='english')levels(screen);if(screen==='quiz')quiz();if(screen==='summary')summary();if(screen==='errors')errors();if(screen==='treasure')treasure();if(screen==='report')report();if(screen==='teacher')teacher();if(screen==='match')renderMatch()}
+function render(){stopTimer();document.body.classList.toggle('quiz-mode',screen==='quiz');nav();updateStats();if(screen==='home')home();if(screen==='math'||screen==='english')levels(screen);if(screen==='quiz')quiz();if(screen==='summary')summary();if(screen==='errors')errors();if(screen==='treasure')treasure();if(screen==='report')report();if(screen==='teacher')teacher();if(screen==='match')renderMatch()}
 function go(s){if(screen==='quiz'&&session&&!session.finished)saveResume();screen=s;filter='all';render();window.scrollTo({top:0,behavior:'auto'})}
 function sign(){let k=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});if(state.signed[k]){toast('今天已经签到啦！');return}state.signed[k]=true;state.points+=2;state.earned+=2;award('first-sign','初次登岛');persist();render();toast('签到成功，获得 2 星星！')}
 function home(){let r=[...ranks].reverse().find(x=>state.earned>=x[2]);let next=ranks[ranks.indexOf(r)+1];let isSigned=state.signed[new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'})];let d=DAYS[day];A.innerHTML=
@@ -216,14 +260,14 @@ function start(ids,label,opts={}){ids=[...new Set(ids)].filter(x=>byId[x]);if(!i
 function saveResume(){if(session&&!session.finished){state.resume={...session,showScratch:false};persist()}}
 function resume(){if(!state.resume)return;session=state.resume;screen='quiz';render();window.scrollTo(0,0)}
 function current(){return stepMap[session.queue[session.index]]}
-function questionInput(s){let draft=session.draft||{};if(s.mode==='choice'){let opts=s.opts||[];return '<div class="options">'+opts.map((v,i)=>'<button class="opt '+(session.selected===v?'selected ':'')+(session.submitted&&equal(v,s.expected,'text')?'correct ':'')+(session.submitted&&session.selected===v&&!equal(v,s.expected,'text')?'wrong':'')+'" data-action="choose" data-opt="'+esc(v)+'" '+(session.submitted?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(v)+'</span></button>').join('')+'</div>'}
+function questionInput(s){let draft=session.draft||{};if(s.mode==='choice'){let opts=s.opts||[];return '<div class="options">'+opts.map((v,i)=>'<button class="opt '+(session.selected===v?'selected ':'')+(session.submitted&&equal(v,s.expected,'text')?'correct ':'')+(session.submitted&&session.selected===v&&!equal(v,s.expected,'text')?'wrong':'')+'" data-action="choose" data-opt="'+esc(v)+'" '+(session.submitted?'disabled':'')+' aria-pressed="'+(session.selected===v?'true':'false')+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(v)+'</span></button>').join('')+'</div>'}
 if(s.mode==='fields'){return '<div class="fields">'+s.fields.map((f,i)=>'<div class="field"><label for="f'+i+'">'+esc(f.label)+'</label><input id="f'+i+'" data-field="'+i+'" value="'+esc(draft[i]||'')+'" placeholder="'+(f.mode==='expr'?'例：2x+3':f.mode==='num'?'填写数值':'填写答案')+'" autocomplete="off" '+(session.submitted?'readonly':'')+'></div>').join('')+'</div>'}
 let wide=s.mode==='review'||s.mode==='sentence';return '<div class="field"><label for="answer">'+(s.mode==='num'?'填写数值'+(s.unit?'（'+esc(s.unit)+'）':''):s.mode==='review'?'写出完整答案（教师复核）':s.mode==='sentence'?'写出改正后的完整句子':'填写答案')+'</label>'+(wide?'<textarea id="answer" data-field="0" placeholder="请先独立完成…" '+(session.submitted?'readonly':'')+'>'+esc(draft[0]||'')+'</textarea>':'<input id="answer" data-field="0" value="'+esc(draft[0]||'')+'" placeholder="'+(s.mode==='num'?'如 12.5':'在这里输入答案')+'" autocomplete="off" '+(session.submitted?'readonly':'')+'>')+'</div>'}
-function quiz(){if(!session){go('home');return}let {q,s}=current();let stepNo=q.steps.findIndex(x=>x.id===s.id)+1;let timed=session.opts.timed&&!session.submitted;let context=q.context||q.diagram;let mode=s.mode==='review'?'主观作答':s.mode==='choice'?'选择题':s.mode==='fields'?'多空填答':'填答题';let r=session.records[s.id],last=stepNo===q.steps.length;let isMath=q.sub==='math';let source=esc(q.source);
-A.innerHTML='<div class="quiz-head"><button class="back" data-action="exitquiz">‹ 返回</button>'+bar(pct(session.index,session.queue.length))+'<strong>'+(session.index+1)+' / '+session.queue.length+'</strong>'+(timed?'<span id="clock" class="timer">⏳ 15s</span>':'')+'</div><div class="flexline" style="margin-bottom:12px"><div><span class="pill">'+esc(session.label)+'</span> <span class="tiny">'+source+(q.difficulty?' · '+esc(q.difficulty):'')+'</span></div><span class="pill">'+mode+(q.steps.length>1?' · 第'+stepNo+'/'+q.steps.length+'步':'')+'</span></div><div class="quiz-stage '+(context?'split':'')+'">'+(context?'<div><div class="material '+(isMath?'':'eng')+'">'+(q.title?'<strong>'+esc(q.title)+'</strong><br>':'')+esc(q.context)+(q.diagram?'<img class="diagram" src="'+q.diagram+'" alt="该题原资料的几何示意图">':'')+'</div>'+(isMath?'<div class="scratch"><div class="flexline"><strong>📝 草稿区</strong><button class="back" data-action="scratch">'+(session.showScratch?'收起':'展开')+'</button></div><div id="scratchbox" '+(session.showScratch?'':'hidden')+'><canvas id="draw" width="800" height="300"></canvas><div class="flexline"><button class="plain" data-action="clearcanvas">清空画布</button><span class="tiny">可以画线段图或列式</span></div><textarea id="working" placeholder="记录列式与计算过程">'+esc(session.working||'')+'</textarea></div></div>':'')+'</div>':'')+'<div class="question-area">'+(!context&&q.title?'<h3>'+esc(q.title)+'</h3>':'')+'<div class="question-heading">'+esc(s.prompt)+'</div>'+questionInput(s)+
+function quiz(){if(!session){go('home');return}stopTimer();let {q,s}=current();let previousMaterial=A.querySelector('.quiz-context');let sameMaterial=previousMaterial?.dataset.question===q.id;let materialOpen=!sameMaterial||previousMaterial.open;let materialScroll=sameMaterial?(previousMaterial.querySelector('.material')?.scrollTop||0):0;let stepNo=q.steps.findIndex(x=>x.id===s.id)+1;let timed=session.opts.timed&&!session.submitted;let context=q.context||q.diagram;let mode=s.mode==='review'?'主观作答':s.mode==='choice'?'选择题':s.mode==='fields'?'多空填答':'填答题';let r=session.records[s.id],last=stepNo===q.steps.length;let isMath=q.sub==='math';let source=esc(q.source);
+A.innerHTML='<div class="quiz-head"><button class="back" data-action="exitquiz">‹ 返回</button>'+bar(pct(session.index,session.queue.length))+'<strong>'+(session.index+1)+' / '+session.queue.length+'</strong>'+(timed?'<span id="clock" class="timer">⏳ 15s</span>':'')+'</div><div class="flexline quiz-meta" style="margin-bottom:12px"><div><span class="pill">'+esc(session.label)+'</span> <span class="tiny">'+source+(q.difficulty?' · '+esc(q.difficulty):'')+'</span></div><span class="pill">'+mode+(q.steps.length>1?' · 第'+stepNo+'/'+q.steps.length+'步':'')+'</span></div><div class="quiz-stage '+(context?'split':'')+'">'+(context?'<div><details class="quiz-context" data-question="'+esc(q.id)+'" '+(materialOpen?'open':'')+'><summary>'+(isMath?'题目条件 / 图示':'阅读材料')+' · 点击展开或收起</summary><div class="material '+(isMath?'':'eng')+'">'+(q.title?'<strong>'+esc(q.title)+'</strong><br>':'')+esc(q.context)+(q.diagram?'<img class="diagram" src="'+q.diagram+'" alt="该题原资料的几何示意图">':'')+'</div></details>'+(isMath?'<div class="scratch"><div class="flexline"><strong>📝 草稿区</strong><button class="back" data-action="scratch">'+(session.showScratch?'收起':'展开')+'</button></div><div id="scratchbox" '+(session.showScratch?'':'hidden')+'><canvas id="draw" width="800" height="300"></canvas><div class="flexline"><button class="plain" data-action="clearcanvas">清空画布</button><span class="tiny">可以画线段图或列式</span></div><textarea id="working" placeholder="记录列式与计算过程">'+esc(session.working||'')+'</textarea></div></div>':'')+'</div>':'')+'<div class="question-area">'+(!context&&q.title?'<h3>'+esc(q.title)+'</h3>':'')+'<div class="question-heading">'+esc(s.prompt)+'</div>'+questionInput(s)+
 (session.submitted?feedback(q,s,r,last):'')+
 '<div class="quiz-actions">'+(!session.submitted?'<button class="plain" data-action="skip">暂时跳过</button><button class="primary" data-action="submit">提交答案</button>':'<button class="primary" data-action="next">'+(session.index===session.queue.length-1?'查看成绩':'下一步')+'</button>')+'</div><div class="source">'+(isMath?'读题 → 找条件 → 画图 → 列式 → 计算 → 检查':'先独立作答，再查看解析')+'</div></div></div>';
-if(session.showScratch)setupCanvas();if(timed)startClock();
+if(materialScroll){let material=A.querySelector('.quiz-context .material');if(material)material.scrollTop=materialScroll}if(session.showScratch)setupCanvas();if(timed)startClock();
 }
 function feedback(q,s,r,last){if(!r)return '';let cls=r.status==='correct'?'correct':r.status==='pending'?'pending':'wrong';let label=r.status==='correct'?'✓ 回答正确！':r.status==='pending'?'已保存 · 等待老师复核':r.status==='skipped'?'已跳过，稍后回练':'再想一想，这一步需要订正';let info=r.status==='pending'?'<p>你的答案已经保存到学习报告，开放性答案由老师判断。</p>':'<p>参考答案：'+esc(s.answer)+'</p>';
 if(q.sub==='english'&&r.status!=='pending')info+='<p>'+esc(q.explain)+'</p>';
@@ -252,7 +296,7 @@ else if(s.mode==='choice'){answer=session.selected||'';if(!answer){toast('请先
 else if(s.mode==='fields'){let vals=s.fields.map((f,i)=>String(d[i]||'').trim());if(vals.some(v=>!v)){toast('请填写每一个空');return}let results=s.fields.map((f,i)=>({label:f.label,correct:equal(vals[i],f.answer,f.mode,[],f.label.match(/（([^）]+)）$/)?.[1]||''),given:vals[i],expected:f.answer}));extra.fields=results;answer=results.map(x=>x.label+'：'+x.given).join('；');status=results.every(r=>r.correct)?'correct':'wrong'}
 else {answer=String(d[0]||'').trim();if(!answer){toast('请先填写答案');return}status=s.mode==='review'?'pending':equal(answer,s.expected,s.mode,s.alternatives||[],s.unit||'')?'correct':'wrong'}
 if(q.sub==='math'&&session.working)extra.working=session.working;if(q.sub==='math'&&session.sketch)extra.sketch=session.sketch;
-let record=logAttempt(q,s,status,answer,extra);session.records[s.id]=record;session.submitted=true;session.endAt=null;saveResume();stopTimer();quiz()}
+let record=logAttempt(q,s,status,answer,extra);session.records[s.id]=record;session.submitted=true;session.endAt=null;saveResume();stopTimer();quiz();if(window.matchMedia('(max-width:760px)').matches)requestAnimationFrame(()=>{let f=A.querySelector('.feedback'),a=A.querySelector('.question-area>.quiz-actions');if(!f||!a)return;let r=f.getBoundingClientRect(),top=56,bottom=a.getBoundingClientRect().top-10;if(r.top<top||r.bottom>bottom){let delta=r.height>bottom-top?r.top-top:r.top<top?r.top-top:r.bottom-bottom;window.scrollBy(0,delta)}})}
 function next(){session.index++;session.draft={};session.selected=null;session.submitted=false;session.working='';session.sketch=null;session.endAt=null;session.showScratch=false;if(session.index>=session.queue.length){finish();return}saveResume();quiz();window.scrollTo(0,0)}
 function finish(){session.finished=true;state.resume=null;const opts=session.opts;let rr=Object.values(session.records);let correct=rr.filter(r=>r.status==='correct').length;let complete=rr.length===session.queue.length;if(complete&&correct===rr.length){award('session-'+(opts.daily!==undefined?'day'+opts.daily+'-'+session.sub:opts.level!==undefined?session.sub+'-'+opts.level:session.label),'满星 '+session.label,1)}
 if(opts.daily!==undefined&&opts.daily<DAYS.length&&dayDone(opts.daily,'math')&&dayDone(opts.daily,'english'))award('day'+opts.daily,'第'+(opts.daily+1)+'天全勤',1);
@@ -290,7 +334,7 @@ case'day':day=+el.dataset.i;home();break;case'sign':sign();break;
 case'start-day':startDay(el.dataset.sub);break;case'level':setLevel(el.dataset.sub,+el.dataset.i);break;
 case'all':{let ids=all(el.dataset.sub),u=ids.filter(id=>mastery([id])<100);start(shuffle(u.length?u:ids).slice(0,8),'随机练习',{sub:el.dataset.sub});break}
 case'resume':resume();break;case'exitquiz':saveResume();go(session.sub==='math'?'math':'english');break;
-case'choose':if(!session.submitted){session.selected=el.dataset.opt;saveResume();quiz()}break;
+case'choose':if(!session.submitted){session.selected=el.dataset.opt;saveResume();A.querySelectorAll('[data-action="choose"]').forEach(b=>{let selected=b.dataset.opt===session.selected;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))})}break;
 case'submit':submit();break;case'skip':submit(true);break;case'next':next();break;
 case'scratch':session.showScratch=!session.showScratch;quiz();break;case'clearcanvas':{let c=$('#draw');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);session.sketch=null;saveResume();break}
 case'filter':filter=el.dataset.value;render();break;
