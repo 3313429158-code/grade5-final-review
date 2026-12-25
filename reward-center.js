@@ -2,7 +2,7 @@
 const REWARD_VERSION=2, STAR_RATE=20;
 const REWARD_MILESTONES=[10,20,35,60,100];
 const LEGACY_EXTRA_GOALS={'berry-shortcake':{metric:'reading',goal:20,label:'英语阅读答对 20 道不同题'},'coral-seahorse':{metric:'english',goal:70,label:'英语累计答对 70 道不同题'}};
-let rewardRevision=0,rewardConflict=false,rewardDialog=null,teacherUntil=0,teacherFailed=0,teacherLockedUntil=0;
+let rewardRevision=0,rewardConflict=false,rewardDialog=null,teacherUntil=0,teacherFailed=0,teacherLockedUntil=0,teacherTarget='reward-manager';
 function rewardToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function rewardId(){return typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
 function goodInt(x){return Number.isSafeInteger(x)&&x>=0}
@@ -203,15 +203,16 @@ function settleRealReward(id,approve){
  })){closeDialog();render();toast(approve?'已确认领取':'已取消，钻石已退回')}
 }
 function teacherStore(){try{return JSON.parse(localStorage.getItem(KEY+':teacher-v2')||'null')}catch(_){return null}}
-function teacherAccess(){if(teacherUntil>Date.now())return true;teacherUntil=0;openTeacherGate();return false}
+function teacherAccess(destination='reward-manager'){if(teacherUntil>Date.now())return true;teacherUntil=0;openTeacherGate(destination);return false}
 async function teacherDigest(pin,salt){
  const bytes=new TextEncoder().encode(salt+':'+pin),hash=await crypto.subtle.digest('SHA-256',bytes);
  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
 }
-function openTeacherGate(){
- if(teacherUntil>Date.now()){screen='reward-manager';render();window.scrollTo(0,0);return}
+function openTeacherGate(destination='reward-manager'){
+ teacherTarget=destination==='teacher'?'teacher':'reward-manager';
+ if(teacherUntil>Date.now()){screen=teacherTarget;render();window.scrollTo(0,0);return}
  const saved=teacherStore(),setup=!saved;
- showDialog('<h2>'+ (setup?'老师设置管理口令':'老师奖励管理')+'</h2><p class="muted">'+(setup?'首次请老师本人设置 6 位数字口令。仅在本浏览器保护奖励管理，不要告诉学生。':'输入老师设置的 6 位数字口令。')+'</p><div class="field spaced"><label for="rewardPin">管理口令</label><input id="rewardPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>'+(setup?'<div class="field"><label for="rewardPinCheck">再次输入口令</label><input id="rewardPinCheck" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>':'')+'<div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="teacher-unlock">'+(setup?'设置并进入':'进入管理')+'</button></div>')
+ showDialog('<h2>'+ (setup?'老师设置管理口令':(teacherTarget==='teacher'?'老师复核':'老师奖励管理'))+'</h2><p class="muted">'+(setup?'首次请老师本人设置 6 位数字口令。仅在本浏览器保护奖励管理，不要告诉学生。':'输入老师设置的 6 位数字口令。')+'</p><div class="field spaced"><label for="rewardPin">管理口令</label><input id="rewardPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>'+(setup?'<div class="field"><label for="rewardPinCheck">再次输入口令</label><input id="rewardPinCheck" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>':'')+'<div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="teacher-unlock">'+(setup?'设置并进入':'进入管理')+'</button></div>')
 }
 async function unlockRewardTeacher(){
  if(teacherLockedUntil>Date.now()){toast('口令尝试次数过多，请稍后重试');return}
@@ -225,7 +226,7 @@ async function unlockRewardTeacher(){
  if(old&&old.hash!==hash){teacherFailed++;if(teacherFailed>=5){teacherLockedUntil=Date.now()+60000;teacherFailed=0;toast('口令错误次数过多，1 分钟后再试')}else toast('口令不正确');return}teacherFailed=0;teacherLockedUntil=0;
  if(!old){if(teacherStore()){toast('口令已在其他窗口设置，请重新进入');return}localStorage.setItem(KEY+':teacher-v2',JSON.stringify({salt,hash}))}
  if(!rewardCheck())return;
- teacherUntil=Date.now()+10*60*1000;closeDialog();screen='reward-manager';render();window.scrollTo(0,0)
+ teacherUntil=Date.now()+10*60*1000;closeDialog();screen=teacherTarget;render();window.scrollTo(0,0)
  }catch(_){toast('无法设置口令，请使用支持 HTTPS 的浏览器')}finally{if(b)b.disabled=false}
 }
 function rewardManager(){
