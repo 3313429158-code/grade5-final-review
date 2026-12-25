@@ -490,7 +490,7 @@ button{transition:transform .16s,background .16s,box-shadow .16s,border-color .1
 .cat-rank-row .cat-medal.locked{filter:saturate(.65) drop-shadow(0 2px 2px #44345415);opacity:.75}
 .legacy-album-group .legacy-medal.legacy-locked{opacity:.76;filter:saturate(.74) drop-shadow(0 .04em .03em #34214a18)}
 .cat-medal.locked{filter:saturate(.65) drop-shadow(0 2px 2px #44345415);opacity:.75}
-</style></head>
+</style><link rel="stylesheet" href="space-medals.css?v=20261225-1"></head>
 <body>
 <header class="topbar"><div class="top-inner">
 <button class="brand" data-action="home"><span class="moon island-art" data-art="0" aria-hidden="true"></span><span class="brandname">梦梦的星光学习岛</span></button>
@@ -643,7 +643,7 @@ function logAttempt(q,s,status,answer,extra={}){let prev=state.log[s.id],newCorr
 if(status==='correct'){if(newCorrect){state.points+=2;state.earned+=2}if(newCorrect)state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);if(state.errors[s.id]){state.errors[s.id].active=false;state.errors[s.id].resolved=record.at}if(state.streak===5&&award('streak5','五星连胜',1))toast('五星连胜！获得 1 钻石');if(state.streak===10&&award('streak10','十连胜',1))toast('十连胜！获得 1 钻石')}
 if(status==='wrong'||status==='skipped'){state.streak=0;let err=state.errors[s.id]||{count:0};state.errors[s.id]={...err,active:true,count:err.count+1,lastAnswer:answer,at:record.at}}
 if(status==='correct'){let group=category(q.sub,q.cat);if(group.length&&mastery(group)===100)award('level-'+q.sub+'-'+q.cat,(q.sub==='math'?M:E)[q.cat]+'徽章',1);}
-let earnedRank=status==='correct'&&RANK_STEP_SETS[q.sub]?.has(s.id)?grantCatRanks(q.sub):[];persist();if(earnedRank.length)celebrateCatRank(q.sub,earnedRank);return record}
+let earnedRank=status==='correct'&&RANK_STEP_SETS[q.sub]?.has(s.id)?grantCatRanks(q.sub):[];let newSpace=status==='correct'?syncSpaceBadges():[];persist();if(earnedRank.length)celebrateCatRank(q.sub,earnedRank);else if(newSpace.length)toast('新徽章：'+newSpace.join('、'));return record}
 function submit(skip=false){if(session.submitted)return;let{q,s}=current(),answer='',status='wrong',extra={};let d=session.draft||{};
 if(skip){status='skipped';answer='（未作答）'}
 else if(s.mode==='choice'){answer=session.selected||'';if(!answer){toast('请先选一个答案');return}status=equal(answer,s.expected,'text')?'correct':'wrong'}
@@ -661,7 +661,58 @@ function activeErrors(){return Object.entries(state.errors).filter(([id,r])=>r.a
 function errorEntries(){return Object.entries(state.errors).filter(([id])=>stepMap[id])}
 function filters(names){return '<div class="filter">'+names.map(([id,n])=>'<button data-action="filter" data-value="'+id+'" class="'+(filter===id?'active':'')+'">'+n+'</button>').join('')+'</div>'}
 function errors(){let entries=errorEntries().filter(([id,r])=>filter==='all'||filter==='math'&&stepMap[id].q.sub==='math'||filter==='english'&&stepMap[id].q.sub==='english'||filter==='resolved'&&!r.active);let active=activeErrors();A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(6,'art-title')+'<div><h2>错题回练</h2><p class="muted">'+active.length+' 步待回练 · '+(errorEntries().length-active.length)+' 步已订正</p></div></div><button class="secondary" data-action="export-errors">导出错题</button></div>'+filters([['all','全部'],['math','数学'],['english','英语'],['resolved','已订正']])+(active.length?'<div class="panel flexline" style="margin-bottom:14px"><div><h3>独立重做错题</h3><p class="tiny">做对后自动移出待回练列表，不删除历史。</p></div><button class="primary" data-action="retry-errors">开始回练</button></div>':'')+(entries.length?entries.map(([id,r])=>{let{q,s}=stepMap[id];return '<div class="panel review-card"><div class="flexline"><span class="pill '+(r.active?'bad':'ok')+'">'+(r.active?'待订正':'已订正')+'</span><span class="tiny">'+esc(q.source)+' · 错'+r.count+'次</span></div><h3 class="spaced">'+esc(s.prompt)+'</h3><p class="tiny">原作答：'+esc(r.lastAnswer)+'</p><p class="tiny">错因：'+esc(r.reason||'未标注')+'</p><details><summary>查看参考答案</summary><div class="solution">'+esc(s.answer)+'\n'+esc(q.explain)+'</div></details><div class="quiz-actions"><button class="secondary" data-action="retry-one" data-id="'+esc(id)+'">重做此题</button></div></div>'}).join(''):'<div class="empty"><span class="island-art art-empty" data-art="6" aria-hidden="true"></span>还没有错题。去闯关收集星星吧！</div>')}
-function treasure(){let totalBadges=[];totalBadges.push(['first-sign','初次登岛','🌙',0],['streak5','五星连胜','⭐',3],['streak10','十连胜','☄️',5]);for(let [sub,names,icons] of [['math',M,MR],['english',E,ER]])names.forEach((n,i)=>totalBadges.push(['level-'+sub+'-'+i,n,icons[i],i]));for(let i=0;i<DAYS.length;i++)totalBadges.push(['day'+i,'第'+(i+1)+'天全勤',['🌷','🦋','🐚','🎀','🏆'][i],i]);totalBadges.push(['match5','词汇配对高手','🍎',1]);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(7,'art-title')+'<h2>我的星光宝箱</h2></div><button class="secondary" data-action="sign">'+(state.signed[new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'})]?'今日已签到':'签到领星星')+'</button></div><div class="summary-grid"><div class="metric"><strong class="art-metric">'+islandArt(9,'art-inline')+' '+state.points+'</strong><span>星星</span></div><div class="metric"><strong class="art-metric">'+islandArt(10,'art-inline')+' '+state.gems+'</strong><span>可用钻石</span></div><div class="metric"><strong>'+Object.keys(state.awards).length+'</strong><span>累计成就</span></div></div><div class="panel flexline exchange-panel"><div><h3>用星星兑换钻石</h3><p class="tiny">20 星星 = 1 钻石；星星兑换不影响学科段位。</p></div><button class="primary" data-action="gem-exchange" '+(state.points<20?'disabled':'')+'>兑换</button></div>'+rankOverview()+'<div class="heading"><h2>原版星星称号</h2><p>历史成就保留</p></div><div class="badges">'+ranks.map((r,i)=>'<div class="badge-card">'+art(r[0],i,state.earned<r[2],['round','shield','gem'][i%3])+'<strong>'+r[1]+'</strong><span class="tiny">'+r[2]+' 累计星</span></div>').join('')+'</div><div class="heading"><h2>原版徽章收藏册</h2><p>六个系列 · 35 枚原画</p></div>'+legacyAlbum(totalBadges)+'<div class="heading"><h2>兑换小奖励</h2><button class="secondary" data-action="add-reward">+ 自定义</button></div><div class="results">'+state.rewardList.map(r=>'<div class="reward"><div><h3>'+esc(r.name)+'</h3><p>'+islandArt(10,'art-inline')+' '+r.cost+'</p></div><button class="secondary" data-action="redeem" data-id="'+esc(r.id)+'" '+(state.gems<r.cost?'disabled':'')+'>兑换</button></div>').join('')+'</div><p class="tiny spaced">兑换记录：'+(state.redemptions.length?state.redemptions.map(r=>esc(r.name)+'（'+r.cost+'钻石）').join('、'):'暂无')+'</p>'}
+
+/* Original Dec 14 space enamel collection; independent from subject ranks. */
+const SPACE_BADGES=[
+{id:'w51-moon-cat',name:'月壤探险猫',art:'cat',rule:'数学、英语各答对 5 道不同题',goal:5,metric:'both'},
+{id:'w51-letter-robot',name:'字母维修机器人',art:'robot',rule:'英语语法、改错与写作答对 15 道不同题',goal:15,metric:'writing'},
+{id:'w51-geometry',name:'几何舷窗',art:'geometry',rule:'数学图形类答对 20 道不同题',goal:20,metric:'geometry'},
+{id:'w51-tiny-sprout',name:'太空温室',art:'plant',rule:'英语累计答对 40 道不同题',goal:40,metric:'english'},
+{id:'w51-moon-base',name:'月面基地',art:'station',rule:'数学、英语各答对 50 道不同题',goal:50,metric:'both'},
+{id:'w51-celestial-ticket',name:'星际车票',art:'ticket',cost:1},
+{id:'w51-snow-suit',name:'棉花糖航天帽',art:'helmet',cost:2},
+{id:'w51-crystal',name:'萤光矿石',art:'crystal',cost:3}];
+const spaceKey=b=>'space-badge-v1-'+b.id;
+const spaceOwned=b=>!!state.awards[spaceKey(b)];
+function spaceCounts(){
+ let math=0,english=0,writing=0,geometry=0;
+ for(const sub of ['math','english'])for(const id of RANK_STEPS[sub]){
+   if(!rankCredited(id))continue;
+   const cat=stepMap[id]?.q?.cat;
+   if(sub==='math'){math++;if([0,1,2,3,4,5,6,10,13].includes(cat))geometry++}
+   else{english++;if([3,6,7].includes(cat))writing++}
+ }
+ return {math,english,both:Math.min(math,english),writing,geometry}
+}
+function syncSpaceBadges(){
+ let old=[];try{const w=JSON.parse(localStorage.getItem('miaosang-five-day-future-2026w50-v1-rewards')||'null');if(Array.isArray(w?.owned))old=w.owned}catch(_){}
+ let counts=spaceCounts(),newly=[];
+ for(const b of SPACE_BADGES)if(!spaceOwned(b)&&(old.includes(b.id)||(!b.cost&&counts[b.metric]>=b.goal))&&award(spaceKey(b),b.name,0))newly.push(b.name);
+ return newly
+}
+function spaceAlbum(){
+ const counts=spaceCounts(),owned=SPACE_BADGES.filter(spaceOwned).length;
+ return '<section class="legacy-album-group space-album" data-series="space"><div class="space-album-head"><div><h3>太空探索</h3><p class="tiny">5 枚成就 · 3 枚钻石兑换</p></div><span class="space-collection-count">'+owned+' / '+SPACE_BADGES.length+'</span></div><div class="space-grid">'+SPACE_BADGES.map(b=>{
+ const collected=spaceOwned(b),n=b.goal?Math.min(counts[b.metric],b.goal):0;
+ const status=collected?'已收藏':b.cost?'可兑换':'待解锁';
+ let control=b.cost&&!collected?'<button class="secondary space-redeem" data-action="space-redeem" data-id="'+b.id+'" '+(state.gems<b.cost?'disabled':'')+'>'+b.cost+' 钻石兑换</button>':b.goal&&!collected?'<div class="space-progress" role="progressbar" aria-label="'+esc(b.name)+'解锁进度" aria-valuemin="0" aria-valuemax="'+b.goal+'" aria-valuenow="'+n+'"><i style="width:'+Math.round(n/b.goal*100)+'%"></i></div><span class="tiny">'+n+' / '+b.goal+'</span>':'<span class="space-owned-mark">已收入图鉴</span>';
+ return '<article class="badge-card space-card'+(collected?' collected':'')+'"><span class="space-status">'+status+'</span><span class="space-art" data-space-art="'+b.art+'" role="img" aria-label="'+esc(b.name)+'"></span><strong>'+esc(b.name)+'</strong><span class="space-rule">'+(b.cost?'兑换限定 · '+b.cost+' 钻石':esc(b.rule))+'</span>'+control+'</article>'
+ }).join('')+'</div></section>'
+}
+function confirmSpaceRedeem(id){
+ const b=SPACE_BADGES.find(x=>x.id===id&&x.cost);
+ if(!b||spaceOwned(b)||state.gems<b.cost)return;
+ showDialog('<h2>收藏 '+esc(b.name)+'？</h2><div class="space-dialog-art"><span class="space-art" data-space-art="'+b.art+'" aria-hidden="true"></span></div><p style="margin:10px 0">消耗 '+b.cost+' 钻石，永久收入徽章图鉴。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="space-redeem-confirm" data-id="'+b.id+'">确认兑换</button></div>')
+}
+function redeemSpaceBadge(id){
+ const b=SPACE_BADGES.find(x=>x.id===id&&x.cost);
+ if(!b||spaceOwned(b)||state.gems<b.cost)return;
+ if(award(spaceKey(b),b.name,0)){
+ state.gems-=b.cost;state.redemptions.push({name:b.name,cost:b.cost,at:new Date().toISOString()});persist();closeDialog();render();toast('已收藏：'+b.name)
+ }
+}
+
+function treasure(){let totalBadges=[];totalBadges.push(['first-sign','初次登岛','🌙',0],['streak5','五星连胜','⭐',3],['streak10','十连胜','☄️',5]);for(let [sub,names,icons] of [['math',M,MR],['english',E,ER]])names.forEach((n,i)=>totalBadges.push(['level-'+sub+'-'+i,n,icons[i],i]));for(let i=0;i<DAYS.length;i++)totalBadges.push(['day'+i,'第'+(i+1)+'天全勤',['🌷','🦋','🐚','🎀','🏆'][i],i]);totalBadges.push(['match5','词汇配对高手','🍎',1]);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(7,'art-title')+'<h2>我的星光宝箱</h2></div><button class="secondary" data-action="sign">'+(state.signed[new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'})]?'今日已签到':'签到领星星')+'</button></div><div class="summary-grid"><div class="metric"><strong class="art-metric">'+islandArt(9,'art-inline')+' '+state.points+'</strong><span>星星</span></div><div class="metric"><strong class="art-metric">'+islandArt(10,'art-inline')+' '+state.gems+'</strong><span>可用钻石</span></div><div class="metric"><strong>'+Object.keys(state.awards).length+'</strong><span>累计成就</span></div></div><div class="panel flexline exchange-panel"><div><h3>用星星兑换钻石</h3><p class="tiny">20 星星 = 1 钻石；星星兑换不影响学科段位。</p></div><button class="primary" data-action="gem-exchange" '+(state.points<20?'disabled':'')+'>兑换</button></div>'+rankOverview()+'<div class="heading"><h2>原版星星称号</h2><p>历史成就保留</p></div><div class="badges">'+ranks.map((r,i)=>'<div class="badge-card">'+art(r[0],i,state.earned<r[2],['round','shield','gem'][i%3])+'<strong>'+r[1]+'</strong><span class="tiny">'+r[2]+' 累计星</span></div>').join('')+'</div><div class="heading"><h2>原版徽章收藏册</h2><p>七个系列 · 43 枚原画</p></div>'+legacyAlbum(totalBadges)+spaceAlbum()+'<div class="heading"><h2>兑换小奖励</h2><button class="secondary" data-action="add-reward">+ 自定义</button></div><div class="results">'+state.rewardList.map(r=>'<div class="reward"><div><h3>'+esc(r.name)+'</h3><p>'+islandArt(10,'art-inline')+' '+r.cost+'</p></div><button class="secondary" data-action="redeem" data-id="'+esc(r.id)+'" '+(state.gems<r.cost?'disabled':'')+'>兑换</button></div>').join('')+'</div><p class="tiny spaced">兑换记录：'+(state.redemptions.length?state.redemptions.map(r=>esc(r.name)+'（'+r.cost+'钻石）').join('、'):'暂无')+'</p>'}
 function report(){let pending=Object.entries(state.log).filter(([id,r])=>r.status==='pending'&&stepMap[id]);let records=Object.entries(state.log).filter(([id])=>stepMap[id]);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(8,'art-title')+'<div><h2>学习报告</h2><p class="muted">数学与英语分别统计，选择题即时判分；旧版待复核记录仍保留</p></div></div><button class="secondary" data-action="teacher">老师复核 '+pending.length+'</button></div><div class="summary-grid">'+['math','english'].map(sub=>{let ss=stats(all(sub)),judged=ss.correct+ss.wrong;return '<div class="metric"><strong>'+pct(ss.correct,judged)+'%</strong><span>'+(sub==='math'?'数学':'英语')+' 最新判定正确率</span></div>'}).join('')+'<div class="metric"><strong>'+state.bestStreak+'</strong><span>最佳连胜</span></div></div>'+
 ['math','english'].map(sub=>{let ss=stats(all(sub)),names=sub==='math'?M:E;return '<div class="panel spaced report-panel '+(sub==='english'?'eng':'')+'"><div class="flexline"><h3 class="art-heading">'+islandArt(sub==='math'?3:4,'art-title')+rankName(sub)+'</h3><span class="tiny">'+ss.correct+'正确 · '+ss.wrong+'待重做 · '+ss.pending+'待复核</span></div>'+names.map((n,i)=>{let s=stats(category(sub,i));return '<div style="margin-top:11px"><div class="flexline"><span>'+esc(n)+'</span><span class="tiny">'+s.correct+'/'+s.total+'掌握 · '+s.pending+'待复核</span></div>'+bar(pct(s.correct,s.total))+'</div>'}).join('')+'</div>'}).join('')+
 '<div class="heading"><h2>每日任务情况</h2></div><div class="panel">'+DAYS.map((d,i)=>'<div class="flexline" style="padding:7px 0;border-bottom:1px solid #efedf8"><strong>12月'+(21+i)+'日</strong><span class="tiny">数学 '+progress(d.math)+'%　英语 '+progress(d.english)+'%</span></div>').join('')+'</div><div class="panel spaced"><h3>导出或导入学习记录</h3><p class="tagline">进度仅保存在当前浏览器；换设备前导出 JSON，老师可导入进行复核。CSV 可在 Excel 中整理题目和学生作答。</p><div class="quiz-actions"><button class="secondary" data-action="export-all">导出答题 CSV</button><button class="secondary" data-action="export-json">导出记录 JSON</button><button class="plain" data-action="import">导入记录</button></div></div><div class="heading"><h2>最近作答</h2></div><div class="results">'+(records.length?records.sort((a,b)=>b[1].at.localeCompare(a[1].at)).slice(0,15).map(([id,r])=>'<div class="resultrow"><div><strong>'+esc(stepMap[id].q.id+' '+stepMap[id].s.prompt.slice(0,53))+'</strong><p>'+esc(r.answer)+'</p></div><span class="pill '+(r.status==='correct'?'ok':r.status==='pending'?'':'bad')+'">'+(r.status==='correct'?'正确':r.status==='pending'?'待阅':'错题')+'</span></div>').join(''):'<div class="empty">尚未开始作答。</div>')+'</div>'}
@@ -696,14 +747,15 @@ case'filter':filter=el.dataset.value;render();break;
 case'retry-errors':filteredRetry();break;case'retry-one':filteredRetry(el.dataset.id);break;case'retry-session':{let ids=session.queue.filter(id=>['wrong','skipped'].includes(session.records[id]?.status));if(ids.length){filteredRetry(ids[0]);session.queue=ids;session.ids=[...new Set(ids.map(x=>stepMap[x].q.id))];saveResume();quiz()}break}
 case'export-errors':exportCSV(true);break;case'export-all':exportCSV(false);break;case'export-json':download('梦梦_学习进度.json',JSON.stringify(state,null,2),'application/json');break;
 case'import':showDialog('<h2>导入学习记录</h2><p class="tagline">选择此网页导出的 JSON。导入会替换本设备现有进度，请先导出备份。</p><input id="importfile" type="file" accept=".json" style="margin-top:14px;width:100%"><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="import-confirm">确认导入</button></div>');break;
-case'import-confirm':{let file=$('#importfile')?.files?.[0];if(!file){toast('请选择 JSON 文件');break}file.text().then(t=>{try{let v=JSON.parse(t);if(v.v!==1||!v.log||!v.errors||!Array.isArray(v.rewardList)||!Number.isFinite(v.points)||!Number.isFinite(v.gems))throw Error();state={...defaultState(),...v};state.resume=null;syncCatRanks();persist();closeDialog();go('report');toast('导入成功')}catch(_){toast('无法导入：文件不是本网页的学习记录')}});break}
+case'import-confirm':{let file=$('#importfile')?.files?.[0];if(!file){toast('请选择 JSON 文件');break}file.text().then(t=>{try{let v=JSON.parse(t);if(v.v!==1||!v.log||!v.errors||!Array.isArray(v.rewardList)||!Number.isFinite(v.points)||!Number.isFinite(v.gems))throw Error();state={...defaultState(),...v};state.resume=null;syncCatRanks();syncSpaceBadges();persist();closeDialog();go('report');toast('导入成功')}catch(_){toast('无法导入：文件不是本网页的学习记录')}});break}
 case'mark':mark(el.dataset.id,el.dataset.value);break;
 case'gem-exchange':if(state.points>=20){state.points-=20;state.gems++;persist();render();toast('兑换成功！')}break;
 case'add-reward':showDialog('<h2>自定义小奖励</h2><div class="field spaced"><label for="rewardName">奖励名称</label><input id="rewardName" maxlength="40" placeholder="例如：周末选择一部电影"></div><div class="field spaced"><label for="rewardCost">所需钻石</label><input id="rewardCost" type="number" min="1" max="100" value="3"></div><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="save-reward">保存奖励</button></div>');break;
 case'save-reward':{let n=$('#rewardName').value.trim(),c=Number($('#rewardCost').value);if(!n||!Number.isInteger(c)||c<1||c>100){toast('填写名称及 1–100 的整数钻石');break}state.rewardList.push({id:'r'+Date.now(),name:n,cost:c});persist();closeDialog();render();break}
+case'space-redeem':confirmSpaceRedeem(el.dataset.id);break;case'space-redeem-confirm':redeemSpaceBadge(el.dataset.id);break;
 case'redeem':{let r=state.rewardList.find(x=>x.id===el.dataset.id);if(!r||state.gems<r.cost)break;showDialog('<h2>确认兑换？</h2><p style="margin:12px 0">'+esc(r.name)+' · '+r.cost+' 钻石</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="confirm-redeem" data-id="'+esc(r.id)+'">确认兑换</button></div>');break}
 case'confirm-redeem':{let r=state.rewardList.find(x=>x.id===el.dataset.id);if(!r||state.gems<r.cost)break;state.gems-=r.cost;state.redemptions.push({name:r.name,cost:r.cost,at:new Date().toISOString()});persist();closeDialog();render();toast('兑换成功，记得找老师领取！');break}
 case'close':closeDialog();break;case'match-start':setMatch();break;case'tile':tile(+el.dataset.i);break;
 }});
-if(syncCatRanks())persist();updateStats();render();
+const syncedRanks=syncCatRanks(),syncedSpace=syncSpaceBadges();if(syncedRanks||syncedSpace.length)persist();updateStats();render();
 </script></body></html>
