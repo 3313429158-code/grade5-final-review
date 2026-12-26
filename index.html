@@ -543,6 +543,7 @@ button{transition:transform .16s,background .16s,box-shadow .16s,border-color .1
 .dialog>div:has(.stops){padding:14px}.round-actions>*{font-size:14px;padding:9px 11px}.round-actions{gap:6px}
 }
 @media(prefers-reduced-motion:no-preference){.round-finish .art-celebration,.beads .correct:last-child{animation:glint .45s ease-out}@keyframes glint{from{transform:translateY(6px) scale(.83)}65%{transform:translateY(-3px) scale(1.04)}to{transform:none}}}
+.reader-title{display:block;margin-bottom:7px;font-size:1.1em;color:#245b4a}
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner">
@@ -815,8 +816,8 @@ function guideDiagram(id){
  const line=(x,y,to,color='#8062b0')=>'<path d="M'+x+' '+y+'H'+to+'M'+x+' '+(y-5)+'v10M'+to+' '+(y-5)+'v10" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
  if(id==='M53')return svg('家长为一份，学生为两份再多五人',txt(28,45,'家长')+line(62,41,156)+txt(109,29,'a 人')+txt(28,100,'学生')+line(62,96,156)+line(156,96,250)+line(250,96,300,'#c27637')+txt(109,84,'a 人')+txt(203,84,'a 人')+txt(275,84,'5 人'));
  if(id==='TX001')return svg('单程分为前30千米和超出部分',line(27,31,303)+txt(165,20,'全程 52 千米')+line(27,78,186)+line(186,78,303,'#bb7131')+txt(106,66,'前 30 千米')+txt(246,66,'超出 ？千米')+txt(106,105,'共 180 元')+txt(246,105,'每千米 3.5 元'));
- if(id==='M01'||id==='M05')return svg('靠墙的一边不用围，另外三边留一处入口','<path d="M50 40H260V108H50Z" fill="#e3f3e8"/><path d="M39 36H271" stroke="#93869c" stroke-width="7"/><path d="M50 41V108H140M170 108H260V41" stroke="#437e64" stroke-width="3" fill="none"/><path d="M140 108H170" stroke="#ce8339" stroke-dasharray="3 4" stroke-width="2"/>'+txt(155,22,id==='M01'?'墙 · 12 米':'墙 · a 米')+txt(290,78,id==='M01'?'7 米':'6 米')+txt(155,128,id==='M01'?'入口 1.2 米':'入口 1 米'));
- if(id==='M27')return svg('直角梯形，左腰垂直于两底','<path d="M52 30H193L264 104H52Z" fill="#ede7fb" stroke="#74599e" stroke-width="2.5"/><path d="M52 94H62V104" fill="none" stroke="#74599e" stroke-width="2"/>'+txt(121,20,'6 米')+txt(156,124,'9 米')+txt(29,72,'4 米')+txt(251,62,'5 米'));
+ if(id==='M01')return svg('把三条边拉直，再留出入口',txt(165,21,'把需要围的三条边拉直')+line(22,62,99)+line(99,62,231,'#307c60')+line(231,62,308)+txt(61,50,'宽 7 米')+txt(165,50,'长 12 米')+txt(269,50,'宽 7 米')+line(158,82,172,'#c27637')+txt(165,108,'再减去一段入口 1.2 米'));
+ if(id==='M05')return svg('靠墙的一边不用围，另外三边留一处入口','<path d="M50 40H260V108H50Z" fill="#e3f3e8"/><path d="M39 36H271" stroke="#93869c" stroke-width="7"/><path d="M50 41V108H140M170 108H260V41" stroke="#437e64" stroke-width="3" fill="none"/><path d="M140 108H170" stroke="#ce8339" stroke-dasharray="3 4" stroke-width="2"/>'+txt(155,22,'墙 · a 米')+txt(290,78,'6 米')+txt(155,128,'入口 1 米'));
  return ''
 }
 function studyHelp(q,s){
@@ -825,12 +826,20 @@ function studyHelp(q,s){
  return '<details class="thought" '+(session.helpOpen?'open':'')+'><summary>'+islandArt(0,'guide-icon')+'想一想'+(guideDiagram(q.id)?' · 看示意图':'')+'</summary><p>'+esc(hint)+'</p>'+guideDiagram(q.id)+'</details>'
 }
 function materialText(q,s){
- const body=q.context||'',hit=session?.submitted&&clue(q,s);
- if(!hit)return esc(body);
+ let body=q.context||'';
+ if(/^E06[0-4]$/.test(q.id)){
+  const [title,...lines]=body.split('\n');
+  body=title+'\n'+lines.join(' ').replace(' Mia takes','\nMia takes').replace(' After lunch,','\nAfter lunch,').replace(' Miss Li smiles','\nMiss Li smiles')
+ }else if(/^E06[5-9]$/.test(q.id)){
+  const lines=body.split('\n');body=lines.slice(0,6).join('\n')+'\n\n'+lines.slice(6).join(' ')
+ }
+ const hit=session?.submitted&&clue(q,s);
+ const display=t=>/^E06[0-9]$/.test(q.id)?t.replace(/^([^\n]+)\n/,'<b class="reader-title">$1</b>'):t;
+ if(!hit)return display(esc(body));
  const pattern=hit.split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+');
  const found=body.match(new RegExp(pattern));
  if(!found)return esc(body);
- return esc(body.slice(0,found.index))+'<mark>'+esc(found[0])+'</mark>'+esc(body.slice(found.index+found[0].length))
+ return display(esc(body.slice(0,found.index))+'<mark>'+esc(found[0])+'</mark>'+esc(body.slice(found.index+found[0].length)))
 }
 function afterDraw(){
  let hint=A.querySelector('.thought');if(hint)hint.ontoggle=()=>{if(hint.isConnected)session.helpOpen=hint.open};
