@@ -4057,12 +4057,66 @@ return {refreshOrders,entry,open,board,action,mark,recap,inkGraph,advice,report,
 
 /* English studio – separate practice records, shared wallet and corrections */
 const Week34=(()=>{
+// Revise the existing items in place so the book, mixed tests and error review share one key.
+function reviseBooks(){
+ const revise=(id,p,why,context,idx=0)=>{
+   const q=byId[id],s=q.steps[idx];
+   if(p)s.prompt=p;
+   if(context)q.context=context;
+   if(why){s.explain=why;if(q.steps.length===1)q.explain=why;else q.explain=q.steps.map((v,j)=>(j+1)+'. '+v.explain).join('\n')}
+ };
+ revise('TE054','Today is 15 October. Our race is on 12 November. We will have it ______.','先找今天是十月，比赛在十一月，才知道该用 next month。四周是 28 天，不一定跨月，例如 10 月 1 日到 10 月 29 日还在同一个月。');
+ revise('TE055','I keep trying even when it is hard. I ______ give up when I meet a small problem.','前句说遇到困难仍然坚持，所以这里是 never give up，从不放弃。soon give up 表示很快放弃，与前文矛盾。');
+ revise('TE027','Amy and I ______ enjoy reading.（强调我们两个人都喜欢）','both 指前面这两个人都喜欢。too 表示“也”，并不表示两者都。both 放在 enjoy 前。');
+ revise('TE028','Ken is good ______ maths, but Tim is good ______ art.（按本单元表示“擅长”的固定搭配填空）','写擅长某门学科，本单元用 be good at 加学科名。good for 指对……有益，good to someone 指对某人好。');
+ revise('TE029','My friends and I help ______ with difficult homework.（表示彼此帮助）','help 后直接接 each other，指大家相互帮助。another 可以指另外一个人，表达不出互相。');
+ revise('TE033','Lucy and I are classmates. ______ often share ideas.（指前面的 Lucy 和我）','Lucy and I 中包括说话的我，转成代词要用 We。They 指别人，不包括说话者。');
+ revise('TE046','Anna practises every day ______ she wants to improve.（后半句解释原因）','为什么天天练？因为她想进步。把原因放在 because 后面，but 用来转折，before 用来说明时间。');
+ revise('TE042',null,'先拆成 is going to practise 和 practise passing the ball。going to 后的 practise 用原形，practise 后再接动作时要加 ing，不能把两个动词都写成原形。');
+ revise('TE034',null,'ask a teacher for help 是向老师求助。若补上具体困难，可以说 ask a teacher for help with maths，for 和 with 管的内容不同。');
+ revise('GXE3-1-1','Please listen ___ your friend.（听朋友说话）','这里要听朋友在说什么，用 listen to。listen for 是留神等某种声音，如 listen for the bell。');
+ revise('GXE3-2-0','I call her, ___ she doesn’t answer.（强调转折）','一般打电话希望对方接听，结果却没接。but 表达预期与结果的反差。');
+ revise('GXE3-2-1','I smile ___ she helps me.（解释我微笑的原因）','她帮助我是我笑的原因。because 后写原因，but 后面要有转折。');
+ revise('GXE3-4-0','按课本英式读音，哪个词中的 ew 和 few 发音相同？','few 和 new 中的 ew 按这里的英式读法都是 /juː/。saw 的 aw 和 now 的 ow 都不同。');
+ revise('GXE3-4-1',null,'We both want the ball 说明两人都想玩。take turns 就是你先我后，轮流使用一个球。');
+ revise('GXE3-4-2',null,'弄坏朋友的笔，第一步要道歉，用 I’m sorry。Well done 是表扬，Happy birthday 是祝福，都不符合这里的场景。');
+ revise('GXE4-2-1','The team lost. “We are going to practise after school.” What is the team’s plan?','题目问打算做什么。practise 是动作“练习”，选项 Practice 在这里是名词“训练”。A win 是希望的结果，故事没有说一定会赢。');
+ revise('GXE4-4-0',null,'rain 的 ai 和 play 的 ay 都读 /eɪ/。map 读 /mæp/，pen 读 /pen/。字母组合不同也可以同音。');
+ revise('GXE4-4-1',null,'How old 问年龄。Leo is ten 省略了 years old。800 metres 是跑步距离，不能用来回答年龄。');
+ revise('GXE4-4-2',null,'How far 问距离，答案要找带长度单位的数。at age eleven 是十一岁，400 metres 才是跑了多远。');
+ revise('BE4-5p0',null,'读书是行动，for ten minutes 说明时长，every day 说明频率。另两句只表达看法或描述书的颜色。');
+ revise('BE4-2p0',null,'My sister 指一个人，可以换成 she，所以用 is going to。不要看见 my 就用 am。');
+ revise('BE3-2p1',null,'图图发出了邀请，多多却走开了。后一个动作出乎意料，所以用 but。','课本 P29 · 先回想情节\n图图邀请多多加入游戏，多多却独自走开。');
+ revise('PX056','根据短文，只有 Leo 明确说自己擅长的科目是哪一项？','Leo 说自己擅长英语，Max 在英语上需要帮忙。两个人都喜欢阅读和骑车，画画则是 Max 的强项。');
+ revise('PX057','(3) 两人意见不同，仍应先倾听。选表示转折的词。','may have different ideas 和仍要倾听形成转折。but 对应“但仍然”。如果想表达因果，写法和语气都会不同。',null,2);
+ revise('TR009','(2) Which word shows a contrast?（突出共同点与差别的对比）','前面写 Amy 擅长音乐、我喜欢运动，后面说两人却都喜欢阅读。转折用 but。',null,1);
+ revise('PX060','I want to get better at swimming, _____ I’m going to practise every Saturday.（由目标引出行动）','前面说目标，后面说因此采取的行动，用 so。想用 because 时可以调换顺序，写 I’m going to practise every Saturday because I want to get better at swimming.');
+ revise('BE3-4p0','What makes it hard for the friends to choose one activity?','一个想出去玩，一个想待在家里读书。outside 和 inside 说明两人的计划不一样。','I want to play outside this afternoon. My friend wants to stay inside and read. We can’t agree on what to do together.');
+ revise('BE4-4p0','How far did Lily run in the school race?','How far 要找长度。ten years old 指年龄，one hundred metres 指 100 米，不能看见第一个数字就选。','Lily is ten years old. She ran one hundred metres in the school race.');
+ for(const id of ['BE3-4p0','BE4-4p0'])byId[id].sound=null;
+ sections['E3-4'].note='读一读 new 和 few，比较 ew 的发音。先读懂分歧，再找双方都能接受的建议。';
+ sections['E4-4'].note='rain 的 ai 和 day 的 ay 都读 /eɪ/。先看疑问词，再分辨年龄、距离和时间。';
+ sections['E3-2'].title='多多的猜想和事实';
+ const teach=(key,index,replacement)=>{teachEN[key][index]=replacement};
+ for(const i of ['E3-2','E3-6'])teachEN[i].forEach((v,j)=>teach(i,j,v.replaceAll('朵朵','多多').replaceAll('兔兔','图图')));
+ teach('E3-4',0,'读出两个人各自的想法，给出一个双方都能接受的办法。');
+ teach('E3-6',7,'Tom and May ___ both keen on sport, ___ they like different games.（突出差别）');
+ teach('E3-6',9,'两人作主语，用 are。共同点是都喜欢运动，不同点是喜欢的项目不一样。用 but 引出差别。');
+ teach('E4-1',7,'What is the writer’s goal?');
+ teach('E4-2',10,'把日记里的 I 换成 Ben，把 my 换成 his，保留时间和同伴。');
+ teach('E4-2',11,'Ben is going to practise with his sister on Sunday.');
+ teach('E4-4',6,'May、day 和 rain 中有相同的元音。读到数字先看单位，再区分年龄、距离和比赛时间。');
+ teach('E4-5',9,'How long 问持续多久，When 问什么时候。for ten minutes 是一段时间，before dinner 才说明什么时候。');
+ teach('E4-7',9,'Try three words today. 给出了今天能完成的小目标。This is a long list. 只是重复困难。');
+}
+reviseBooks();
+
 const groups={},bank={},lists={},notes={},texts={},labels={warm:'上周回顾',word:'单词消消乐',phrase:'词组消消乐',use:'介词与搭配',gram:'语法小医生',read:'阅读侦探',mix:'双单元挑战',redo:'错题复练'};
 const rows=s=>s.trim().split('\n').map(x=>x.split('|'));
 const push=(u,k,t,p,a,other,why,ctx='',cn='')=>{
  let list=lists[u+k]??=[],id='ST34_'+u+'_'+k+'_'+list.length,sid=id+'.1';
  let s={id:sid,mode:'choice',prompt:p,opts:shuffle([a,...other]),answer:a,expected:a,explain:why};
- let q={id,n:34000+Object.keys(bank).length,title:t,context:ctx,sub:'english',cat:{word:0,phrase:2,use:2,gram:3,read:5,warm:3,final:8}[k],steps:[s],source:(u===1?'U1–2':'Unit '+u)+' · '+labels[k]+' · '+t,answer:a,explain:why,difficulty:'单元复习',warning:''};
+ let q={id,n:34000+Object.keys(bank).length,title:t,context:ctx.replace('@chart','Number of pupils　Read more — 16\nExercise more — 12\nLearn to cook — 8'),sub:'english',cat:{word:0,phrase:2,use:2,gram:3,read:5,warm:3,final:8}[k],steps:[s],source:(u===1?'U1–2':'Unit '+u)+' · '+labels[k]+' · '+t,answer:a,explain:why,difficulty:'单元复习',warning:''};
  bank[id]={id,u,k,t,p,a,why,ctx,cn,s,q};byId[id]=q;stepMap[sid]={q,s};list.push(id);return id
 };
 function pack(u,k,str,ctx=''){rows(str).forEach(([t,p,a,b,c,why])=>push(u,k,t,p,a,[b,c],why,ctx))}
@@ -4076,27 +4130,27 @@ pack(1,'warm',`
 `);
 const sample={
 3:`Our friendship is important to me.|She looks unhappy today.|We both like music.|His story is funny.|My sister is very musical.|Can you see the difference?|Er, let me think.|The rabbit has long ears.|Trust is the key to friendship.|A parent can come with you.|Here is a tip for you.|Our bags are similar.|We have a plan.|We can talk openly.`,
-4:`My goal is to run faster.|Drink some water.|I want to eat healthily.|I exercise every day.|Let’s do a survey.|She is a top student.|We have a maths test.|My birthday is in October.|Complete the sentence.|Read the first sentence.|My birthday is in November.|We have a football match.|Don’t be late.|I don’t want to be late for school.|Wash your hands before dinner.|They sell books.|I want to buy a book.|Take your medicine.|Hurry up!|Our classroom is clean.|I am afraid of dogs.|She wants to set a record.|He holds the school record.|The desk is one metre long.`};
+4:`My goal is to run faster.|Drink some water.|I want to eat healthily.|I exercise every day.|Let’s do a survey.|The book is on the top shelf.|We have a maths test.|My birthday is in October.|Complete the sentence.|Read the first sentence.|My birthday is in November.|We have a football match.|Don’t be late.|I don’t want to be late for school.|Wash your hands before dinner.|They sell books.|I want to buy a book.|Take your medicine.|Hurry up!|Our classroom is clean.|I am afraid of dogs.|She wants to set a record.|He holds the school record.|The desk is one metre long.`};
 const phrases={
 3:rows(`share … with …|和……分享……|I share my lunch ___ Mia.|with|of|at|share 后先说分享什么，再用 with 引出一起分享的人。
 listen to|听，倾听|Please listen ___ your friend.（听朋友说话）|to|at|for|listen to someone 是听某人说话。listen for 指留心等某种声音。
 take care of|照顾|Can you take care ___ my rabbit?|of|for|with|take care of 连在一起表示照顾。不要把 care for 和 take care of 拼在一起。
-talk to|和……交谈|I want to talk ___ my friend about it.|to|of|at|选择“和朋友交谈”的说法。talk to 后接人，也可以说 talk with。
+talk to|和……交谈|I want to talk ___ my friend about it.（和朋友商量）|to|for|by|选择“和朋友交谈”的说法。talk to 后接人，也可以说 talk with。
 talk openly|坦诚交谈|Let’s talk ___ about the problem.（坦诚地）|openly|open|opening|修饰动作 talk 用副词 openly。open 可表示打开或开着的。
 each other|彼此，互相|Good friends help ___.（互相）|each other|each others|every other|each other 已经表示彼此，other 不加 s。
-be different from|与……不同|My idea is different ___ yours.|from|of|with|把 different from 作为一组记。比较的是我的想法与你的想法。
+be different from|与……不同|My idea is different ___ yours.（与……不同）|from|of|with|把 different from 作为一组记。比较的是我的想法与你的想法。
 be similar to|与……相似|Your bag is similar ___ mine.|to|from|with|相似用 similar to，不同用 different from。mine 指 my bag。
 be kind to|对……友善|Please be kind ___ the new pupil.|to|of|at|be kind to 后面接友善对待的对象。It’s kind of you 是另一种句式。
 make friends with|与……交朋友|I want to make ___ with Amy.|friends|friend|a friends|make friends with 是固定搭配。即使对方只有一个人，friends 也用复数。
 play together|一起玩|We often ___ together after class.|play|plays|playing|we 表示我们，描述经常做的事情用原形 play。together 表示一起。
 learn from|向……学习|We can learn ___ each other.|from|at|into|from 引出学习的对象。learn from each other 是互相学习。`),
 4:rows(`set a goal|设定目标|I’m going to ___ a goal for this term.|set|do|take|set a goal 是设定目标。going to 后直接接 set。
-be late for school|上学迟到|I don’t want to be late ___ school.|for|at|with|be late for 后面接耽误的事。上课迟到也可以说 be late for class。
+be late for class|上课迟到|I don’t want to be late ___ class.|for|at|with|学校是 school，一节课是 class。上学迟到用 be late for school，上课迟到用 be late for class，介词都用 for。
 be afraid of|害怕|Ben is afraid ___ water.|of|at|for|be afraid of water 表示怕水。of 后也能接动词的 -ing 形式。
-get better at|在……方面进步|I want to get better ___ English.|at|with|on|at 引出想提高的科目或技能。better 是 good 的比较级。
+get better at|在……方面进步|I want to get better ___ playing the piano.|at|to|of|at 引出想提高的技能，后面接 playing。换成一门学科，可以说 get better at English。
 do a survey|做调查|We’re going to ___ a survey in class.|do|play|watch|do a survey 表示开展调查。survey 是可数名词，前面有 a。
 take medicine|服药|I need to ___ some medicine.（服药）|take|play|make|这里表达“服药”，要用 take。make medicine 指制药。
-hurry up|快点|Hurry ___! The bus is here.|up|off|out of|hurry up 是催促别人快一点的常用说法。单独喊 Hurry! 也可以。
+hurry up|快点|Hurry ___! The bus is here.（快点！）|up|of|out of|hurry up 是催促别人快一点的常用说法。单独喊 Hurry! 也可以。
 before breakfast|早餐前|I run ___ breakfast. Then I have breakfast.|before|after|during|Then 表示接下来，先跑再吃，所以跑步发生在早餐前。
 keep a diary|写日记|I want to ___ a diary in English.（写日记）|keep|do|read|要表达“坚持写日记”，用 keep a diary。read a diary 是读日记。
 set a record|创造纪录|She wants to ___ a new school record.|set|put|take|set a record 是创纪录。这里 record 是名词，前面有 a。
@@ -4135,7 +4189,7 @@ pack(3,'gram',`
 两者都|The two girls ___ both good at music.|are|is|do|good 是形容词，要有 be 动词。两个女孩用 are，both 放在 are 后。
 两者都|选出“他们两个都骑自行车上学”。|They both ride bikes to school.|They both rides bikes to school.|They are both ride bikes to school.|ride 是动作，both 放在动作前。they 是复数，用 ride。
 回答原因|Why do you trust Ben? 选出解释原因的答句。|Because he always tells the truth.|After school.|In the library.|Why 问为什么。告诉我真相解释了为什么信任他。另两项只告诉时间和地点。
-回答原因|把“她愿意帮忙，所以我喜欢她”写完整。|I like her because she helps me.|I like her because she help me.|I like she because she helps me.|like 后用宾格 her。because 后的 she 是主语，help 要加 s。
+回答原因|把“我喜欢她，因为她会帮助我”写完整。|I like her because she helps me.|I like her because she help me.|I like she because she helps me.|like 后用宾格 her。because 后的 she 是主语，help 要加 s。
 回答原因|Mia helps Ben with ___ homework.（指 Ben 的作业）|his|her|he|作业属于 Ben，名词前用 his。不能因为主语是 Mia 就选 her。
 回答原因|My friend is unhappy. I want to talk to ___.（指她）|her|she|hers|to 是介词，后面的人用宾格 her。she 作主语，hers 表示她的东西。`)
 pack(4,'gram',`
@@ -4171,7 +4225,7 @@ Starting next Monday, I’m going to get up ten minutes earlier. Amy and I are g
 Every Friday evening, I’m going to write down my time for 100 metres. My goal is to run 100 metres in less than twenty seconds.`;
 pack(3,'read',`
 共同点|What do May and the writer both like?|Rabbits.|Drawing quietly.|Telling stories.|第一段的 We both love rabbits. 是依据。另两项分别属于 May 和作者，题目问共同爱好。
-想法与事实|Which sentence tells us what the writer thinks, not a fact?|Maybe May wants a new best friend.|May sits with Lucy.|May gives the writer a card.|问号说明作者在猜，不能把猜想当事实。一起吃饭、送卡片都是文中实际发生的事。
+想法与事实|Which sentence tells us what the writer thinks, not a fact?|Maybe May wants a new best friend.|May sits with Lucy.|May gives the writer a card.|作者只是在心里问自己，并没有向 May 求证，所以这是猜想。一起吃饭、送卡片都是文中实际发生的事。
 人物|Who helps May draw the ears?|Lucy.|The writer.|May’s teacher.|在引号里说话的是 May，me 指 May。句子 Lucy helps me draw the ears. 中 Lucy 才是帮助别人的人。
 原因|Why does May give the writer a card?|It is the writer’s birthday.|It is Lucy’s birthday.|May wants a pet.|抓住 Happy birthday! 再看卡片给了谁。作者是收卡片的人，所以过生日的是作者。
 主旨|What do the friends decide to do next time?|Talk openly.|Sit alone.|Stop drawing.|最后一句的 agree to 表示两个人都同意这么做。故事的关键是愿意说出自己的想法。`,texts[3])
@@ -4185,8 +4239,8 @@ labels.final='双单元挑战';
 pack(3,'final',`
 朋友之间|May is new here. Can you make friends ___ her?|with|at|from|先把 make friends 看成一组，再用 with 引出交朋友的对象。her 指 May。
 照顾小动物|Lily is away. Her friends ___ care of her pet.|take|takes|taking|主语是 Her friends，表示好几位朋友，动词用 take。介词 of 已经给出，连起来读 take care of。
-两封信|My letter is similar ___ yours, but the pictures are different ___ yours.|to / from|from / to|with / to|相似用 similar to，不同用 different from。but 提示两种关系相反。
-俱乐部|I join the art club ___ I love drawing.（解释原因）|because|but|or|后面解释加入美术社团的原因。because 后 I 是主语，love 是动词。
+两封信|My letter is similar ___ your letter, but my pictures are different ___ your pictures.|to / from|from / to|with / to|相似用 similar to，不同用 different from。but 提示两种关系相反。
+俱乐部|I want to join the art club ___ I love drawing.（解释原因）|because|but|or|后面解释加入美术社团的原因。because 后 I 是主语，love 是动词。
 介绍朋友|Nina likes music. So does Tom. 哪一句能合并这两条信息？|They both like music.|They both likes music.|They are both like music.|两个人都喜欢音乐，用 both 强调共同点。主语是 they，like 用原形，前面不用 are。
 小纸条|“我给她写信，她给我回信。”哪句最贴切？|We write to each other.|We write about each other.|We both write to him.|write to 表示给某人写信，each other 指互相。write about 表示写关于对方的事，意思变了。`)
 pack(4,'final',`
@@ -4212,15 +4266,15 @@ unit(3,5,'多多为什么走开？','课本 P28–29 · 故事精读','先分清
 
 ② 一周后，多多很想念图图。读读他的想法。
 
-“But Tutu may not miss me because he has new friends.”
+“But Tutu may not miss me because he has new friends,” Duoduo thinks.
 
 ③ 图图主动坐到多多旁边。
 
-“Hi Duoduo. How are you?”
+“Hi Duoduo. How are you?” Tutu asks.
 
 听完多多的担心，图图回答。
 
-“I have new friends, but you’re still my friend.”
+“Yes, I have new friends, but you’re still my friend.”
 
 ④ 多多也和那两个男孩成了朋友。`,`
 动作证据|哪句同时写对了图图的动作和多多的反应？|Tutu asks Duoduo to join them, but Duoduo walks away.|Duoduo asks Tutu to join him, but Tutu walks away.|Tutu asks Duoduo to leave the game.|ask somebody to join 是邀请某人加入。第一步找谁开口，第二步找谁离开。走开的是多多，图图没有赶他走。
@@ -4242,7 +4296,7 @@ Dog　“We want to be friends but we can’t. We are so different.”
 Rabbit　“But we are friends because we are happy together.”
 
 Rabbit　“Friends play together and friends share with each other.”`,`
-信息归类|Which pair belongs only to Bird in this story?|small · eats seeds|big · eats seeds|small · eats meat|Bird 说话时 I 代表小鸟，you 是小狗。把连续两句话的 I 放到一列，就得到 small 和 eat seeds。
+信息归类|Which two details describe Bird, not Dog?|small · eats seeds|big · eats seeds|small · eats meat|Bird 说话时 I 代表小鸟，you 是小狗。把连续两句话的 I 放到一列，就得到 small 和 eat seeds。
 换人称|把小鸟的第三句话转述给同桌，选出正确的一句。|Bird flies and Dog runs.|Bird fly and Dog runs.|Bird flys and Dog run.|I fly 换成 Bird 作主语，辅音字母加 y 结尾，去 y 加 ies。Dog 也是一个，run 加 s。
 共同点|Which idea can go in the middle of the two circles?|They both want to be friends.|They both eat meat.|They are both small.|Dog 说的是 We want，we 包含它们俩。meat 只属于小狗，small 只属于小鸟，不能写进交集。
 观点变化|Dog 认为的困难是什么？|They are very different.|Rabbit will not play with them.|They have nothing to eat.|先读 but 后的困难，再读下一句原因。它们担心双方差异大，兔子是在帮助它们。
@@ -4252,7 +4306,7 @@ unit(3,2,'一场没有说开的误会','课本 P32–33 · 自主测评 U3 阅�
 
 Dear Jo,
 
-We want to make a poster after school. I want to draw the pictures, but Ada wants me to write the words. I am afraid of making spelling mistakes. I say, “Do it yourself!” and walk away. Now I feel bad. Ada doesn’t know why I am angry.
+Ada and I want to make a poster after school. I want to draw the pictures, but Ada wants me to write the words. I am afraid of making spelling mistakes. I say, “Do it yourself!” and walk away. Now I feel bad. Ada doesn’t know why I am angry.
 
 Nina
 
@@ -4262,11 +4316,11 @@ First, say sorry for those words. Then tell Ada about your problem. Ask her to c
 
 Jo`,`
 真实意图|What does Ada want Nina to do?|Write the words.|Check Jo’s spelling.|Draw all the pictures.|区分 I want to draw 和 Ada wants me to write。want someone to do 表示希望某人做，me 在信里就是 Nina。
-隐含原因|What has Nina not told Ada?|She worries about spelling.|She wants to go home early.|She cannot draw pictures.|afraid of making spelling mistakes 点出了内心顾虑。引号里只让对方自己做，Ada 听不到 Nina 心里的想法。
+隐含原因|Which worry does Nina describe in her letter but not explain to Ada?|She worries about spelling.|She wants to go home early.|She cannot draw pictures.|afraid of making spelling mistakes 点出了内心顾虑。引号里只让对方自己做，Ada 听不到 Nina 心里的想法。
 修复关系|Which line follows Jo’s first suggestion?|I’m sorry for saying that.|You must say sorry to me.|Please check the words for me first.|First 对应说话伤人的那件事。最后一项虽有用，却跳过了道歉。第二项把道歉的人反过来了。
 词组辨析|Nina can say sorry ___ Ada and ask her ___ help.|to / for|for / to|to / with|把句子拆成 say sorry to Ada 和 ask her for help 两组。两个动作都跟 Ada 有关，介词却由各自的搭配决定。
 数量判断|What does “draw one picture each” mean for the two girls?|Two pictures in all.|Only one picture in all.|Two pictures for each girl.|each 表示每人。两个人每人一幅，共两幅。each other 表示互相，多一个 other 意思就变了。
-补全对话|Nina says, “I can try writing. ___” Which ending gives Ada a turn to speak?|What do you think of this plan?|This is the only way.|I know you agree with me.|回信最后要求听听 Ada 的想法。开放的问题能让对方表达，直接替她作决定又会造成误会。`,['Why does Nina walk away, and what can she do next?','先解释顾虑，再给出一条可行建议。','She walks away because she is afraid of making spelling mistakes. She can ask Ada for help.','两问都要答。接受有根据的道歉、解释、商量等建议。'])
+补全对话|Nina says, “I can try writing. ___” Which ending gives Ada a turn to speak?|What do you think of this plan?|This is the only way.|I know you agree with me.|回信最后要求听听 Ada 的想法。开放的问题能让对方表达，直接替她作决定又会造成误会。`,['Why is Nina worried about writing, and what can she do next?','先解释顾虑，再给出一条可行建议。','She is afraid of making spelling mistakes. She can ask Ada for help.','两问都要答。接受有根据的道歉、解释、商量等建议。'])
 unit(3,5,'谁和谁有共同点？','自主测评 U3 任务型阅读 · 双圈图变式','先给 I 和 we 贴上名字。读第二段时检查 we 有没有换人。两条信息都要有证据，不能拿上一个朋友的特点替下一个人回答。','I live near Ben. We walk to school. → Ben and I walk to school.','题目换成两个人的名字时，回答用 They。若问一个人，则从两个人的共同信息里取出属于他的那一份。',`Two friends, two clubs
 
 I’m Ella. June lives next door. We walk to school together and love making things. I draw maps and June makes paper boats. On rainy days we take the bus instead.
@@ -4312,7 +4366,7 @@ unit(4,5,'玲玲第一次就入选了吗？','课本 P40–41 · 日记排序','
 
 12 October　“Amy is in. But I am out. I am very sad.”
 
-14 October　“She comes to play basketball with me. I’m going to work hard.”
+14 October　“Amy is so kind. She comes to play basketball with me. I’m going to work hard.”
 
 26 October　“I’m still not sure. But I’m going to try again.”
 
@@ -4339,7 +4393,7 @@ unit(4,5,'桌上的“早”字','课本 P42–43 · 因果链','读人物故事
 数量辨析|There is ___ money, but there are ___ people.|little / too many|few / too much|little / too much|money 在此不可数，little 表示几乎没有。people 可数且表示多人，用 many。too 表示多到造成了麻烦。
 动作转折|He hurries to school, ___ he is still late.|but|because|or|赶路一般是为了避免迟到，结果却仍迟到。still 是重要提示。because 放这里就把“仍迟到”当作赶路的原因。
 代词还原|In “cut a word into it”, what is “it”?|His desk.|The medicine.|The word.|先找动作发生的位置。男孩坐到书桌前，把字刻进桌面。word 是刻下的内容，it 是承载这个字的物体。
-句意转换|Which plan keeps the meaning of “Don’t be late again”?|I’m going to be on time.|I’m not going to go to school.|I’m going to be late again.|be on time 表示准时。把老师的否定要求换成自己的肯定计划，要保留原意。去掉 not 却仍用 late 会把意思说反。`,['Why does the boy cut a word into his desk?','从最后一句推断他想提醒自己什么，别把卖东西的原因搬过来。','He wants to remember to be on time for school.','接受 He does not want to be late again. 追问哪一句支撑这个推断。'])
+句意转换|Which plan keeps the meaning of “Don’t be late again”?|I’m going to be on time.|I’m not going to go to school.|I’m going to be late again.|be on time 表示准时。把老师的否定要求换成自己的肯定计划，要保留原意。去掉 not 却仍用 late 会把意思说反。`,['What does the boy want to remember when he sees the word on his desk?','从最后一句推断他想提醒自己什么，别把卖东西的原因搬过来。','He wants to remember to be on time for school.','接受 He does not want to be late again. 追问哪一句支撑这个推断。'])
 unit(4,3,'比赛要来了，谁去参加？','课本 P41 · 海淀 U4 句型转换','把句子里的主语框出来。人有打算，用“人 + be going to + 动作”。将有某项活动，用“There + be going to be + 活动”。','We are going to have a match.　↔　There is going to be a match.','前一句的主语是 we，后一句说将有一场比赛。换成两场比赛，is 也要跟着变成 are。',`Sports club · 周五公告
 
 Next Friday　One basketball match in the gym.
@@ -4380,7 +4434,7 @@ If it rains, we will exercise at home instead. My goal is to finish the race, ev
 第 ③ 空|Choose the right word for ③.|are|am|is|Dad and I 指两个人，相当于 we。紧挨着空格的 I 容易让人误选 am，先把整个主语圈出来。
 第 ④ 空|Choose the correct form for ④.|practise|practises|practising|am 已经和 I 搭配，going to 后填动词原形 practise。换成 He is going to 也仍然用原形。
 语音与月份|比赛在哪个月？哪一个词中的 ai 与 day 中的 ay 读音相同？|November / rain|October / rain|November / said|after October 的第一个月是 November。rain 和 day 都有 /eɪ/。said 中 ai 读 /e/，不能只凭字母判断。
-跨句推断|It rains on Saturday. Jay finishes the race later but comes last. Which is true?|He exercises at home on Saturday and meets his goal in the race.|He runs in the park on Saturday and misses his goal.|He exercises at home but must come first to meet his goal.|先按下雨的条件改地点，再看目标是 finish the race。即使最后一名，只要跑完全程也达成了他的目标。`,['When and for how long is Jay going to run with his dad?','找星期、晚饭前后和时长。回答时把 I 和 my 换成第三人称。','He is going to run with his dad for ten minutes before dinner on Mondays and Thursdays.','允许不同时间状语顺序。检查十分钟、晚饭前、两个星期名称是否都在。'])
+跨句推断|It rains on a practice Saturday. On race day, Jay finishes last. Which is true?|He exercises at home on Saturday and meets his goal in the race.|He runs in the park on Saturday and misses his goal.|He exercises at home but must come first to meet his goal.|先按下雨的条件改地点，再看目标是 finish the race。即使最后一名，只要跑完全程也达成了他的目标。`,['When and for how long is Jay going to run with his dad?','找星期、晚饭前后和时长。回答时把 I 和 my 换成第三人称。','He is going to run with his dad for ten minutes before dinner on Mondays and Thursdays.','允许不同时间状语顺序。检查十分钟、晚饭前、两个星期名称是否都在。'])
 unit(4,6,'改好一篇目标作文','课本 P46–49 · 自主测评 U4 写作变式','题目问最喜欢的名人和自己的目标。前半段写人物和特长，后半段把镜头转向自己。不要只写 I want to be great.','She is good at swimming. → I want to be a swimmer. → I’m going to practise twice a week.','good at 后可以跟运动，be 后可以跟职业。计划加上次数或时间，下一周才有办法回头检查。',`My favourite sportsperson · 待修改的初稿
 
 ① My favourite sportsperson is Quan Hongchan.
@@ -4397,11 +4451,120 @@ unit(4,6,'改好一篇目标作文','课本 P46–49 · 自主测评 U4 写作�
 
 dive　跳水　　 diver　跳水运动员`,`
 人物与特长|第 ② 句怎样改才是“她擅长跳水”？|She is good at diving.|She is good at to dive.|She is good in dives.|擅长用 be good at，后面接动作的 ing 形式。dive 要先去掉词尾不发音的 e，再加 ing。
-愿望与职业|哪句同时保留了“我”和“像她一样”的意思？|I want to be a diver like her.|She wants to be a diver like me.|I want to be diver like she.|主语 I 后用 want。diver 是可数职业名词，一个人要加 a。like 表示像，后面用 her。
+愿望与职业|哪句语法正确，且同时保留了“我”和“像她一样”的意思？|I want to be a diver like her.|She wants to be a diver like me.|I want to be diver like she.|主语 I 后用 want。diver 是可数职业名词，一个人要加 a。like 表示像，后面用 her。
 缺词诊断|第 ④ 句缺了哪个词？放在哪里？|am，放在 I 后面|am，放在 going 后面|to，放在 I 后面|先搭好 I am going to，再填 learn to swim。第一个 to 属于计划，第二个 to 属于学做某事，两个都要保留。
 多人的计划|第 ⑤ 句只需要改哪一处？|practises → practise|are → am|My sister and I → My sister and me|两个人作主语用 My sister and I，配 are。going to 后面用原形，主语换成一个人也不用 practises。
 细化行动|哪句可以替换第 ⑥ 句，让老师下周能核对计划？|I’m going to take a swimming lesson every Saturday morning.|I really want to do better at sport.|My sister thinks diving is great.|一节游泳课和每周六早晨都能核对。第二句只有愿望，第三句换成了姐姐的看法，都没说自己接下来做什么。
 衔接原因|在结尾补一句“我喜欢她，因为她很努力”。|I like her because she works hard.|I like her but she works hard.|Because she works hard, so I like her.|努力解释喜欢的原因。英文在这组主从句里用 because 就够了。也可以把原因放前面写 She works hard, so I like her.`,['Choose someone you admire. What is this person good at? What are you going to do this week?','写两句，第一句用第三人称，第二句换成自己的具体计划。','My favourite player is good at basketball. I’m going to practise passing the ball after school on Friday.','检查是否先写榜样，再写自己。计划要有动作和时间，允许孩子选择别的人物。'])
+
+unit(3,3,'朋友的，还是朋友们的？','课本 P29、80 · 海淀 U3 词形与搭配变式','看到空格，先问这里需要的是人、人的东西，还是一个动作。再看这个动作前面有没有 can、enjoy 或 make。','I help her.　I read her book.　The book is hers.','第一句的 her 在动词后，指“她”。第二句的 her 要和 book 一起读，表示“她的书”。第三句的 hers 已经包含了书，后面不用再加 book。','',`
+所有格对照|One friend has a red bag. Two friends share a blue bag. The red one is my ___ bag. The blue one is my two ___ bag.|friend’s / friends’|friends’ / friend’s|friend / friends|先数主人。一个人的物品用 friend’s。两个人都拥有同一个蓝包，friends 已有复数 s，只在末尾添撇号。看包的数量会选反。
+动词后接动作|Mia enjoys ___ jokes. Her jokes often make us ___.|telling / laugh|to tell / laugh|telling / to laugh|enjoy 后跟动作要用 ing，讲笑话是 tell jokes。make us 后接动词原形 laugh。两个空都表示动作，但前面的词不同。
+同一件物品|I can’t find my ruler. May lends me ___.（她的那把尺子）|hers|her|she|这里后面没有 ruler，所以用能单独代替 her ruler 的 hers。若后面还有 ruler，则写 May lends me her ruler.
+互相与所有格|We help ___ and look after ___ pets.|each other / each other’s|each other’s / each other|each others / each others’|help each other 是互相帮助。第二空后有名词 pets，表达“彼此的”要写 each other’s。other 不先加复数 s。
+词组辨析|Mia looks sad. Don’t be angry ___ her. Be nice ___ her and ask her what is wrong.|with / to|to / with|of / for|对某人生气用 be angry with someone，友好对待某人用 be nice to someone。先分别圈出 angry 和 nice，再找各自搭配。
+整句合并|Our hobbies are different. We enjoy playing together. 哪一句保留了两条信息，又突出了转折？|We have different hobbies, but we enjoy playing together.|We have different hobbies because we enjoy playing together.|We have different hobbies, but we enjoy play together.|兴趣不同却能一起玩，前后是转折。because 把关系改成了因果。最后一句连接词选对了，但 enjoy 后的 play 要改成 playing。`,['What do you and your friend enjoy doing? How do you help each other?','先用 We both enjoy …，再写你们互相帮助的一件事。','We both enjoy drawing. I teach her to draw cats and she teaches me to draw dogs.','检查 enjoy 后是否用了 ing。第二句换了主语，I teach 和 she teaches 的词尾也要换。'])
+unit(3,5,'从四封信中找笔友','课本 P81 · 笔友信息匹配与回信变式','每封介绍各记三个信息。先圈出想要的条件，再看谁能同时满足。区分“喜欢”“已经会”和“正在学”。','I like music.　I can play the drums.　I’m learning to play the piano.','喜欢音乐不能证明会打鼓。能打鼓也不能证明已经会弹琴。题目问 can 时，要找确实会做的事。',`Letters for our class
+
+Lily　I live in London. I have two cats. I take photos of them and draw pictures of them. I want to learn Chinese.
+
+Yun　I live in Dalian with my family. I can play the drums. I love rock music. My brother has a rabbit, but I don’t have a pet of my own.
+
+Ben　I live in Sydney. I love music too. I am learning to play the drums. I take my dog to the park every morning.
+
+Kai　I live in Nanning. I like drawing animals. I don’t have a pet. I can teach a friend Chinese and I want to see photos of cats.`,`
+双条件筛选|Who can already play the drums and lives in Dalian?|Yun.|Ben.|Kai.|圈出 can play 和 Dalian，两项都符合的是 Yun。Ben 也提到鼓，但他住在 Sydney，写的是正在学习。
+信息归属|Whose rabbit is it in Yun’s letter?|It belongs to Yun’s brother.|It belongs to Yun.|It belongs to Ben.|My brother has a rabbit 说明兔子的主人是 Yun 的兄弟。belong to 表示属于，后面接主人。读到 my 不能直接判断是 Yun 的宠物。
+共同点|What do Lily and Kai both enjoy?|Drawing animals.|Taking photos of their own cats.|Teaching Chinese.|Lily 说 draw pictures of them，them 是猫，猫属于动物。Kai 直接写 drawing animals。他想看猫的照片，但自己没有宠物。
+判断证据|Which statement about Ben is supported by his letter?|He walks his dog in the morning.|He can teach Yun to play the drums.|He has two cats in London.|take my dog to the park every morning 对应早晨遛狗。学习打鼓还不能证明能教别人。两只猫是 Lily 的。
+双向匹配|Kai wants cat photos and can help with Chinese. Who is the best match for him?|Lily.|Yun.|Ben.|Kai 要看猫的照片，Lily 能提供。Lily 想学中文，Kai 又能帮她。挑笔友时要核对两个人的需要。
+回信视角|Kai writes to Lily. Which line gets both people’s roles right?|I can teach you Chinese. Can you send me a photo of your cats?|I can send you photos of my cats. Can you teach me Chinese?|Can your dog play the drums with my brother?|写信人是 Kai，所以 I 是 Kai，you 是 Lily。第二项把两个人的角色说反了。第三项拼进了别人的信息。`,['Write to one of the four children. Say what you both like and ask one question about the letter.','用 Dear 加名字开头。写一个真正的共同点，再针对信中提到的事提问。','Dear Ben, I love music too. What is your dog’s name?','收信人的名字要和问题对应。Ben 说有狗，但没有告诉我们狗的名字，这样的问题值得问。'])
+unit(3,2,'新同学第一次来班里','课本 P33–37、80 · 自主测评 U3 补全对话变式','先盖住选项，读空格后面一句。根据答语判断应该问性格、爱好、原因，还是提出邀请。','What is she like?　She’s kind.　/　What does she like?　She likes art.','is … like 常问一个人怎么样，回答可以说性格。does … like 问喜欢什么，答语中 like 才是动词。',`Welcome to our class
+
+Amy　There’s a new girl in our class. Her name is Jo.
+
+Ben　① ___
+
+Amy　She’s quiet but very kind.
+
+Ben　② ___
+
+Amy　She likes making cards. Today she looks unhappy.
+
+Ben　③ ___
+
+Amy　Because she doesn’t know anyone here yet.
+
+Ben　Let’s show her around after lunch and invite her to our art club.
+
+Amy　Good idea! If she wants some time alone first, we can give her some space.`,`
+第 ① 空|Which question fits the reply about Jo’s personality?|What is she like?|What does she like doing?|What does she look like?|quiet 和 kind 说的是性格。does she like doing 问爱好，look like 通常问长相，都接不上这个回答。
+第 ② 空|Which question leads to “She likes making cards”?|What does she like doing?|What is she like?|Where does she make cards?|making cards 是活动，回答的是喜欢做什么。Where 要用地点回答。问题里已有 does，后面的 like 保持原形。
+第 ③ 空|Which question fits the reason Amy gives?|Why does she look unhappy?|When does she make cards?|How many cards does she make?|答语用 Because 引出原因，回看上一句，问的应该是她看起来为什么不开心。does 后用 look。
+代词位置|Jo is new. We can show ___ around and invite ___ to our club.|her / her|she / her|her / hers|show someone around 是带某人参观。invite someone to 是邀请某人去。两个动词后都需要宾格 her，不用主格 she 或表示她的东西的 hers。
+联系上下文|What does “give her some space” mean here?|Let her have some quiet time alone.|Give her a bigger desk.|Ask her to leave the club forever.|前半句 some time alone first 是线索。这里的 space 指独处的时间和空间，既没有换桌子，也没有永远拒绝她。
+换个情境|Jo says, “I’d like to join you after lunch.” How should Amy reply?|Great! Let’s meet at the art room door after lunch.|You must come before breakfast.|Never mind. I don’t like art either.|Jo 已经接受邀请，还说了午饭后。好的回复接着约时间地点。either 常跟否定，Jo 并没说自己不喜欢美术。`,['How can you help a new classmate? Give two ideas and explain one of them.','试试用 can 和 because。写一件让对方熟悉校园的事，再写一件能一起做的事。','I can show her around because she is new here. I can also make cards with her.','看有没有两个动作和一个理由。can 后不加 to，介词 with 后用 her 或 him。'])
+unit(4,3,'三个动作连起来，哪个要变？','课本 P41、82–83 · 海淀 U4 句型与词形变式','把一个长句切成小组。先找谁有计划，再看计划做什么，最后看动词后面的动作怎样变。','Amy is going to practise swimming.　/　Amy wants to learn to swim.','going to 后的 practise 用原形，practise 后接 swimming。learn 后面接 to swim。读完别忘了把主语换成两个人再说一遍。','',`
+动词接力|Ben is going to ___ passing the ball. His sister practises ___ every day.|practise / swimming|practises / swim|practise / to swim|is going to 后用原形 practise。第二句已有 practises，接下来的运动改成 swimming，swim 末尾双写 m 再加 ing。
+两层结构|She ___ to learn ___ next term.（她想学滑雪。）|wants / to ski|want / to ski|wants / skiing|主语是 She，先写 wants to learn，再接 learn to ski。两个 to 分别属于 want to 和 learn to，不能因前面已有 to 就省去后面一个。
+按提示组句|Mary / take better notes / in class。按课本要求写成 be going to 的计划。|Mary is going to take better notes in class.|Mary takes better notes in class.|Mary is going to takes better notes in class.|第二句语法通顺，却把计划变成了现在的习惯。Mary 配 is，going to 后是原形 take。take notes 表示记笔记。
+健康的，健康地|We need ___ food. We should eat ___, too.|healthy / healthily|healthily / healthy|health / healthy|food 是名词，前面用形容词 healthy。第二空说明怎样吃，用副词 healthily。先把 y 换成 i 再加 ly。
+发音与拼写|哪一组先用 ai、再用 ay，而且两处都读 /eɪ/？|wait / today|play / rain|said / day|wait 中的 ai 和 today 中的 ay 都读 /eɪ/。play 和 rain 的音对了，但字母顺序反了。said 中 ai 读 /e/。
+从读音到拼写|选择完整拼写。I’m afr___d I may f___l, but I’ll try again tod___.|ai / ai / ay|ay / ai / ai|ai / ay / ay|还原为 afraid、fail、today。这三处都读 /eɪ/，但写法不同。把错的词遮住再拼一遍。`,['Use “Tim and Ben / eat more vegetables” to write a plan. Then change the subject to “Tim”.','两句行动相同。先把主语换成 they 和 he，找到需要变化的词。','Tim and Ben are going to eat more vegetables. Tim is going to eat more vegetables.','只改主语和 be，eat 保持原形。vegetables 是复数，留意末尾 s。'])
+unit(4,5,'四周计划，做到哪一步？','课本 P83 · 四周计划阅读变式','先把计划和实际记录分开。计划中的每周次数不一定等于最后完成的次数。读到 only、instead 和 from … on 时放慢一点。','I plan to read five times. I only read three times.','问计划答 five，问实际完成答 three。How often 问频率，How long 问一次持续多久，How many 问数量。',`Four weeks for a better me
+
+Week 1　I’m going to tidy my desk every evening. I want to find my books quickly.
+
+Week 2　I’m going to read for fifteen minutes after dinner on Monday, Wednesday and Friday.
+
+Week 3　I’m going to go running twice this week. My brother is going to come with me.
+
+Week 4　I’m going to write a short book report and share it with my class.
+
+My notes at the end of Week 2　My desk is tidy now. I read on Monday and Friday. On Wednesday I visited Grandma instead. I still read for fifteen minutes each time.`,`
+目的与行动|Why does the writer want to tidy the desk?|To find books quickly.|To visit Grandma.|To run faster.|第一周的第二句话给了目标。tidy 是行动，find my books quickly 才是想实现的结果。
+计划频率|How often does the writer plan to read in Week 2?|Three times that week.|Twice that week.|For fifteen minutes.|plan 指计划。星期一、三、五一共三次。twice 是实际次数，fifteen minutes 是一次读多久。
+一次时长|How long does the writer read each time in Week 2?|For fifteen minutes.|After dinner.|On Monday and Friday.|each time 要找单次时长。after dinner 和星期回答什么时候，而 for 加时间段回答多久。
+计划与实际|How many minutes does the writer actually spend reading in Week 2?|30 minutes.|45 minutes.|15 minutes.|实际只读了星期一和星期五两次，每次 15 分钟。三次共 45 分钟是原计划。instead 表明星期三改去看外婆或奶奶了。
+判断证据|At the end of Week 2, which statement can we be sure of?|Running with a family member is part of the Week 3 plan.|The writer has already finished the book report.|The writer ran twice in Week 3.|记录写到第二周结束。第三周跑步和第四周分享读书报告都还只是计划，不能写成已经完成。
+指代还原|In the Week 4 plan, what does “it” stand for?|The short book report.|The desk.|The running plan.|先看同一句中 write 的宾语，写一篇读书报告，再把它分享给全班。it 代替这篇报告。`,['What was the reading plan for Week 2? What actually happened?','第一句写计划的次数和时长，第二句写实际读了哪两天。','The plan was to read three times for fifteen minutes each time. The writer only read on Monday and Friday.','可以直接列出计划的三天。两句都要有，留意 read 的过去式拼写不变，读音和 red 相同。'])
+unit(4,2,'比赛记录里的四个数字','课本 P45、48–49 · 自主测评 U4 问答与行动建议变式','给每个数字配上单位。年龄、距离、用时和每周次数常在同一段里出现。最后看是平了纪录，还是创造了新纪录。','How far?　50 metres.　How long?　10 seconds.　How often?　Twice a week.','同一段距离的跑步比赛，用时越少越快。set a record 是创纪录，match a record 是追平纪录。',`Sports Day · A class report
+
+Kim is eleven years old. She runs 100 metres in 18 seconds. The old record for her age group is 19 seconds. No other runner in her group is faster today.
+
+Kim trains with her dad twice a week. Each time, they practise for twenty minutes. Her friend Ann is afraid of coming last. She wants to start with short runs.
+
+Kim says, “Let’s start with one short run on Friday. We can try a little more next week.”`,`
+辨别年龄|How old is Kim?|Eleven.|Eighteen.|Nineteen.|years old 表示年龄。18 和 19 后面的单位都是 seconds，写的是比赛用时。
+撤掉单位干扰|How far does Kim run in the race?|100 metres.|18 seconds.|20 minutes.|How far 要找距离。18 秒是比赛用时，20 分钟是一次训练的时长，只有 metres 是长度单位。
+判断纪录|Does Kim set a new record for her age group?|Yes. She is one second faster than the old record.|No. Nineteen is more than eighteen.|Yes. She runs one metre farther.|同样是 100 米，以前最快 19 秒，现在只用 18 秒，少用 1 秒。变的是时间，距离保持不变。
+选择问句|“___” “Twice a week.”|How often does Kim train with her dad?|How long does Kim train each time?|How fast does Kim run 100 metres?|twice a week 表示每周几次。How long 对应 twenty minutes，How fast 问速度或跑完所用的时间。
+情感与行动|What is Ann afraid of?|Finishing last.|Running with her dad.|Breaking a record.|coming last 是跑在最后。of 后要接动作的 ing 形式。与爸爸练习的是 Kim，别把两位同学的信息混在一起。
+书签寄语|Which bookmark best matches Kim’s advice?|Start small and keep going.|Win the first race or stop.|Wait until running feels easy.|把 one short run 概括为 start small，把下周再加一点概括为 keep going。Kim 没有要求第一次就赢，也没有让 Ann 一直等。`,['Write Ann a two-sentence message. Encourage her and suggest one small action for Friday.','一句鼓励，一句说周五具体做什么。可以用 Let’s 或 You can。','You can do it! Let’s go for a short run together on Friday.','两句都要有。Let’s 后直接接动词原形。注意 on Friday 表示在星期五。'])
+
+const morePhrases={
+ 3:rows(`be happy for|为……感到高兴|Jo wins the match. I’m happy ___ her.（为她高兴）|for|to|of|成绩是 Jo 取得的，我替她高兴，用 be happy for her。be happy to 后通常接动作，如 help。
+walk away|走开|Tom doesn’t stop to talk. He just walks ___.（走开）|away|to|at|walk away 是转身离开。动词随 Tom 变成 walks，away 不变。
+be angry with|生……的气|Don’t be angry ___ me. I’m sorry.（按本单元搭配）|with|for|of|生某人的气用 be angry with someone。若说明原因，可以再接 for doing something。
+say sorry to|向……道歉|I want to say sorry ___ Leo for breaking his pen.|to|of|with|to 后跟道歉对象 Leo，for 后写道歉的原因。先拆成 say sorry to Leo 再补充具体原因。
+ask … for help|向……求助|When I can’t spell a word, I ask my teacher ___ help.|for|at|of|ask my teacher for help 表示向老师求助。若让老师帮我，可以改为 ask my teacher to help me。
+show … around|带……参观|The new girl wants to see our school. Let’s show ___ around.（带她参观）|her|she|hers|show someone around 中间放人。she 作主语，这里放宾格 her。hers 代表她的东西。
+give … some space|给……一些私人空间|Jo wants to be alone for a while. Let’s give her some ___.（留点私人空间）|space|advice|music|alone for a while 表示想独处一会儿。give her some space 可以表达尊重她的想法。advice 是建议。
+take turns|轮流|We have only one bike. Let’s take ___ riding it.（轮流骑）|turns|turn|turning|take turns 中 turns 有 s。接动作时可以用 take turns doing something，表示轮流做一件事。`),
+ 4:rows(`do better in school|在学校表现得更好|I want to ___ better in school this term.（表现得更好）|do|does|doing|想做某事用 want to 加原形。do better in school 强调整体表现，get better at maths 强调某一科。
+join the team|加入队伍|Ben wants to ___ the school team.|join|join in|take part|加入一个组织用 join the team，不加 in。join in 常接活动，如 join in the game。
+try again|再试一次|I didn’t make it the first time. I’m going to try ___.（再试）|again|before|first|the first time 指第一次。失败后再来一次用 try again，不能再用表示首次的 first。
+keep going|坚持下去|The work is hard, but I will keep ___.（坚持下去）|going|go|to go|will 后用 keep，keep 后面的动作要用 ing 形式。换成坚持阅读就是 keep reading。
+be afraid of making mistakes|害怕犯错|She is afraid of ___ mistakes in class.|making|make|to make|of 是介词，后面接动作要用 ing。make 去掉不发音的 e，再加 ing。mistakes 表示错误。
+practise passing the ball|练习传球|We’re going to practise ___ the ball after class.|passing|pass|to pass|计划做的是 practise，因此它用原形。接下来写练习什么，使用 passing the ball。
+start with|从……开始|Let’s start ___ one small change.（从一件小改变开始）|with|to|of|start with 后接起步时做的第一件事。开始做某事也可以用 start to 加动词原形，这里是名词短语。
+make it|成功做到|“I can’t finish the race.” “Keep going! You can make ___!”（你能做到）|it|them|its|make it 在这里表示成功做到。it 是固定说法的一部分，不能写成表示所属的 its。`)};
+for(const u of [3,4])for(const [i,row] of morePhrases[u].entries()){
+ const [a,cn,ex,answer,b,c,hint]=row,line=ex.replace('___',answer);
+ const id=push(u,'phrase','完整搭配','选出对应的英文表达：'+cn,a,[1,5].map(j=>morePhrases[u][(i+j)%morePhrases[u].length][0]),a+' 表示“'+cn+'”。'+hint+' '+line,'',cn);
+ bank[id].demo=line;
+ bank[id].link=push(u,'use','词组运用',ex,answer,[b,c],hint+' 完整句　'+line)
+}
 
 const cats=['word','phrase','use','gram','read'],ids=(u,k)=>lists[u+k]||[],allU=u=>[...cats,...workshops[u]].flatMap(k=>ids(u,k)),log=i=>state.log[bank[i].s.id],ok=i=>log(i)?.status==='correct'&&!bad(i),bad=i=>!!state.errors[bank[i].s.id]?.active,wrong=()=>Object.keys(bank).filter(bad);
 let U=3,view='map',run=null,openNote=0;
@@ -4414,7 +4577,7 @@ const steps=['单词消消乐','词组消消乐','介词与搭配','语法小医
 const info={3:['友谊花园','Happy together','把朋友间的误会说开','朋友的动作、感受与原因','写朋友的异同和一件小事'],4:['心愿树屋','A better me','为自己定一个小目标','分清平时的习惯和下一步计划','从喜欢的名人写到自己的计划']};
 const entry=(u=3)=>button('open'+u,medal(3)+'<span><b>本周英语 · U3 + U4</b><small>单词消消乐　词组　语法　阅读与表达</small></span><strong>进入 ›</strong>','wEntry');
 function report34(){
- return '<div class="w34 wReport"><h3>本周英语 · Unit 3 / 4</h3>'+[3,4].map(u=>{let l=allU(u),n=l.filter(i=>log(i)).length;return '<h4>'+info[u][1]+' · 首答正确 '+l.filter(i=>log(i)?.firstTry).length+' / '+n+' 次</h4><div class="wStats">'+[...cats,...workshops[u],'final'].map(k=>{let a=ids(u,k);return '<div>'+labels[k]+'<br><b>'+a.filter(ok).length+' / '+a.length+'</b> · 待练 '+a.filter(bad).length+'</div>'}).join('')+'</div><details class="wLesson"><summary>英文回答与易错点 · '+workshops[u].filter(k=>answerText(k).trim()).length+' / 6</summary>'+workshops[u].map(markNotes).join('')+'</details>'+button('write'+u,'查看作品 · '+(state.studioDraft?.[u]?.trim()?'已有草稿':'尚未写作'),'wPlain')}).join('')+'<p>按本周练习独立统计，不改变原来的段位分母。写作由老师查看。</p>'+button('redo','复练错题 · '+wrong().length,'wSoft')+'</div>'}
+ return '<div class="w34 wReport"><h3>本周英语 · Unit 3 / 4</h3>'+[3,4].map(u=>{let l=allU(u),n=l.filter(i=>log(i)).length;return '<h4>'+info[u][1]+' · 首答正确 '+l.filter(i=>log(i)?.firstTry).length+' / '+n+' 次</h4><div class="wStats">'+[...cats,...workshops[u],'final'].map(k=>{let a=ids(u,k);return '<div>'+labels[k]+'<br><b>'+a.filter(ok).length+' / '+a.length+'</b> · 待练 '+a.filter(bad).length+'</div>'}).join('')+'</div><details class="wLesson"><summary>英文回答与易错点 · '+workshops[u].filter(k=>answerText(k).trim()).length+' / '+workshops[u].length+'</summary>'+workshops[u].map(markNotes).join('')+'</details>'+button('write'+u,'查看作品 · '+(state.studioDraft?.[u]?.trim()?'已有草稿':'尚未写作'),'wPlain')}).join('')+'<p>按本周练习独立统计，不改变原来的段位分母。写作由老师查看。</p>'+button('redo','复练错题 · '+wrong().length,'wSoft')+'</div>'}
 const intro=(a,t)=>'<div class="wTrail">'+button(a,'‹ '+t,'wPlain')+button('redo','待订正 '+wrong().length,'wSoft')+'</div>';
 function hub(){
  let h=info[U],l=allU(U);
@@ -4424,7 +4587,7 @@ function hub(){
  focusGrid()+'<div class="wGrid">'+steps.map((t,i)=>{let a=ids(U,cats[i]),d=a.filter(ok).length,n=a.filter(bad).length,sub=[a.length+' 条词汇，分轮配对','把动作和意思配成对','放回句子里，找对小词',h[3],U===3?'A seat for May':'A small change',h[4]][i];
  return button('pick'+i,medal(i)+'<span><small>0'+(i+1)+'　'+(i===5?(state.studioDraft?.[U]?.trim()?'已保存草稿':'自由表达'):(d===a.length?'已完成':d+' / '+a.length)+(n?'　待订正 '+n:''))+'</small><b>'+t+'</b><span>'+sub+'</span>'+(i<5?meter(a):'')+'</span><strong>›</strong>','wLevel')}).join('')+'</div>'+
  (state.studioRun?.queue?.every(x=>bank[x])&&state.studioRun.queue.length?button('resume','继续上一次 · '+esc(state.studioRun.label)+'　›','wMain wContinue'):'')+
- '<details class="wBox wTeach"><summary>老师备课 · 90 分钟怎么用</summary><p>12 月 28 日 · 五年级英语 · 90 分钟</p><p>0–8 分钟　用 U1–2 热身，抽问 can 和 should 后的形式。错题留到最后再说一遍。</p><p>8–38 分钟　U3 先做第 1 课，追问哪句有 may。再做第 4 课，遮住选项，让她说出两段中的 we 分别是谁。用最后 8 分钟写两句异同，检查 both 和三单。</p><p>38–68 分钟　U4 先做第 1 课，在时间线上区分决定再试和真正入选。再做第 3 课，把 We are going to have … 换成 There is going to be …，换成两场再试一次。第 4 课选做读图。</p><p>68–83 分钟　选一篇作文，先独立写，再做对应单元第 6 课的改错。让她自己指出草稿中一处值得修改的地方。</p><p>83–90 分钟　重练错题。合格标准是能指出原文证据、解释一个干扰项，再独立写出一句同类表达。</p><p>课后　完成另一单元第 4 课的英文回答，订正错题。下次先用新人物、新日期复述两句，再看是否需要回练。</p><p>第 1、2 课使用课本线索和摘句。单元卷练习依据《自主学习能力测评》《非常海淀》笔试题型另编。客观题计入本周记录，英文回答和作文由老师在本机查看。</p></details>'
+ '<details class="wBox wTeach"><summary>老师备课 · 90 分钟怎么用</summary><p>12 月 28 日 · 五年级英语 · 90 分钟</p><p>0–8 分钟　用 U1–2 热身，抽问 can 和 should 后的形式。错题留到最后再说一遍。</p><p>8–38 分钟　U3 先做第 1 课，追问哪句有 may。再做第 4 课，遮住选项，让她说出两段中的 we 分别是谁。用最后 8 分钟写两句异同，检查 both 和三单。</p><p>38–68 分钟　U4 先做第 1 课，在时间线上区分决定再试和真正入选。再做第 3 课，把 We are going to have … 换成 There is going to be …，换成两场再试一次。第 4 课选做读图。</p><p>68–83 分钟　选一篇作文，先独立写，再做对应单元第 6 课的改错。让她自己指出草稿中一处值得修改的地方。</p><p>83–90 分钟　重练错题。合格标准是能指出原文证据、解释一个干扰项，再独立写出一句同类表达。</p><p>课后　完成另一单元第 4 课的英文回答，订正错题。下次先用新人物、新日期复述两句，再看是否需要回练。</p><p>第 1、2 课使用课本线索和摘句。第 7–9 课是补练，优先选第 8 课做独立阅读，词形薄弱再做第 7 课。单元卷练习依据《自主学习能力测评》《非常海淀》笔试题型另编。客观题计入本周记录，英文回答和作文由老师在本机查看。</p></details>'
 }
 const counts=l=>l.filter(ok).length+' / '+l.length;
 function notePage(){
@@ -4440,16 +4603,16 @@ const textPanel=(ctx,by='阅读侦探 · 原创短文')=>{
 const answerText=k=>state.studioLines?.[k]||'';
 function focusGrid(){
  let list=workshops[U],n=list.filter(k=>answerText(k).trim()).length;
- return '<div class="wBox wFocus"><div class="wTrail"><h2>课文精读与考题实练</h2><small>独立表达　'+n+' / 6</small></div><div class="wTopics">'+list.map((k,j)=>{let l=ids(U,k),a=lessons[k];return button('learn'+k,'<small>0'+(j+1)+'　'+['课文精读','课文精读','句子运用','任务阅读',U===3?'语音词形':'语篇填空','作文改错'][j]+'</small><b>'+a.name+'</b><small>'+counts(l)+' 题　'+(answerText(k).trim()?'已写回答':l.some(bad)?'待订正':'进入 ›')+'</small>','wTopic')}).join('')+'</div></div><h3 class="wSub">基础闯关与整篇写作</h3>'
+ return '<div class="wBox wFocus"><div class="wTrail"><h2>课文精读与考题实练</h2><small>独立表达　'+n+' / '+list.length+'</small></div><div class="wTopics">'+list.map((k,j)=>{let l=ids(U,k),a=lessons[k];return button('learn'+k,'<small>0'+(j+1)+'　'+['课文精读','课文精读','句子运用','任务阅读',U===3?'语音词形':'语篇填空','作文改错',U===3?'词形搭配':'语法与拼写',U===3?'笔友阅读':'计划阅读',U===3?'补全对话':'比赛问答'][j]+'</small><b>'+a.name+'</b><small>'+counts(l)+' 题　'+(l.some(bad)?'待订正':answerText(k).trim()?'已写回答':'进入 ›')+'</small>','wTopic')}).join('')+'</div></div><h3 class="wSub">基础闯关与整篇写作</h3>'
 }
 function nextFocus(k){
  let l=workshops[U],next=l[l.indexOf(k)+1];
- return next?button('learn'+next,'下一课 · '+lessons[next].name+' ›','wMain'):button('pick5','完成整篇作文 ›','wMain')
+ if(k.endsWith('5'))return button('pick5','去写整篇作文 ›','wMain')+button('learn'+next,'继续单元补练','wSoft');return next?button('learn'+next,'下一课 · '+lessons[next].name+' ›','wMain'):button('pick5','完成整篇作文 ›','wMain')
 }
 function lesson34(indie=false){
  let k=focusKey,m=lessons[k],l=ids(U,k),task=m.task;
  let pre=intro('map','本周英语')+'<div class="wBox wLearn"><small>UNIT '+U+'　·　'+m.src+'</small><h2>'+m.name+'</h2>';
- if(!indie)return pre+'<p>'+m.lead+'</p><div class="wExample"><b>'+m.ex+'</b><p>'+m.tip+'</p></div><div class="wTrail">'+button('test'+k,'开始练习 · 6 题　›','wMain')+button('line'+k,(answerText(k).trim()?'查看我的回答':'直接写英文回答')+' ›','wPlain')+'</div><small>进度　'+counts(l)+'　·　'+(l.some(bad)?'待订正 '+l.filter(bad).length+' 题':'答完再试一次独立表达')+'</small></div>'+textPanel(m.ctx,m.src+' · 阅读材料');
+ if(!indie)return pre+'<p>'+m.lead+'</p><div class="wExample"><b>'+m.ex+'</b><p>'+m.tip+'</p></div><div class="wTrail">'+button('test'+k,'开始练习 · '+l.length+' 题　›','wMain')+button('line'+k,(answerText(k).trim()?'查看我的回答':'直接写英文回答')+' ›','wPlain')+'</div><small>进度　'+counts(l)+'　·　'+(l.some(bad)?'待订正 '+l.filter(bad).length+' 题':'答完再试一次独立表达')+'</small></div>'+textPanel(m.ctx,m.src+' · 阅读材料');
  return pre+'<p>先试着用完整的英文句子回答。写好后再核对，意思合理就可以有不同写法。</p></div><div class="'+(m.ctx?'wSplit':'')+'">'+textPanel(m.ctx,m.src)+'<div class="wBox"><small>换你来写　·　老师讲评</small><h2>'+esc(task[0])+'</h2><textarea class="wShort" lang="en" autocomplete="off" id="wLine" placeholder="先写自己的答案…" aria-label="英文回答">'+esc(answerText(k))+'</textarea><small id="wLineSaved" role="status">自动保存到这台设备</small><details class="wLesson"><summary>给我一点提示</summary><p>'+esc(task[1])+'</p></details><details class="wLesson"><summary>写完再看 · 参考答案与讲评</summary><blockquote>'+esc(task[2])+'</blockquote><p>'+esc(task[3])+'</p><p>检查首字母、句末标点和动词。发现问题后，直接在上面修改。</p></details><div class="wTrail">'+button('learn'+k,'回看例句','wPlain')+nextFocus(k)+'</div></div></div>'
 }
 function markNotes(k){
@@ -4518,8 +4681,8 @@ function advance(){
 function summary34(){
  let r=run,k=r.k,errors=r.queue.filter(bad),extra=r.miss.map(i=>bank[i].link).filter(Boolean);
  return '<div class="wBox wEnd">'+medal(errors.length?1:4)+'<h2>'+esc(r.label)+' · 完成</h2><p>本轮一次答对 '+(r.queue.length-r.miss.length)+' / '+r.queue.length+'　·　待订正 '+errors.length+'</p>'+
- (errors.length?'<p>先看懂讲解，再独立做对，才会移出待订正。</p>'+button('retry','重练本轮错题','wMain'):'<p>这一轮都答对了！试试把学到的词组说成一个完整的句子。</p>')+
- (lessons[k]?button('line'+k,'独立表达 · 自己写出答案 ›','wMain')+button('learn'+k,'回看例句','wSoft'):'')+
+ (errors.length?'<p>先看懂讲解，再独立做对，才会移出待订正。</p>'+errors.map(id=>{const b=bank[id];return '<details class="wLesson" style="text-align:left"><summary>'+esc(b.t)+' · '+esc(b.p)+'</summary><p>正确答案　'+esc(b.a)+'</p><p>'+esc(b.why)+'</p></details>'}).join('')+button('retry','重练本轮错题','wMain'):'<p>这一轮都答对了！试试把学到的词组说成一个完整的句子。</p>')+
+ (lessons[r.parent||k]?button('line'+(r.parent||k),'独立表达 · 自己写出答案 ›','wMain')+button('learn'+(r.parent||k),'回看例句','wSoft'):'')+
  (extra.length?button('context','换到句子里试试','wSoft'):'')+
  (k==='redo'&&r.queue.some(i=>bank[i].link)?button('allcontext','放进句子再练一遍','wSoft'):'')+(k==='gram'?button('pick3','回到语法讲堂','wSoft'):k==='warm'?button('open3','进入 Unit 3','wSoft'):cats.includes(k)?button('pick'+(cats.indexOf(k)+1),'下一关 · '+steps[cats.indexOf(k)+1],'wSoft'):'')+button('map','返回选关','wPlain')+'</div>'
 }
@@ -4535,13 +4698,20 @@ function action(a){
  if(a==='book'){bookGo('E'+U);return}
  if(a.startsWith('open')){openNote=0;jump('map',+a.slice(-1));return}
  if(a.startsWith('write')){jump('write',+a.slice(-1));return}
- if(a==='resume'){run=JSON.parse(JSON.stringify(state.studioRun));jump(run.how,run.u);return}
+ if(a==='resume'){
+ run=JSON.parse(JSON.stringify(state.studioRun));
+ if(run.how==='ask'&&!run.feedback){
+ const opts=bank[run.queue[run.pos]].s.opts;
+ if(!run.order?.every(o=>opts.includes(o)))prepare()
+ }
+ jump(run.how,run.u);return
+ }
  if(a==='redo'){start34('redo',shuffle(wrong()));return}
  if(a==='warm'){start34('warm',shuffle(ids(1,'warm')));return}
  if(a==='mix'){
  start34('mix',shuffle([3,4].flatMap(u=>ids(u,'final'))));return
  }
- if(a==='retry'){start34('redo',shuffle(run.queue.filter(bad)));return}
+ if(a==='retry'){let parent=run.parent||run.k;start34('redo',shuffle(run.queue.filter(bad)));run.parent=parent;save();return}
  if(a==='allcontext'){start34('use',run.queue.map(i=>bank[i].link).filter(Boolean));return}
  if(a==='context'){start34('use',run.miss.map(i=>bank[i].link).filter(Boolean));return}
  if(a.startsWith('pick')){
