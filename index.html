@@ -490,7 +490,60 @@ button{transition:transform .16s,background .16s,box-shadow .16s,border-color .1
 .cat-rank-row .cat-medal.locked{filter:saturate(.65) drop-shadow(0 2px 2px #44345415);opacity:.75}
 .legacy-album-group .legacy-medal.legacy-locked{opacity:.76;filter:saturate(.74) drop-shadow(0 .04em .03em #34214a18)}
 .cat-medal.locked{filter:saturate(.65) drop-shadow(0 2px 2px #44345415);opacity:.75}
-</style><link rel="stylesheet" href="space-medals.css?v=20261225-1"><link rel="stylesheet" href="reward-center.css?v=20261225-rewards2"></head>
+</style><link rel="stylesheet" href="space-medals.css?v=20261225-1"><link rel="stylesheet" href="reward-center.css?v=20261225-rewards2"><style>
+.direct-hero{min-height:148px;padding:14px 32px;margin-bottom:17px}
+.direct-hero .sky{height:130px}.direct-hero .hero-art{width:136px;height:136px}
+.direct-subject{grid-template-columns:1fr auto;gap:0 10px}
+.direct-subject-top{min-height:130px;margin-bottom:12px}
+.direct-subject .direct-subject-art{width:139px;height:139px}
+.direct-rank{position:relative;margin-bottom:15px}
+.direct-rank .direct-rank-link{position:absolute;bottom:5px;right:10px;font-size:12px;min-height:30px;color:var(--subject);background:none;padding:3px 5px;border:0;box-shadow:none}
+.direct-next{padding-right:86px}
+.trail-link{color:var(--subject,var(--focus-accent));border:1px solid var(--subject-edge,var(--edge));background:#fff;border-radius:12px;padding:9px 18px;font-size:15px;font-weight:700;min-height:42px}
+.direct-subject .trail-link{min-height:49px;min-width:110px}
+.direct-subject .trail-link::after{content:'  ›'}
+.trail-link:hover,.stops button:hover,.stop-report button:hover{background:var(--subject-soft,#f7f4ff)}
+.stops{display:grid;gap:9px;margin:15px 0;--shade:#f6f1fc;--tone:#624390}
+.stops.english{--shade:#edf8f0;--tone:#20674e}
+.stops button{display:grid;grid-template-columns:48px 1fr auto;text-align:left;align-items:center;gap:10px;border:1px solid #e9e4ed;border-radius:15px;padding:12px;background:white}
+.stops .topic-art{width:48px;height:48px}.stops small{display:block;font-size:12px;color:#675f72}
+.stops em{font-size:12px;color:var(--tone);font-weight:700;background:var(--shade);border-radius:10px;padding:5px 8px;font-style:normal}
+.stops button:hover{border-color:var(--tone);background:var(--shade)}
+.quiz-head .trail-link{min-height:35px;padding:5px 12px;font-size:13px}
+.beads{display:flex;align-items:center;flex:1;gap:6px}
+.beads span{flex:1;min-width:0;display:grid;place-content:center;background:#ebe7ef;height:17px;color:white;border-radius:7px;font-size:12px;font-weight:800}
+.beads .correct{background:#398464}.beads .wrong,.beads .skipped{background:#d58752}.beads .now{background:var(--focus-accent);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--focus-border)}
+.thought{background:#fff9e9;border:1px solid #eddbac;color:#644818;border-radius:13px;margin:10px 0 14px;overflow:hidden}
+.thought summary{cursor:pointer;padding:7px 12px;font-size:14px;font-weight:700}
+.thought p{margin:0;padding:0 14px 12px;font-size:15px;line-height:1.7}
+.thought .guide-icon{width:30px;height:30px;margin-right:6px;vertical-align:middle}
+.study-fig{display:block;margin:0 auto 8px;width:min(100%,375px);height:auto}
+.material mark,.quote{background:#ffedaf;color:#453913;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:4px}
+.quote{display:block;margin:10px 0;padding:8px 12px;border-left:3px solid #b68432;border-radius:0 9px 9px 0;font-size:16px}
+.round-finish{display:flex;gap:18px;align-items:center;background:linear-gradient(125deg,#eee6ff,#fff);padding:22px}
+.round-finish.english{background:linear-gradient(125deg,#dbf2e6,#fff)}
+.round-finish h2{margin:2px 0 6px}
+.round-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}
+.round-row{background:white;border:1px solid var(--edge);border-radius:14px;margin-top:9px;padding:0 16px;overflow-wrap:anywhere}
+.round-row summary{padding:14px 0;cursor:pointer;font-weight:650}
+.round-row .pill{margin-right:9px}.round-row .solution{margin:10px 0 14px;white-space:pre-wrap}
+.review-text{border-radius:10px;white-space:pre-wrap;color:#494255;font-size:16px;line-height:1.75;background:#f8f7fc;margin:10px 0;padding:12px 15px}
+.stop-report{margin:14px 0 20px;padding:14px;background:#f7f5fc;border-radius:15px}.eng .stop-report{background:#f0f8f4}
+.stop-report button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;padding:10px 0;gap:4px 8px;background:none;border:0;border-bottom:1px solid #38304d15;font-size:14px}
+.stop-report span{font-size:13px;color:#655a76}
+.quiz-mode .material.eng{overflow-wrap:anywhere;word-break:normal}
+@media(min-width:761px){.quiz-stage.split>div:first-child{position:sticky;top:81px;align-self:start}.quiz-stage.split:has(#scratchbox:not([hidden]))>div:first-child{position:static}.quiz-mode .material.eng{max-height:60vh;overflow:auto}}
+@media(max-width:760px){
+.direct-hero{min-height:96px;padding:10px 17px}.direct-hero .sky{height:84px}.direct-hero .hero-art{width:88px;height:88px}
+.direct-subject .direct-subject-art{width:86px;height:86px}.direct-subject-top{min-height:80px;margin-bottom:8px}.direct-subject .trail-link{min-width:74px;min-height:42px;padding:6px 12px}
+.direct-rank{margin-bottom:10px}.direct-rank .direct-rank-link{bottom:1px;right:5px;font-size:11px}
+.quiz-head .trail-link{padding:5px 8px}.beads{gap:3px}.beads span{height:12px;font-size:9px}.beads .now{box-shadow:none}
+.round-finish{gap:10px;padding:15px}.round-finish .art-celebration{width:68px;height:68px}.round-finish p{font-size:13px}.round-finish h2{font-size:18px}
+.stops button{grid-template-columns:35px 1fr auto;gap:6px;padding:10px 6px}.stops .topic-art{width:35px;height:35px}.stops b{font-size:15px}.stops small{font-size:11px}.stops em{padding:4px}
+.dialog>div:has(.stops){padding:14px}.round-actions>*{font-size:14px;padding:9px 11px}.round-actions{gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){.round-finish .art-celebration,.beads .correct:last-child{animation:glint .45s ease-out}@keyframes glint{from{transform:translateY(6px) scale(.83)}65%{transform:translateY(-3px) scale(1.04)}to{transform:none}}}
+</style></head>
 <body>
 <header class="topbar"><div class="top-inner">
 <button class="brand" data-action="home"><span class="moon island-art" data-art="0" aria-hidden="true"></span><span class="brandname">梦梦的星光学习岛</span></button>
@@ -602,32 +655,229 @@ function unmastered(id){return !rankCredited(id)||!!state.errors[id]?.active}
 function directQueue(sub){let ids=RANK_STEPS[sub],remaining=ids.filter(unmastered),review=!remaining.length,eligible=new Set(review?ids:remaining),pool=BANK.filter(q=>q.sub===sub&&q.steps.some(t=>eligible.has(t.id))),buckets=new Map();for(let q of pool){if(!buckets.has(q.cat))buckets.set(q.cat,[]);buckets.get(q.cat).push(q)}
 for(let [k,qs] of buckets)buckets.set(k,shuffle(qs).sort((a,b)=>Number(!!b.paper)-Number(!!a.paper)||Number(b.steps.some(t=>eligible.has(t.id)&&!state.log[t.id]))-Number(a.steps.some(t=>eligible.has(t.id)&&!state.log[t.id]))));
 let ordered=[],cats=shuffle([...buckets.keys()]);while(cats.some(c=>buckets.get(c).length)){for(let c of cats){let q=buckets.get(c).shift();if(q)ordered.push(...q.steps.filter(t=>eligible.has(t.id)).map(t=>t.id))}}return {queue:ordered,review}}
-function openDirect(sub){if(screen==='reward-manager'||screen==='teacher')teacherUntil=0;sub=sub==='english'?'english':'math';if(screen==='quiz'&&session&&!session.finished)saveResume();let saved=directSaved(sub);if(saved){session=saved;session.showScratch=false;screen='quiz';render();window.scrollTo(0,0);return}let {queue,review}=directQueue(sub);if(!queue.length){toast('暂无题目');return}session={ids:[...new Set(queue.map(id=>stepMap[id].q.id))],queue,index:0,label:rankName(sub)+' · 全册练习',sub,opts:{sub,direct:true,review},records:{},finished:false,draft:{},selected:null,submitted:false,showScratch:false};screen='quiz';saveResume();render();window.scrollTo(0,0)}
-function homeSubject(sub){let p=rankProgress(sub),name=rankName(sub),eng=sub==='english',saved=directSaved(sub);let remaining=RANK_STEPS[sub].filter(unmastered).length;return '<section class="direct-subject '+(eng?'eng':'')+'"><div class="direct-subject-top"><div><span class="chip">'+p.total+' 道选择题</span><h2>'+name+'</h2><p>'+(eng?'Unit 1–6 · 词汇、语法与阅读':'全册 · 计算、应用与图形')+'</p></div>'+islandArt(eng?2:1,'direct-subject-art')+'</div><div class="direct-rank"><div class="direct-rank-top">'+catMedal(p.tier)+'<div><h3>'+CAT_RANKS[p.tier][0]+'</h3><p>已答对不同题 '+p.got+' / '+p.total+' 题</p></div><strong>'+p.pct+'%</strong></div><div class="cat-rank-track" role="progressbar" aria-label="'+name+'答对进度" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.pct+'%"></span></div><p class="direct-next">'+rankNextText(p)+(p.retained?'（原段位已保留）':'')+'</p></div><button class="primary direct-start" data-action="direct" data-sub="'+sub+'">'+(saved?'继续'+name+'答题':remaining?'开始'+name+'答题':name+'巩固复习')+'</button><button class="direct-rank-link" data-action="rank-center" data-sub="'+sub+'">查看段位图鉴</button></section>'}
-function home(){A.innerHTML='<section class="hero direct-hero"><div class="hero-copy"><h1>梦梦，开始答题吧！</h1><p>选择一个学科，随时练习，进度自动保存。</p></div><div class="sky" aria-hidden="true">'+islandArt(0,'hero-art')+'</div></section><div class="direct-subject-grid">'+homeSubject('math')+homeSubject('english')+'</div>'}
+// Each stop references original step IDs, including when several steps share a passage.
+const trails={
+ math:[
+ ['菜园里的围栏','靠墙、入口和整卷购买','M01 M05 PX022'],
+ ['谁比谁多','先画出一份，再看总量','M53 PX021 M54'],
+ ['一张车费单','分段收费与逆向推算','TX001 TM059 PX007 PX079'],
+ ['花坛设计师','周长、面积与反求底高','M27 M24 M25 M30'],
+ ['独立挑战','从铺地垫到菜园收成','M03 TX005 PX012']],
+ english:[
+ ['绿色午餐','找出人物、动作和原因','E060 E061 E062 E063 E064'],
+ ['句子修理铺','can、should 和表示目的的 to','E071 E072 XG05 E046 XG24 XG26'],
+ ['地球日邀约','读海报，再核对短信','E065 E066 E067 E068 E069'],
+ ['旧物新生','寻找证据，归纳共同主题','TR002 PX049'],
+ ['独立挑战','读信推断，再给出建议','PX042 XR01 XR02 XR03 XR04']]
+};
+function stageIds(sub,i){return trails[sub][i][2].split(' ').flatMap(id=>byId[id].steps.map(s=>s.id))}
+function routeKey(sub,i){return sub+'-'+i}
+function stageDone(sub,i){return stageIds(sub,i).filter(id=>state.log[id]?.status==='correct').length}
+function routeSaved(sub,i){
+ const z=state.islandStops?.[routeKey(sub,i)];
+ return z?.sub===sub&&z.opts?.stop===i&&!z.finished&&z.queue?.[z.index]&&z.queue.join('|')===stageIds(sub,i).join('|')?z:null
+}
+function materials(q){return q.sub==='english'&&q.context&&q.context.length>60?q.context:q.id}
+function shortQueue(sub,ids){
+ const ready=new Set(ids),groups=new Map();
+ for(const q of BANK)if(q.sub===sub){
+   let key=materials(q);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(...q.steps.map(s=>s.id).filter(id=>ready.has(id)))
+ }
+ let result=[],used=new Set();
+ for(let id of ids){
+   let key=materials(stepMap[id].q);
+   if(used.has(key))continue;
+   const group=groups.get(key);
+   if(result.length&&result.length+group.length>10)continue;
+   used.add(key);result.push(...group);
+   if(result.length>=8)break
+ }
+ return result
+}
+function buildRound(sub,queue,label,opts){
+ return {ids:[...new Set(queue.map(id=>stepMap[id].q.id))],queue,index:0,label,sub,opts:{...opts,sub,short:true},records:{},finished:false,draft:{},selected:null,submitted:false,showScratch:false}
+}
+function bringRound(z){
+ if(screen==='reward-manager'||screen==='teacher')teacherUntil=0;
+ closeDialog();session=z;session.showScratch=false;screen='quiz';saveResume();render();window.scrollTo(0,0)
+}
+function openDirect(sub){
+ sub=sub==='english'?'english':'math';
+ if(screen==='quiz'&&session&&!session.finished)saveResume();
+ let z=directSaved(sub);
+ if(z&&!z.opts.short){
+   // Preserve the current answer, notes and position. Historical answers remain in state.log.
+   let now=z.queue[z.index],rest=z.queue.slice(z.index),same=materials(stepMap[now].q);
+   let tail=rest.filter(id=>materials(stepMap[id].q)!==same);
+   let queue=[...rest.filter(id=>materials(stepMap[id].q)===same)];
+   for(let id of shortQueue(sub,tail)){
+    if(queue.length>=8&&materials(stepMap[id].q)!==materials(stepMap[queue.at(-1)].q))break;
+    queue.push(id)
+   }
+   z={...z,queue,ids:[...new Set(queue.map(id=>stepMap[id].q.id))],index:0,records:z.submitted?{[now]:z.records[now]}:{},label:rankName(sub)+' · 综合闯关',opts:{...z.opts,short:true}}
+ }
+ if(!z){
+   const {queue,review}=directQueue(sub);
+   if(!queue.length)return toast('暂无题目');
+   z=buildRound(sub,shortQueue(sub,queue),rankName(sub)+' · 综合闯关',{direct:true,review})
+ }
+ bringRound(z)
+}
+function openStop(sub,i){
+ if(!trails[sub]?.[i])return;
+ if(screen==='quiz'&&session&&!session.finished)saveResume();
+ const z=routeSaved(sub,i)||buildRound(sub,stageIds(sub,i),trails[sub][i][0],{stop:i});
+ bringRound(z)
+}
+function showTrail(sub){
+ const list=trails[sub];
+ showDialog('<div class="flexline"><h2>'+rankName(sub)+'选关</h2><button class="back" data-action="close">返回</button></div><div class="stops '+sub+'">'+list.map(([name,desc],i)=>{
+ const z=routeSaved(sub,i),n=stageDone(sub,i),total=stageIds(sub,i).length;
+ return '<button data-action="stop" data-sub="'+sub+'" data-i="'+i+'">'+topicArt(sub,sub==='math'?[0,8,12,3,9][i]:[5,6,8,4,7][i])+'<span><b>'+name+'</b><small>'+desc+'</small></span><em>'+(z?'继续 '+(z.index+1)+'/'+total:n===total?'已掌握':n?'答对 '+n+'/'+total:total+' 题')+'</em></button>'
+ }).join('')+'</div><button class="secondary" style="width:100%" data-action="direct" data-sub="'+sub+'">'+(directSaved(sub)?'继续':'开始')+'综合闯关</button>')
+}
+function trailButton(sub){return '<button class="trail-link" data-action="trail" data-sub="'+sub+'">选关</button>'}
+function trailProgress(){
+ if(session.queue.length>14)return bar(pct(session.index,session.queue.length));
+ return '<div class="beads" aria-hidden="true">'+session.queue.map((id,i)=>{
+ let r=session.records[id];
+ return '<span class="'+(r?r.status:i===session.index?'now':'')+'">'+(r?.status==='correct'?'✓':r?'•':i===session.index?'◆':'')+'</span>'
+ }).join('')+'</div>'
+}
+function routeSummary(){
+ const sub=session.sub,i=session.opts.stop??session.opts.after,rows=session.queue.map(id=>[id,session.records[id]]).filter(([,r])=>r),wrong=rows.filter(([,r])=>r.status!=='correct'),n=rows.length-wrong.length;
+ const gain=rows.reduce((a,[,r])=>a+(r.rewardStars||0)+(r.rewardBonus||0),0);
+ const nextStop=trails[sub][i+1],retry=wrong.length;
+ A.innerHTML='<section class="panel round-finish '+sub+'">'+islandArt(retry?12:11,'art-celebration')+'<div><p class="tiny">'+rankName(sub)+' · '+esc(session.label)+'</p><h2>'+(retry?'还有 '+retry+' 题，回头想一想':'这一关全答对了！')+'</h2><p>答对 '+n+' / '+rows.length+' 题　 · 　本关获得 '+gain+' 颗星星</p></div></section>'+
+ '<div class="round-actions"><button class="plain" data-action="home">首页</button>'+trailButton(sub)+(retry?'<button class="primary" data-action="retry-round">只练这 '+retry+' 题</button>':nextStop?'<button class="primary" data-action="stop" data-sub="'+sub+'" data-i="'+(i+1)+'">下一关 · '+nextStop[0]+'</button>':'<button class="primary" data-action="direct" data-sub="'+sub+'">综合闯关</button>')+'</div>'+
+ '<div class="heading"><h2>本关回顾</h2><p>点开题目看思路</p></div>'+rows.sort((a,b)=>Number(a[1].status==='correct')-Number(b[1].status==='correct')).map(([id,r])=>{
+ const {q,s}=stepMap[id];
+ return '<details class="round-row"><summary><span class="pill '+(r.status==='correct'?'ok':'bad')+'">'+(r.status==='correct'?'正确':r.status==='skipped'?'跳过':'再练')+'</span>'+esc(s.prompt)+'</summary>'+reviewContext(q)+'<p>我的答案　'+esc(r.answer)+'</p><p>参考答案　'+esc(s.answer)+'</p><div class="solution">'+esc(s.explain||q.explain)+'</div></details>'
+ }).join('')
+}
+function retryRound(){
+ const ids=session.queue.filter(id=>['wrong','skipped'].includes(session.records[id]?.status));
+ if(ids.length)bringRound(buildRound(session.sub,ids,'本关订正',{retry:true,after:session.opts.stop??session.opts.after}))
+}
+function reviewContext(q){
+ return q.context||q.diagram?'<div class="review-text">'+esc(q.context)+(q.diagram?'<img class="diagram" alt="题目示意图" src="'+q.diagram+'">':'')+'</div>':''
+}
+function stopReport(sub){
+ return '<div class="stop-report"><h3>专项闯关</h3>'+trails[sub].map(([name],i)=>{
+  const ids=stageIds(sub,i),seen=ids.filter(id=>state.log[id]),first=seen.filter(id=>state.log[id].firstTry===true).length,mistakes=ids.filter(id=>state.errors[id]?.active).length;
+  return '<button data-action="stop" data-sub="'+sub+'" data-i="'+i+'"><strong>'+name+'</strong><span>'+(seen.length?'首答对 '+first+'/'+seen.length+' · 待练 '+mistakes:'未开始')+'　›</span></button>'
+ }).join('')+'</div>'
+}
+const guideNotes={
+ M01:['拿手指沿菜园边线走一圈。哪一段已有墙，哪一段要留给人走？','靠墙的长边不用围，另一条长边和两条宽边需要围。','先合并需要围的三条边，再减一次入口宽度。','12＋7×2＝26（米），再减掉入口的 1.2 米，得到 24.8 米。','4 卷只有 20 米，不够。5 卷有 25 米，剪掉 0.2 米刚好。'],
+ M05:['边长换成了字母，沿用刚才的走法。入口要算几次？','一条长边加两条宽边，扣掉入口，a＋6×2－1＝a＋11。','从实际用掉的 28 米里减去 11 米，得长 17 米。17×6＝102（平方米）。验算三边扣入口正好用完。'],
+ PX022:['先从篱笆总长里划掉两条宽，再检查墙够不够长。'],
+ M53:['谁是“一份”？把家长和学生分两行画，最后再合起来。','家长是 1 份，学生有 2 份还多 5 人。两类人合起来是 3 份再多 5 人。','先算学生 2×12＋5＝29（人），加上 12 名家长得 41 人。用 41－12 验算。'],
+ PX021:['移走后，上层少了几本？同一时刻，下层又多了几本？'],
+ M54:['把四天每天都借的量画成相同的四段。第五天也借了这么多吗？','前四天合计 4a 本，第五天只加一次 6 本。96－（4a＋6）＝90－4a。','前四天共借 60 本，还有 96－60－6＝30（本）。','先留出 6 本，再把 90 本分到 4 天。22×4＝88，23×4＝92，最多每天 22 本。'],
+ TX001:['先分清里程和钱。哪段路已经包含在 180 元里？人数在哪一步才有用？','52 千米里有 30 千米已经付过基础费，余下 52－30＝22（千米）。','只给超出的 22 千米计费，22×3.5＝77（元）。再加基础费，180＋77＝257（元）。','总车费在 40 人之间平分。257÷40＝6.425，千分位是 5，保留两位小数约为 6.43 元。'],
+ TM059:['试着让 x 恰好比 3 多 1。这个时候应该只多付几千米的钱？'],
+ PX007:['把白天与晚上的收费表分开。先扣基础里程，最后才处理不足 1 千米的部分。'],
+ PX079:['逆推时先减首重费。想一想，计费重量和实际重量一定相等吗？','市外续重 4.2－1＝3.2 千克，按 4 千克收。19＋4×8＝51（元）。','市内续重费为 32－14＝18 元，按 18÷4.5＝4 千克收费。实际续重大于 3 且不超过 4 千克，加上首重后，总质量大于 4 且不超过 5 千克。'],
+ M27:['沿外框走一圈，再用手比出两底之间的垂直距离。哪一条是斜腰？','围一圈要算四条边，6＋9＋4＋5＝24（米）。','4 米的腰垂直于两底，用它作高。（6＋9）×4÷2＝30（平方米）。'],
+ M24:['“最多覆盖”和“至少买”要连起来看。买少一袋够吗？','先求两底之和，乘高后除以 2，得到（8＋14）×5÷2＝55（平方米）。','9 袋只能覆盖 54 平方米，剩下的 1 平方米还需要一袋。'],
+ M25:['两个完全一样的梯形可以拼成一个平行四边形。它的面积和底各是多少？','拼成的平行四边形面积是 150 平方米，底是 20 米，高为 150÷20＝7.5（米）。','两底之和＝75×2÷10＝15（米）。上底＝15－12＝3（米）。验算（3＋12）×10÷2＝75。'],
+ M30:['下底比上底多出的 4 米要加几次？','上底是 x，下底是 x＋4。两底之和为 x＋（x＋4）＝2x＋4。','两底和为 54×2÷6＝18（米）。减去多出的 4 米，余下的是两条上底，所以上底 7 米，下底 11 米。'],
+ M03:['沿每条边分别摆一行。先把长度单位统一，再想想整箱怎么买。','60 厘米＝0.6 米。长边铺 4.8÷0.6＝8 块，宽边铺 3.6÷0.6＝6 块，共 8×6＝48 块。','4 箱只有 40 块，所以要 5 箱，费用是 85×5＝425（元）。','剩下 50－48＝2 块，总面积 2×60×60＝7200（平方厘米）。1 平方米有 10000 平方厘米，折合 0.72 平方米。'],
+ TX005:['先把菜园面积分给两种菜，再分别算产量。'],
+ PX012:['油装进所有壶以后，一滴也不能剩。'],
+ E071:['找出句子中两处情态动词，分别看紧跟着的动词。'],
+ E072:['把 can 后面紧挨着的两个词读出来。'],
+ XG05:['前半句说“想做”，后半句说“能做”，两处动词形式一样吗？'],
+ E046:['找一找 can 管的是哪个动作。后面的动作是在说用途吗？'],
+ XG24:['先查 can 后的动词，再看 these 后面的名词。'],
+ XG26:['要给出肯定的建议。读一遍，检查有没有把意思说反。']
+};
+for(let [id,notes] of Object.entries(guideNotes)){
+ byId[id].steps.forEach((s,i)=>{if(notes[i+1])s.explain=notes[i+1]})
+}
+const evidence={
+ E060:'Take only what you can eat.',E061:'Mia takes some rice, fish and vegetables.',E062:'He does not want to waste food.',E063:'She puts them into the recycling box.',E064:'She puts them into the recycling box.',
+ E065:'9:00 a.m. – 11:30 a.m.',E066:'I want to make a flower pot',E067:'Dad would like to help clean up near the lake.',E068:'I have two old bottles, so I can give you one if you need it.',E069:'meet at the park gate at 11:30.',
+ TR002:['Our class will have a green day on Friday.','We will use some old boxes to make pencil holders.','After the activity, we will put the things we cannot use again into the recycling bins.'],
+ PX049:['Class 1 turns old newspapers into bags.','Class 3 makes flower pots from big plastic jugs.','because metal can be used to make strong new parts.','At Green Day, each class shows how old things can be used again.'],
+ PX042:['I am one of your teeth.','Your new toothbrush is useful, but you need to use it!','Your new toothbrush is useful, but you need to use it!','Please clean us every morning and evening.'],
+ XR01:'The teacher asks the children to take only what they can eat.',XR02:'Mia washes the cartons and makes them flat.',XR03:'Next Friday, Tom plans to bring fruit and his own bottle.',XR04:'He wants to waste less food and plastic.'
+};
+function clue(q,s){
+ let e=evidence[q.id];return Array.isArray(e)?e[q.steps.indexOf(s)]:e
+}
+function guideDiagram(id){
+ const svg=(desc,inner)=>'<svg class="study-fig" viewBox="0 0 330 133" role="img" aria-label="'+desc+'"><g stroke-linejoin="round" stroke-linecap="round">'+inner+'</g></svg>';
+ const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#453b5c" font-size="13">'+t+'</text>';
+ const line=(x,y,to,color='#8062b0')=>'<path d="M'+x+' '+y+'H'+to+'M'+x+' '+(y-5)+'v10M'+to+' '+(y-5)+'v10" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+ if(id==='M53')return svg('家长为一份，学生为两份再多五人',txt(28,45,'家长')+line(62,41,156)+txt(109,29,'a 人')+txt(28,100,'学生')+line(62,96,156)+line(156,96,250)+line(250,96,300,'#c27637')+txt(109,84,'a 人')+txt(203,84,'a 人')+txt(275,84,'5 人'));
+ if(id==='TX001')return svg('单程分为前30千米和超出部分',line(27,31,303)+txt(165,20,'全程 52 千米')+line(27,78,186)+line(186,78,303,'#bb7131')+txt(106,66,'前 30 千米')+txt(246,66,'超出 ？千米')+txt(106,105,'共 180 元')+txt(246,105,'每千米 3.5 元'));
+ if(id==='M01'||id==='M05')return svg('靠墙的一边不用围，另外三边留一处入口','<path d="M50 40H260V108H50Z" fill="#e3f3e8"/><path d="M39 36H271" stroke="#93869c" stroke-width="7"/><path d="M50 41V108H140M170 108H260V41" stroke="#437e64" stroke-width="3" fill="none"/><path d="M140 108H170" stroke="#ce8339" stroke-dasharray="3 4" stroke-width="2"/>'+txt(155,22,id==='M01'?'墙 · 12 米':'墙 · a 米')+txt(290,78,id==='M01'?'7 米':'6 米')+txt(155,128,id==='M01'?'入口 1.2 米':'入口 1 米'));
+ if(id==='M27')return svg('直角梯形，左腰垂直于两底','<path d="M52 30H193L264 104H52Z" fill="#ede7fb" stroke="#74599e" stroke-width="2.5"/><path d="M52 94H62V104" fill="none" stroke="#74599e" stroke-width="2"/>'+txt(121,20,'6 米')+txt(156,124,'9 米')+txt(29,72,'4 米')+txt(251,62,'5 米'));
+ return ''
+}
+function studyHelp(q,s){
+ const hint=guideNotes[q.id]?.[0]||(evidence[q.id]?'先读问题，圈出人物和时间。哪一句能说明你选它的理由？':'');
+ if(!hint||session.submitted)return '';
+ return '<details class="thought" '+(session.helpOpen?'open':'')+'><summary>'+islandArt(0,'guide-icon')+'想一想'+(guideDiagram(q.id)?' · 看示意图':'')+'</summary><p>'+esc(hint)+'</p>'+guideDiagram(q.id)+'</details>'
+}
+function materialText(q,s){
+ const body=q.context||'',hit=session?.submitted&&clue(q,s);
+ if(!hit)return esc(body);
+ const pattern=hit.split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+');
+ const found=body.match(new RegExp(pattern));
+ if(!found)return esc(body);
+ return esc(body.slice(0,found.index))+'<mark>'+esc(found[0])+'</mark>'+esc(body.slice(found.index+found[0].length))
+}
+function afterDraw(){
+ let hint=A.querySelector('.thought');if(hint)hint.ontoggle=()=>{if(hint.isConnected)session.helpOpen=hint.open};
+ let mark=A.querySelector('.material mark');
+ if(mark){let mat=mark.closest('.material');mat.scrollTop+=mark.getBoundingClientRect().top-mat.getBoundingClientRect().top-mat.clientHeight/3}
+}
+function recentStop(sub){
+ const open=trails[sub].map((_,i)=>routeSaved(sub,i)).filter(Boolean);
+ return open.sort((a,b)=>(b.savedTime||0)-(a.savedTime||0))[0]
+}
+function preferredStop(sub){
+ const recent=recentStop(sub);
+ return recent&&(recent.savedTime||0)>(directSaved(sub)?.savedTime||0)?recent:null
+}
+function enterSubject(sub){
+ const z=preferredStop(sub);
+ if(z)openStop(sub,z.opts.stop);else openDirect(sub)
+}
+function startFromLink(){
+ const match=location.hash.match(/^#(math|english)-([1-5])$/);
+ if(match)openStop(match[1],Number(match[2])-1)
+}
+function homeSubject(sub){let p=rankProgress(sub),name=rankName(sub),eng=sub==='english',saved=directSaved(sub);let remaining=RANK_STEPS[sub].filter(unmastered).length;return '<section class="direct-subject '+(eng?'eng':'')+'"><div class="direct-subject-top"><div><span class="chip">'+p.total+' 道选择题</span><h2>'+name+'</h2><p>'+(eng?'Unit 1–6 · 词汇、语法与阅读':'全册 · 计算、应用与图形')+'</p></div>'+islandArt(eng?2:1,'direct-subject-art')+'</div><div class="direct-rank"><div class="direct-rank-top">'+catMedal(p.tier)+'<div><h3>'+CAT_RANKS[p.tier][0]+'</h3><p>已答对不同题 '+p.got+' / '+p.total+' 题</p></div><strong>'+p.pct+'%</strong></div><div class="cat-rank-track" role="progressbar" aria-label="'+name+'答对进度" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.pct+'%"></span></div><p class="direct-next">'+rankNextText(p)+(p.retained?'（原段位已保留）':'')+'</p><button class="direct-rank-link" data-action="rank-center" data-sub="'+sub+'">段位图鉴</button></div><button class="primary direct-start" data-action="subject" data-sub="'+sub+'">'+(preferredStop(sub)?'继续 · '+preferredStop(sub).label:saved?'继续'+name+'闯关':remaining?'开始'+name+'闯关':name+'巩固复习')+'</button>'+trailButton(sub)+'</section>'}
+function home(){A.innerHTML='<section class="hero direct-hero"><div class="hero-copy"><h1>梦梦，今天闯哪一关？</h1><p>点学科开始综合练习，或选一关专门练。</p></div><div class="sky" aria-hidden="true">'+islandArt(0,'hero-art')+'</div></section><div class="direct-subject-grid">'+homeSubject('math')+homeSubject('english')+'</div>'}
 
 function levels(sub){subject=sub;let names=sub==='math'?M:E,icons=sub==='math'?MR:ER,desc=sub==='math'?md:ed;let ids=all(sub),s=stats(ids);A.innerHTML='<div class="section-title"><button class="back" data-action="home">‹ 首页</button><div><h2>'+(sub==='math'?'数学全册复习岛':'英语全册复习岛')+'</h2><p class="tiny">已掌握 '+s.correct+' / '+s.total+' 个答题步骤 · 自由选择关卡</p></div></div>'+
 rankCard(sub)+termPanel(sub)+
 (sub==='english'?'<div class="panel flexline" style="background:#e1f3e9;margin-bottom:15px"><div><h3 class="art-heading"><span class="island-art art-title" data-art="13" aria-hidden="true"></span>单词消消乐</h3><p class="tiny">配对中文与英文，5对一轮</p></div><button class="primary" data-action="match-start">开始配对</button></div>':'')+
 '<div class="grid">'+names.map((name,c)=>{let ids=category(sub,c),p=progress(ids),s=stats(ids);let mark=mastery(ids)===100;return '<button class="level" data-action="level" data-sub="'+sub+'" data-i="'+c+'">'+topicArt(sub,c)+'<h3>'+esc(name)+'</h3><p>'+esc(desc[c])+'</p>'+bar(p)+'<div class="level-meta"><span>'+ids.length+' 道题</span><span>'+(mark?'✓ 全部掌握':s.done+'/'+s.total+' 步')+'</span></div></button>'}).join('')+'</div><div class="panel spaced flexline"><div><h3>全题库练习</h3><p class="tiny">每轮随机选取 8 组优质题，优先练未掌握的试卷改编题。</p></div><button class="secondary" data-action="all" data-sub="'+sub+'">随机练习</button></div>'}
 function start(ids,label,opts={}){ids=[...new Set(ids)].filter(x=>byId[x]);if(!ids.length){toast('暂无题目');return}let queue=[];ids.forEach(id=>byId[id].steps.forEach(s=>queue.push(s.id)));if(opts.errors)queue=queue.filter(x=>state.errors[x]?.active);if(opts.rankOnly)queue=queue.filter(x=>RANK_STEP_SETS[opts.sub].has(x)&&!rankCredited(x));if(!queue.length){toast('本组没有待回练错题');return}session={ids,queue,index:0,label,sub:opts.sub||byId[ids[0]].sub,opts,records:{},finished:false,draft:{},selected:null,submitted:false,showScratch:false};screen='quiz';saveResume();render();window.scrollTo(0,0)}
-function saveResume(){if(session&&!session.finished){let saved={...session,showScratch:false};if(session.opts?.direct){if(!state.directResume||typeof state.directResume!=='object')state.directResume={};state.directResume[session.sub]=saved;state.resume=null}else state.resume=saved;persist()}}
+function saveResume(){if(session&&!session.finished){let saved={...session,showScratch:false,savedTime:Date.now()};if(Number.isInteger(session.opts?.stop)){state.islandStops??={};state.islandStops[routeKey(session.sub,session.opts.stop)]=saved}else if(session.opts?.direct){if(!state.directResume||typeof state.directResume!=='object')state.directResume={};state.directResume[session.sub]=saved;state.resume=null}else state.resume=saved;persist()}}
 function resume(){if(!state.resume)return;session=state.resume;screen='quiz';render();window.scrollTo(0,0)}
 function current(){return stepMap[session.queue[session.index]]}
 function questionInput(s){let draft=session.draft||{};if(s.mode==='choice'){let opts=s.opts||[];return '<div class="options">'+opts.map((v,i)=>'<button class="opt '+(session.selected===v?'selected ':'')+(session.submitted&&equal(v,s.expected,'text')?'correct ':'')+(session.submitted&&session.selected===v&&!equal(v,s.expected,'text')?'wrong':'')+'" data-action="choose" data-opt="'+esc(v)+'" '+(session.submitted?'disabled':'')+' aria-pressed="'+(session.selected===v?'true':'false')+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(v)+'</span></button>').join('')+'</div>'}
 if(s.mode==='fields'){return '<div class="fields">'+s.fields.map((f,i)=>'<div class="field"><label for="f'+i+'">'+esc(f.label)+'</label><input id="f'+i+'" data-field="'+i+'" value="'+esc(draft[i]||'')+'" placeholder="'+(f.mode==='expr'?'例：2x+3':f.mode==='num'?'填写数值':'填写答案')+'" autocomplete="off" '+(session.submitted?'readonly':'')+'></div>').join('')+'</div>'}
 let wide=s.mode==='review'||s.mode==='sentence';return '<div class="field"><label for="answer">'+(s.mode==='num'?'填写数值'+(s.unit?'（'+esc(s.unit)+'）':''):s.mode==='review'?'写出完整答案（教师复核）':s.mode==='sentence'?'写出改正后的完整句子':'填写答案')+'</label>'+(wide?'<textarea id="answer" data-field="0" placeholder="请先独立完成…" '+(session.submitted?'readonly':'')+'>'+esc(draft[0]||'')+'</textarea>':'<input id="answer" data-field="0" value="'+esc(draft[0]||'')+'" placeholder="'+(s.mode==='num'?'如 12.5':'在这里输入答案')+'" autocomplete="off" '+(session.submitted?'readonly':'')+'>')+'</div>'}
-function quiz(){if(!session){go('home');return}stopTimer();let {q,s}=current();let previousMaterial=A.querySelector('.quiz-context');let sameMaterial=previousMaterial?.dataset.question===q.id;let materialOpen=!sameMaterial||previousMaterial.open;let materialScroll=sameMaterial?(previousMaterial.querySelector('.material')?.scrollTop||0):0;let stepNo=q.steps.findIndex(x=>x.id===s.id)+1;let timed=session.opts.timed&&!session.submitted;let context=q.context||q.diagram;let mode=s.mode==='review'?'主观作答':s.mode==='choice'?'选择题':s.mode==='fields'?'多空填答':'填答题';let r=session.records[s.id],last=stepNo===q.steps.length;let isMath=q.sub==='math';let source=esc(q.source);
-A.innerHTML='<div class="quiz-head"><button class="back" data-action="exitquiz">‹ 首页</button>'+bar(pct(session.index,session.queue.length))+'<strong>'+(session.index+1)+' / '+session.queue.length+'</strong>'+(timed?'<span id="clock" class="timer">⏳ 15s</span>':'')+'</div><div class="flexline quiz-meta" style="margin-bottom:12px"><div><span class="pill">'+esc(session.label)+'</span> <span class="tiny">'+source+(q.difficulty?' · '+esc(q.difficulty):'')+'</span></div><span class="pill">'+mode+(q.steps.length>1?' · 第'+stepNo+'/'+q.steps.length+'步':'')+'</span></div><div class="quiz-stage '+(context?'split':'')+'">'+(context?'<div><details class="quiz-context" data-question="'+esc(q.id)+'" '+(materialOpen?'open':'')+'><summary>'+(isMath?'题目条件 / 图示':'阅读材料')+' · 点击展开或收起</summary><div class="material '+(isMath?'':'eng')+'">'+(q.title?'<strong>'+esc(q.title)+'</strong><br>':'')+esc(q.context)+(q.diagram?'<img class="diagram" src="'+q.diagram+'" alt="该题原资料的几何示意图">':'')+'</div></details>'+(isMath?'<div class="scratch"><div class="flexline"><strong class="art-heading"><span class="island-art art-inline" data-art="15" aria-hidden="true"></span>草稿区</strong><button class="back" data-action="scratch">'+(session.showScratch?'收起':'展开')+'</button></div><div id="scratchbox" '+(session.showScratch?'':'hidden')+'><canvas id="draw" width="800" height="300"></canvas><div class="flexline"><button class="plain" data-action="clearcanvas">清空画布</button><span class="tiny">可以画线段图或列式</span></div><textarea id="working" placeholder="记录列式与计算过程">'+esc(session.working||'')+'</textarea></div></div>':'')+'</div>':'')+'<div class="question-area">'+(!context&&q.title?'<h3>'+esc(q.title)+'</h3>':'')+'<div class="question-heading">'+esc(s.prompt)+'</div>'+questionInput(s)+
+function quiz(){if(!session){go('home');return}stopTimer();let {q,s}=current();let previousMaterial=A.querySelector('.quiz-context');let sameMaterial=previousMaterial && materials(byId[previousMaterial.dataset.question])===materials(q);let materialOpen=!sameMaterial||previousMaterial.open||!!(session.submitted&&clue(q,s));let materialScroll=sameMaterial?(previousMaterial.querySelector('.material')?.scrollTop||0):0;let stepNo=q.steps.findIndex(x=>x.id===s.id)+1;let timed=session.opts.timed&&!session.submitted;let context=q.context||q.diagram;let mode=s.mode==='review'?'主观作答':s.mode==='choice'?'选择题':s.mode==='fields'?'多空填答':'填答题';let r=session.records[s.id],last=stepNo===q.steps.length;let isMath=q.sub==='math';let source=esc(q.source);
+A.innerHTML='<div class="quiz-head"><button class="back" data-action="exitquiz">‹ 首页</button>'+trailProgress()+'<strong>'+(session.index+1)+' / '+session.queue.length+'</strong>'+(!timed?trailButton(q.sub):'')+(timed?'<span id="clock" class="timer">⏳ 15s</span>':'')+'</div><div class="flexline quiz-meta" style="margin-bottom:12px"><div><span class="pill">'+esc(session.label)+(Number.isInteger(session.opts.stop)?' · 第 '+(session.opts.stop+1)+' 关':'')+'</span> <span class="tiny">'+source+(q.difficulty?' · '+esc(q.difficulty):'')+'</span></div><span class="pill">'+mode+(q.steps.length>1?' · 第'+stepNo+'/'+q.steps.length+'步':'')+'</span></div><div class="quiz-stage '+(context?'split':'')+'">'+(context?'<div><details class="quiz-context" data-question="'+esc(q.id)+'" '+(materialOpen?'open':'')+'><summary>'+(isMath?'题目条件 / 图示':'阅读材料')+' · 点击展开或收起</summary><div class="material '+(isMath?'':'eng')+'">'+(q.title?'<strong>'+esc(q.title)+'</strong><br>':'')+materialText(q,s)+(q.diagram?'<img class="diagram" src="'+q.diagram+'" alt="该题原资料的几何示意图">':'')+'</div></details>'+(isMath?'<div class="scratch"><div class="flexline"><strong class="art-heading"><span class="island-art art-inline" data-art="15" aria-hidden="true"></span>草稿区</strong><button class="back" data-action="scratch">'+(session.showScratch?'收起':'展开')+'</button></div><div id="scratchbox" '+(session.showScratch?'':'hidden')+'><canvas id="draw" width="800" height="300"></canvas><div class="flexline"><button class="plain" data-action="clearcanvas">清空画布</button><span class="tiny">可以画线段图或列式</span></div><textarea id="working" placeholder="记录列式与计算过程">'+esc(session.working||'')+'</textarea></div></div>':'')+'</div>':'')+'<div class="question-area">'+(!context&&q.title?'<h3>'+esc(q.title)+'</h3>':'')+'<div class="question-heading">'+esc(s.prompt)+'</div>'+studyHelp(q,s)+questionInput(s)+
 (session.submitted?feedback(q,s,r,last):'')+
 '<div class="quiz-actions">'+(!session.submitted?'<button class="plain" data-action="skip">暂时跳过</button><button class="primary" data-action="submit">提交答案</button>':'<button class="primary" data-action="next">'+(session.index===session.queue.length-1?'查看成绩':'下一题')+'</button>')+'</div><div class="source">'+(isMath?'读题 → 找条件 → 画图 → 列式 → 计算 → 检查':'先独立作答，再查看解析')+'</div></div></div>';
-if(materialScroll){let material=A.querySelector('.quiz-context .material');if(material)material.scrollTop=materialScroll}if(session.showScratch)setupCanvas();if(timed)startClock();
+if(materialScroll){let material=A.querySelector('.quiz-context .material');if(material)material.scrollTop=materialScroll}if(session.showScratch)setupCanvas();if(timed)startClock();afterDraw();
 }
 function feedback(q,s,r,last){if(!r)return '';let cls=r.status==='correct'?'correct':r.status==='pending'?'pending':'wrong';let label=r.status==='correct'?'✓ 回答正确！':r.status==='pending'?'已保存 · 等待老师复核':r.status==='skipped'?'已跳过，稍后回练':'再想一想，这一步需要订正';let info=r.status==='pending'?'<p>你的答案已经保存到学习报告，开放性答案由老师判断。</p>':'<p>参考答案：'+esc(s.answer)+'</p>';
-if(q.sub==='english'&&r.status!=='pending'){info+='<p>'+esc(s.explain||q.explain)+'</p>';if(s.originalMode==='review'&&s.originalAnswer&&s.originalAnswer!==s.answer)info+='<details><summary>查看原题参考表达</summary><div class="solution">'+esc(s.originalAnswer)+'</div></details>';}
+if(q.sub==='english'&&r.status!=='pending'){if(clue(q,s))info+='<blockquote class="quote">'+esc(clue(q,s))+'</blockquote>';info+='<p>'+esc(s.explain||q.explain)+'</p>';if(s.originalMode==='review'&&s.originalAnswer&&s.originalAnswer!==s.answer)info+='<details><summary>查看原题参考表达</summary><div class="solution">'+esc(s.originalAnswer)+'</div></details>';}
 if(q.sub==='math'&&s.explain&&r.status!=='pending')info+='<p>'+esc(s.explain)+'</p>';
 if(q.sub==='math'&&r.status!=='pending'&&q.warning&&r.status!=='correct')info+='<p>易错提醒：'+esc(q.warning)+'</p>';
-if(q.sub==='math'&&last&&r.status!=='pending')info+='<details><summary>查看本题详细解析</summary><div class="solution">'+esc(q.explain)+'</div></details>';
+if(q.sub==='math'&&(last||(!s.explain&&r.status!=='correct'))&&q.explain&&r.status!=='pending')info+='<details><summary>查看本题详细解析</summary><div class="solution">'+esc(q.explain)+'</div></details>';
 if(r.fields)info+='<p>'+r.fields.map(f=>esc(f.label)+'：'+(f.correct?'✓':'×')).join('　')+'</p>';
 if(r.status==='wrong'||r.status==='skipped')info+='<label class="tiny" for="reason">错因（可选）</label><select id="reason" data-reason="'+esc(s.id)+'" style="width:100%;padding:8px;border-radius:8px"><option value="">选择错因</option>'+((q.sub==='math'?['审题','数量关系','图形理解','计算','单位','粗心']:['单词','词组','语法','阅读理解','拼写','粗心']).map(x=>'<option '+(state.errors[s.id]?.reason===x?'selected':'')+'>'+x+'</option>').join(''))+'</select>';
 return '<div class="feedback '+cls+'"><div class="reward-answer-head"><strong>'+label+'</strong>'+rewardFeedback(r)+'</div>'+info+'</div>'}
@@ -648,13 +898,13 @@ else if(s.mode==='fields'){let vals=s.fields.map((f,i)=>String(d[i]||'').trim())
 else {answer=String(d[0]||'').trim();if(!answer){toast('请先填写答案');return}status=s.mode==='review'?'pending':equal(answer,s.expected,s.mode,s.alternatives||[],s.unit||'')?'correct':'wrong'}
 if(q.sub==='math'&&session.working)extra.working=session.working;if(q.sub==='math'&&session.sketch)extra.sketch=session.sketch;
 let record=logAttempt(q,s,status,answer,extra);session.records[s.id]=record;session.submitted=true;session.endAt=null;saveResume();stopTimer();quiz();if(window.matchMedia('(max-width:760px)').matches)requestAnimationFrame(()=>{let f=A.querySelector('.feedback'),a=A.querySelector('.question-area>.quiz-actions');if(!f||!a)return;let r=f.getBoundingClientRect(),top=56,bottom=a.getBoundingClientRect().top-10;if(r.top<top||r.bottom>bottom){let delta=r.height>bottom-top?r.top-top:r.top<top?r.top-top:r.bottom-bottom;window.scrollBy(0,delta)}})}
-function next(){session.index++;session.draft={};session.selected=null;session.submitted=false;session.working='';session.sketch=null;session.endAt=null;session.showScratch=false;if(session.index>=session.queue.length){finish();return}saveResume();quiz();window.scrollTo(0,0)}
-function finish(){session.finished=true;state.resume=null;const opts=session.opts;if(opts.direct&&state.directResume)delete state.directResume[session.sub];persist();screen='summary';render();window.scrollTo(0,0)}
-function summary(){let r=Object.values(session.records),c=r.filter(x=>x.status==='correct').length,p=r.filter(x=>x.status==='pending').length,w=r.length-c-p;A.innerHTML='<div class="panel" style="text-align:center;padding:28px 20px"><div class="summary-art-wrap">'+islandArt(w===0?11:12,'art-celebration')+'</div><h2>'+esc(session.label)+'完成</h2><p class="muted">已完成 '+r.length+' 个作答步骤，继续保持！</p><div class="summary-grid"><div class="metric"><strong>'+c+'</strong><span>正确</span></div><div class="metric"><strong>'+w+'</strong><span>待回练</span></div><div class="metric"><strong>'+p+'</strong><span>教师待复核</span></div></div><div class="flexline"><button class="secondary" data-action="home">回到首页</button><button class="primary" data-action="direct" data-sub="'+session.sub+'">继续'+rankName(session.sub)+'答题</button></div></div><div class="spaced">'+rankCard(session.sub)+'</div><div class="heading"><h2>最近答题记录</h2><p>完整记录可在学习报告查看</p></div>'+session.queue.filter(id=>session.records[id]).slice(-24).map(id=>{let {q,s}=stepMap[id],z=session.records[id];return '<div class="resultrow"><div><strong>'+esc(q.id+' '+s.prompt.slice(0,52))+'</strong><p>'+esc(z?.answer||'未作答')+'</p></div><span class="pill '+(z?.status==='correct'?'ok':z?.status==='pending'?'':'bad')+'">'+(z?.status==='correct'?'正确':z?.status==='pending'?'待阅':'待重做')+'</span></div>'}).join('')}
+function next(){if(!session.submitted||session.finished)return;let old=current().q.id;session.index++;session.helpOpen=false;session.draft={};session.selected=null;session.submitted=false;if(!current()||current().q.id!==old){session.working='';session.sketch=null;}session.endAt=null;session.showScratch=false;if(session.index>=session.queue.length){finish();return}saveResume();quiz();window.scrollTo(0,0)}
+function finish(){session.finished=true;state.resume=null;const opts=session.opts;if(Number.isInteger(opts.stop)&&state.islandStops)delete state.islandStops[routeKey(session.sub,opts.stop)];if(opts.direct&&state.directResume)delete state.directResume[session.sub];persist();screen='summary';render();window.scrollTo(0,0)}
+function summary(){if(session.opts.short)return routeSummary();let r=Object.values(session.records),c=r.filter(x=>x.status==='correct').length,p=r.filter(x=>x.status==='pending').length,w=r.length-c-p;A.innerHTML='<div class="panel" style="text-align:center;padding:28px 20px"><div class="summary-art-wrap">'+islandArt(w===0?11:12,'art-celebration')+'</div><h2>'+esc(session.label)+'完成</h2><p class="muted">已完成 '+r.length+' 个作答步骤，继续保持！</p><div class="summary-grid"><div class="metric"><strong>'+c+'</strong><span>正确</span></div><div class="metric"><strong>'+w+'</strong><span>待回练</span></div><div class="metric"><strong>'+p+'</strong><span>教师待复核</span></div></div><div class="flexline"><button class="secondary" data-action="home">回到首页</button><button class="primary" data-action="direct" data-sub="'+session.sub+'">继续'+rankName(session.sub)+'答题</button></div></div><div class="spaced">'+rankCard(session.sub)+'</div><div class="heading"><h2>最近答题记录</h2><p>完整记录可在学习报告查看</p></div>'+session.queue.filter(id=>session.records[id]).slice(-24).map(id=>{let {q,s}=stepMap[id],z=session.records[id];return '<div class="resultrow"><div><strong>'+esc(q.id+' '+s.prompt.slice(0,52))+'</strong><p>'+esc(z?.answer||'未作答')+'</p></div><span class="pill '+(z?.status==='correct'?'ok':z?.status==='pending'?'':'bad')+'">'+(z?.status==='correct'?'正确':z?.status==='pending'?'待阅':'待重做')+'</span></div>'}).join('')}
 function activeErrors(){return Object.entries(state.errors).filter(([id,r])=>r.active&&stepMap[id])}
 function errorEntries(){return Object.entries(state.errors).filter(([id])=>stepMap[id])}
 function filters(names){return '<div class="filter">'+names.map(([id,n])=>'<button data-action="filter" data-value="'+id+'" class="'+(filter===id?'active':'')+'">'+n+'</button>').join('')+'</div>'}
-function errors(){let entries=errorEntries().filter(([id,r])=>filter==='all'||filter==='math'&&stepMap[id].q.sub==='math'||filter==='english'&&stepMap[id].q.sub==='english'||filter==='resolved'&&!r.active);let active=activeErrors();A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(6,'art-title')+'<div><h2>错题回练</h2><p class="muted">'+active.length+' 步待回练 · '+(errorEntries().length-active.length)+' 步已订正</p></div></div><button class="secondary" data-action="export-errors">导出错题</button></div>'+filters([['all','全部'],['math','数学'],['english','英语'],['resolved','已订正']])+(active.length?'<div class="panel flexline" style="margin-bottom:14px"><div><h3>独立重做错题</h3><p class="tiny">做对后自动移出待回练列表，不删除历史。</p></div><button class="primary" data-action="retry-errors">开始回练</button></div>':'')+(entries.length?entries.map(([id,r])=>{let{q,s}=stepMap[id];return '<div class="panel review-card"><div class="flexline"><span class="pill '+(r.active?'bad':'ok')+'">'+(r.active?'待订正':'已订正')+'</span><span class="tiny">'+esc(q.source)+' · 错'+r.count+'次</span></div><h3 class="spaced">'+esc(s.prompt)+'</h3><p class="tiny">原作答：'+esc(r.lastAnswer)+'</p><p class="tiny">错因：'+esc(r.reason||'未标注')+'</p><details><summary>查看参考答案</summary><div class="solution">'+esc(s.answer)+'\n'+esc(q.explain)+'</div></details><div class="quiz-actions"><button class="secondary" data-action="retry-one" data-id="'+esc(id)+'">重做此题</button></div></div>'}).join(''):'<div class="empty"><span class="island-art art-empty" data-art="6" aria-hidden="true"></span>还没有错题。去闯关收集星星吧！</div>')}
+function errors(){let entries=errorEntries().filter(([id,r])=>filter==='all'||filter==='math'&&stepMap[id].q.sub==='math'||filter==='english'&&stepMap[id].q.sub==='english'||filter==='resolved'&&!r.active);let active=entries.filter(([,r])=>r.active);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(6,'art-title')+'<div><h2>错题回练</h2><p class="muted">'+active.length+' 步待回练 · '+(entries.length-active.length)+' 步已订正</p></div></div><button class="secondary" data-action="export-errors">导出错题</button></div>'+filters([['all','全部'],['math','数学'],['english','英语'],['resolved','已订正']])+(active.length?'<div class="panel flexline" style="margin-bottom:14px"><div><h3>独立重做错题</h3><p class="tiny">做对后自动移出待回练列表，不删除历史。</p></div><button class="primary" data-action="retry-errors">开始回练</button></div>':'')+(entries.length?entries.map(([id,r])=>{let{q,s}=stepMap[id];return '<div class="panel review-card"><div class="flexline"><span class="pill '+(r.active?'bad':'ok')+'">'+(r.active?'待订正':'已订正')+'</span><span class="tiny">'+esc(q.source)+' · 记录 '+r.count+' 次</span></div><h3 class="spaced">'+esc(s.prompt)+'</h3>'+reviewContext(q)+'<p class="tiny">原作答：'+esc(r.lastAnswer)+'</p><p class="tiny">错因：'+esc(r.reason||'未标注')+'</p><details><summary>查看参考答案</summary><div class="solution">'+esc(s.answer)+'\n'+esc(s.explain||q.explain)+'</div></details><div class="quiz-actions"><button class="secondary" data-action="retry-one" data-id="'+esc(id)+'">重做此题</button></div></div>'}).join(''):'<div class="empty"><span class="island-art art-empty" data-art="6" aria-hidden="true"></span>这里还没有记录。</div>')}
 
 /* Original Dec 14 space enamel collection; independent from subject ranks. */
 const SPACE_BADGES=[
@@ -698,25 +948,36 @@ function redeemSpaceBadge(id,token){buySpaceBadge(id,token)}
 
 function treasure(){A.innerHTML=rewardTop()+rankOverview()+realRewardShop()+'<div class="heading"><h2>原版星星称号</h2><p>累计星星称号不会因消费而降低</p></div><div class="badges">'+ranks.map((r,i)=>'<div class="badge-card">'+art(r[0],i,state.earned<r[2],['round','shield','gem'][i%3])+'<strong>'+r[1]+'</strong><span class="tiny">'+r[2]+' 累计星</span></div>').join('')+'</div><div class="heading"><h2>原版徽章收藏册</h2><p>七个系列 · 43 枚可收藏徽章</p></div>'+legacyAlbum()+spaceAlbum()}
 function report(){let pending=Object.entries(state.log).filter(([id,r])=>r.status==='pending'&&stepMap[id]);let records=Object.entries(state.log).filter(([id])=>stepMap[id]);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(8,'art-title')+'<div><h2>学习报告</h2><p class="muted">数学与英语分别统计，选择题即时判分；旧版待复核记录仍保留</p></div></div><button class="secondary" data-action="teacher">老师复核 '+pending.length+'</button></div><div class="summary-grid">'+['math','english'].map(sub=>{let ss=stats(all(sub)),judged=ss.correct+ss.wrong;return '<div class="metric"><strong>'+pct(ss.correct,judged)+'%</strong><span>'+(sub==='math'?'数学':'英语')+' 最新判定正确率</span></div>'}).join('')+'<div class="metric"><strong>'+state.bestStreak+'</strong><span>最佳连胜</span></div></div>'+
-['math','english'].map(sub=>{let ss=stats(all(sub)),names=sub==='math'?M:E;return '<div class="panel spaced report-panel '+(sub==='english'?'eng':'')+'"><div class="flexline"><h3 class="art-heading">'+islandArt(sub==='math'?3:4,'art-title')+rankName(sub)+'</h3><span class="tiny">'+ss.correct+'正确 · '+ss.wrong+'待重做 · '+ss.pending+'待复核</span></div>'+names.map((n,i)=>{let s=stats(category(sub,i));return '<div style="margin-top:11px"><div class="flexline"><span>'+esc(n)+'</span><span class="tiny">'+s.correct+'/'+s.total+'掌握 · '+s.pending+'待复核</span></div>'+bar(pct(s.correct,s.total))+'</div>'}).join('')+'</div>'}).join('')+
+['math','english'].map(sub=>{let ss=stats(all(sub)),names=sub==='math'?M:E;return '<div class="panel spaced report-panel '+(sub==='english'?'eng':'')+'"><div class="flexline"><h3 class="art-heading">'+islandArt(sub==='math'?3:4,'art-title')+rankName(sub)+'</h3><span class="tiny">'+ss.correct+'正确 · '+ss.wrong+'待重做 · '+ss.pending+'待复核</span></div>'+stopReport(sub)+names.map((n,i)=>{let s=stats(category(sub,i));return '<div style="margin-top:11px"><div class="flexline"><span>'+esc(n)+'</span><span class="tiny">'+s.correct+'/'+s.total+'掌握 · '+s.pending+'待复核</span></div>'+bar(pct(s.correct,s.total))+'</div>'}).join('')+'</div>'}).join('')+
 '<div class="panel spaced"><h3>导出或导入学习记录</h3><p class="tagline">进度仅保存在当前浏览器；换设备前导出 JSON，老师可导入进行复核；已有奖励只接收同一进度的较新备份。CSV 可在 Excel 中整理题目和学生作答。</p><div class="quiz-actions"><button class="secondary" data-action="export-all">导出答题 CSV</button><button class="secondary" data-action="export-json">导出记录 JSON</button><button class="plain" data-action="import">导入记录</button></div></div><div class="heading"><h2>最近作答</h2></div><div class="results">'+(records.length?records.sort((a,b)=>b[1].at.localeCompare(a[1].at)).slice(0,15).map(([id,r])=>'<div class="resultrow"><div><strong>'+esc(stepMap[id].q.id+' '+stepMap[id].s.prompt.slice(0,53))+'</strong><p>'+esc(r.answer)+'</p></div><span class="pill '+(r.status==='correct'?'ok':r.status==='pending'?'':'bad')+'">'+(r.status==='correct'?'正确':r.status==='pending'?'待阅':'错题')+'</span></div>').join(''):'<div class="empty">尚未开始作答。</div>')+'</div>'}
 function teacher(){let rows=Object.entries(state.log).filter(([id,r])=>r.status==='pending'&&stepMap[id]);A.innerHTML='<div class="section-title"><button class="back" data-action="report">‹ 报告</button><h2>老师复核</h2></div><div class="teacher-note">本页保留旧版尚未复核的开放题记录；新版选择题自动判分。共 '+rows.length+' 步待复核。</div>'+(rows.length?rows.map(([id,r])=>{let {q,s}=stepMap[id];return '<div class="panel review-card"><span class="pill">'+esc(q.source)+'</span><div class="solution">'+esc(q.context)+'</div><h3>'+esc(s.prompt)+'</h3><div class="solution"><strong>学生作答</strong><br>'+esc(r.answer)+'</div>'+(r.working?'<div class="solution"><strong>草稿</strong><br>'+esc(r.working)+'</div>':'')+(r.sketch&&/^data:image\/png;base64,/.test(r.sketch)?'<img class="diagram" alt="学生草稿" src="'+esc(r.sketch)+'">':'')+'<div class="solution"><strong>参考答案</strong><br>'+esc(s.originalAnswer||s.answer)+'<br>'+esc(q.explain)+'</div><div class="quiz-actions"><button class="danger" data-action="mark" data-id="'+esc(id)+'" data-value="wrong">需要订正</button><button class="primary" data-action="mark" data-id="'+esc(id)+'" data-value="correct">判定正确</button></div></div>'}).join(''):'<div class="empty"><span class="big">✓</span>目前没有待复核题。</div>')}
 function mark(id,status){if(!teacherAccess('teacher')||!stepMap[id])return;let {q,s}=stepMap[id],r=state.log[id];if(!r||r.status!=='pending')return;let extra={working:r.working,sketch:r.sketch};let z=logAttempt(q,s,status,r.answer,extra);z.attempts=r.attempts;persist();toast(status==='correct'?'已判定正确':'已加入错题回练');render()}
 function download(name,data,type){let b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function csvCell(v){let a=String(v??'');if(/^[=+\-@]/.test(a))a="'"+a;return '"'+a.replace(/"/g,'""')+'"'}
-function exportCSV(onlyErrors){let rows=[['科目','题号','题目背景','题目','学生作答','正确答案','错因','解析','状态','时间']];let es=onlyErrors?Object.entries(state.errors):Object.entries(state.log);es.forEach(([id,r])=>{if(!stepMap[id])return;let{q,s}=stepMap[id],l=state.log[id];rows.push([q.sub==='math'?'数学':'英语',id,q.context,s.prompt,onlyErrors?r.lastAnswer:r.answer,s.answer,state.errors[id]?.reason||'',q.explain,onlyErrors?(r.active?'待订正':'已订正'):({correct:'正确',wrong:'错误',pending:'待复核',skipped:'未作答'}[l?.status]||''),r.at])});download('梦梦_'+(onlyErrors?'错题本':'答题报告')+'.csv','\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('已生成导出文件')}
+function exportCSV(onlyErrors){let rows=[['科目','题号','题目背景','题目','学生作答','正确答案','错因','解析','状态','时间']];let es=onlyErrors?errorEntries().filter(([id,r])=>filter==='all'||filter==='resolved'&&!r.active||stepMap[id].q.sub===filter):Object.entries(state.log);es.forEach(([id,r])=>{if(!stepMap[id])return;let{q,s}=stepMap[id],l=state.log[id];rows.push([q.sub==='math'?'数学':'英语',id,q.context,s.prompt,onlyErrors?r.lastAnswer:r.answer,s.answer,state.errors[id]?.reason||'',s.explain||q.explain,onlyErrors?(r.active?'待订正':'已订正'):({correct:'正确',wrong:'错误',pending:'待复核',skipped:'未作答'}[l?.status]||''),r.at])});download('梦梦_'+(onlyErrors?'错题本':'答题报告')+'.csv','\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('已生成导出文件')}
 function showDialog(html){$('#overlay').innerHTML='<div class="dialog"><div>'+html+'</div></div>'}
 function closeDialog(){$('#overlay').innerHTML=''}
 function setMatch(){let words=shuffle(BANK.filter(q=>q.sub==='english'&&q.cat===0)).slice(0,5);match={words,tiles:shuffle(words.flatMap(q=>[{id:q.id,lang:'cn',label:q.steps[0].prompt.split('：')[1]},{id:q.id,lang:'en',label:q.answer}])),picked:null,gone:[],mistakes:new Set()};screen='match';render();window.scrollTo(0,0)}
 function renderMatch(){if(!match){go('english');return}let done=match.gone.length/2;A.innerHTML='<div class="quiz-head"><button class="back" data-action="english">‹ 返回</button>'+bar(done*20)+'<strong>'+done+' / 5</strong></div><div class="panel"><h2 class="art-heading"><span class="island-art art-title" data-art="13" aria-hidden="true"></span>单词消消乐</h2><p class="muted">点一个中文，再点对应的英文。</p><div class="matchboard">'+match.tiles.map((t,i)=>'<button class="tile '+(t.lang==='en'?'en ':'')+(match.picked===i?'selected ':'')+(match.gone.includes(i)?'gone':'')+'" '+(match.gone.includes(i)?'disabled':'')+' data-action="tile" data-i="'+i+'">'+esc(t.label)+'</button>').join('')+'</div>'+(done===5?'<div class="feedback correct"><strong>全部消除！</strong><p>错配的单词可以在错题本通过选择题重新练习。</p></div><div class="quiz-actions"><button class="secondary" data-action="english">返回英语岛</button><button class="primary" data-action="match-start">再来一轮</button></div>':'')+'</div>'}
 function tile(i){if(!match||match.gone.includes(i))return;let first=match.picked;if(first===null||first===i){match.picked=first===i?null:i;renderMatch();return}let a=match.tiles[first],b=match.tiles[i];if(a.lang===b.lang){match.picked=i;renderMatch();return}if(a.id===b.id){match.gone.push(first,i);toast('配对成功！');if(match.gone.length===10&&match.mistakes.size===0){if(award('match5','词汇配对高手',1))persist()}}else{let cn=a.lang==='cn'?a:b,en=a.lang==='en'?a:b;match.mistakes.add(cn.id);let q=byId[cn.id],s=q.steps[0];if(!state.errors[s.id]?.active)logAttempt(q,s,'wrong',en.label,{from:'单词配对'});toast('再试一次，注意词义！')}match.picked=null;renderMatch()}
-function filteredRetry(onlyId){let arr=onlyId?[onlyId]:activeErrors().filter(([id])=>filter==='math'||filter==='english'?stepMap[id].q.sub===filter:true).map(x=>x[0]);if(!arr.length){toast('暂无待回练题');return}let ids=[...new Set(arr.map(id=>stepMap[id].q.id))];start(ids,'错题回练',{errors:false,sub:stepMap[arr[0]].q.sub});session.queue=arr;session.index=0;saveResume();quiz()}
+function filteredRetry(onlyId){
+ const arr=onlyId?[onlyId]:activeErrors().filter(([id])=>filter==='math'||filter==='english'?stepMap[id].q.sub===filter:true).map(x=>x[0]);
+ if(!arr.length){toast('暂无待回练题');return}
+ const sub=stepMap[arr[0]].q.sub;
+ if(!onlyId&&arr.some(id=>stepMap[id].q.sub!==sub)){
+ showDialog('<div class="flexline"><h2>先练哪一科？</h2><button class="back" data-action="close">返回</button></div><div class="quiz-actions">'+['math','english'].map(x=>'<button class="secondary" data-action="retry-sub" data-sub="'+x+'">'+rankName(x)+' · '+arr.filter(id=>stepMap[id].q.sub===x).length+' 题</button>').join('')+'</div>');return}
+ bringRound(buildRound(sub,arr.length>10?shortQueue(sub,arr):arr,'错题回练',{retry:true}))
+}
 function startDay(sub){let ids=getDay(day,sub);let wrong=activeErrors().filter(([id])=>stepMap[id].q.sub===sub).sort((a,b)=>sub==='english'?Number(stepMap[b[0]].q.cat===2)-Number(stepMap[a[0]].q.cat===2):0).slice(0,2).map(([id])=>stepMap[id].q.id);let unfinished=ids.filter(id=>progress([id])<100);start(unfinished.length?[...unfinished,...wrong]:ids,'12月'+(21+day)+'日 '+(sub==='math'?'数学':'英语'),{daily:day,sub})}
 function setLevel(sub,c){let pool=BANK.filter(q=>q.sub===sub&&q.cat===c),p=pool.filter(q=>q.paper),other=pool.filter(q=>!q.paper),un=p.filter(q=>mastery([q.id])<100);let chosen=un.length?freshPick(un,8):other.some(q=>mastery([q.id])<100)?freshPick(other,8):freshPick(p.length?p:other,8);start(chosen.map(q=>q.id),(sub==='math'?M:E)[c],{sub,level:c,timed:sub==='english'&&c===2})}
 document.addEventListener('input',ev=>{if(screen!=='quiz'||!session)return;let el=ev.target;if(el.dataset.field!==undefined&&!session.submitted){session.draft[el.dataset.field]=el.value;saveResume()}if(el.id==='working'){session.working=el.value;saveResume()}})
 document.addEventListener('change',ev=>{if(ev.target.dataset.reason){let r=state.errors[ev.target.dataset.reason];if(r){r.reason=ev.target.value;persist()}}})
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&screen==='quiz'&&ev.target.tagName==='INPUT'){ev.preventDefault();if(!session.submitted)submit();else next()}})
-document.addEventListener('click',ev=>{let el=ev.target.closest('[data-action]');if(!el||el.disabled)return;let ac=el.dataset.action;if(ac==='reward-reload'){location.reload();return}if(!rewardCheck())return;switch(ac){
+document.addEventListener('click',ev=>{let el=ev.target.closest('[data-action]');if(!el||el.disabled)return;let ac=el.dataset.action;if(ac==='reward-reload'){location.reload();return}if(!rewardCheck())return;switch(ac){case'subject':enterSubject(el.dataset.sub);break;
+case'trail':showTrail(el.dataset.sub);break;
+case'stop':openStop(el.dataset.sub,+el.dataset.i);break;
+case'retry-round':retryRound();break;
+case'retry-sub':filter=el.dataset.sub;filteredRetry();break;
 case'home':case'errors':case'treasure':case'report':go(ac);break;case'teacher':openTeacherGate('teacher');break;case'math':case'english':openDirect(ac);break;case'direct':openDirect(el.dataset.sub);break;
 case'rank-center':rankSubject=el.dataset.sub==='english'?'english':'math';go('rank');break;case'rank-practice':rankPractice(el.dataset.sub==='english'?'english':'math');break;
 case'day':day=+el.dataset.i;home();break;case'sign':sign();break;
@@ -742,4 +1003,5 @@ case'real-settle':askSettle(el.dataset.id,el.dataset.value==='claim');break;case
 case'close':rewardDialog=null;closeDialog();break;case'match-start':setMatch();break;case'tile':tile(+el.dataset.i);break;
 }});
 rewardBoot();updateStats();render();
+startFromLink();window.addEventListener('hashchange',startFromLink);
 </script></body></html>
