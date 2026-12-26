@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e7">
+<title>午休后的校园 · 英语写作</title>
+<style>
+:root{color-scheme:light;--ink:#203e35;--deep:#174b41;--muted:#54685e;--paper:#fffdf7;--cream:#f8f3e7;--line:#e1ddcd;--mint:#e6efdf;--peach:#f8dfce;--out:cubic-bezier(.23,1,.32,1);font-family:"Avenir Next","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 9% 0%,#fff9ec 5%,transparent 55%),#f2f4e9;font-size:16px}button,textarea,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #3f8068;outline-offset:3px}[hidden]{display:none!important}
+.shell{max-width:1450px;padding:30px clamp(18px,4vw,62px) 46px;margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 23px}.title-group{display:flex;align-items:center;gap:15px}.eyebrow{margin:0 0 4px;color:#526d60;font-size:14px;font-weight:650}.title-group h1{margin:0;font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-size:clamp(30px,4.1vw,53px);line-height:1.06;font-weight:850;letter-spacing:.055em}.seal{width:60px;height:60px;flex:none;border-radius:23px;background:#f7cf9b;box-shadow:inset 0 0 0 1px #eab57c,0 4px 0 #edbb83;position:relative}.seal i{background:#3d6850;width:3px;height:25px;border-radius:3px;position:absolute;left:29px;top:22px;transform:rotate(-9deg)}.seal::before,.seal::after{content:"";position:absolute;background:#4d8060;width:17px;height:14px;border-radius:92% 0 90% 0;top:14px;left:30px;transform:rotate(-11deg)}.seal::after{top:22px;left:14px;transform:scaleX(-1) rotate(-13deg);background:#68966d}.steps{display:flex;gap:5px;white-space:nowrap;font-size:14px;font-weight:700;border:1px solid #e4e4d6;padding:4px;border-radius:25px;background:#fffdf788}.steps span{padding:8px 13px;border-radius:20px;color:var(--muted)}.steps [aria-current]{background:#dcebd9;color:var(--deep)}
+.game{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:clamp(16px,2.4vw,34px);align-items:start}.stage,.book{box-shadow:0 14px 34px #38432f12;min-width:0}.stage{position:sticky;top:18px;overflow:hidden;border:1px solid #cadbce;border-radius:29px;background:#f8fcf6}.viewport{height:clamp(405px,60vh,640px);height:clamp(405px,60svh,640px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,#f9f5d9 0%,transparent 67%),linear-gradient(#cfe5db,#ebf0d6 76%,#e9eacd);isolation:isolate}.viewport::after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,#f4ecd16b);pointer-events:none;z-index:-1}.viewport canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;position:absolute;inset:0}.viewport canvas:active{cursor:grabbing}.scene-glass,.drag-note{background:#fffef2e8;border:1px solid #ffffffa9;color:#345649;border-radius:22px;padding:9px 14px;position:absolute;margin:0;pointer-events:none}.scene-glass{top:17px;left:17px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}.scene-dot{width:8px;height:8px;border-radius:50%;background:#6e9472}.drag-note{bottom:16px;left:17px;font-size:14px}.toolstrip{position:absolute;right:15px;bottom:15px;display:flex;gap:5px}.toolstrip button{width:42px;height:42px;background:#fffef2ef;border:1px solid #fff;border-radius:14px;font-size:23px;box-shadow:0 3px 8px #35544418}.pins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;translate:-50% -100%;min-height:40px;min-width:44px;padding:8px 12px;white-space:nowrap;border:2px solid #fffdf6;border-radius:15px;background:#fcf6df;color:#254c3d;font-weight:800;font-size:15px;pointer-events:auto;box-shadow:0 4px 9px #30413330}.pin::after{content:"";width:8px;height:8px;position:absolute;bottom:-6px;left:calc(50% - 5px);background:inherit;border-right:2px solid #fffdf6;border-bottom:2px solid #fffdf6;transform:rotate(45deg)}.pin[data-kind="paper"]{background:#ffedd0}.pin[data-kind="bottle"]{background:#d9eddc}.pin[data-kind="lunch"]{background:#fbe0d8}.pin[data-kind="action"]{background:#245e4f;color:white}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px;gap:5px}.places button{font-size:15px;border:0;padding:8px 2px;background:transparent;border-radius:15px;min-height:45px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:750}.places button[aria-pressed="true"]{background:#dfeee1;color:var(--deep)}.place-icon{display:inline-block;position:relative;width:17px;height:17px;border-radius:5px;background:#b1ccb0;flex:none}.place-icon.map{transform:rotate(-12deg);box-shadow:inset 0 -3px #8eaf88}.place-icon.paper{height:18px;width:14px;border-radius:3px;background:#f3cc8f;box-shadow:inset -3px -3px #e8b878;transform:rotate(9deg)}.place-icon.paper::after{content:"";position:absolute;top:5px;left:3px;width:7px;height:2px;background:#8d6338;box-shadow:0 4px #8d6338}.place-icon.bottle{width:11px;height:14px;background:#8ab6a1;border-radius:4px 4px 3px 3px;margin:3px 3px 0}.place-icon.bottle::after{content:"";position:absolute;left:2px;top:-4px;width:7px;height:4px;border-radius:2px 2px 0 0;background:#376b55}.place-icon.lunch{height:13px;background:#e89580;border-radius:3px 3px 8px 8px;margin-top:5px}.place-icon.lunch::before{content:"";position:absolute;top:-3px;left:-1px;width:19px;height:4px;border-radius:50%;background:#f4b797}
+.book{background:var(--paper);border:1px solid #e6ddcb;border-radius:24px;overflow:hidden}.book-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #dacbb4;padding:15px 23px;background:#f7ead2;font-weight:850;color:#59492f}.book-tab{border-radius:20px;background:#fff9ec;padding:5px 10px;font-size:14px}.book-content{padding:22px 23px 23px}.book h2{font-size:clamp(23px,2.2vw,30px);margin:0 0 9px;line-height:1.25}.lead{line-height:1.6;color:var(--muted);margin:0 0 14px}.spot-list{display:grid;gap:8px}.spot{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #eee4d0;border-radius:13px;background:#fffaf0;padding:8px 10px;width:100%;min-height:56px}.spot:nth-child(2){background:#f3f7ee;border-color:#e4ebdb}.spot:nth-child(3){background:#fdf0e9;border-color:#f2e1d6}.spot .medal{margin:0;width:34px;height:34px;border-radius:10px;background:#ffffffaf;display:grid;place-items:center;flex:none}.spot .spot-text{flex:1;display:grid;gap:2px}.spot small{font-size:13px;color:var(--muted)}.spot .spot-tag{font-size:13px;font-weight:800;color:var(--deep)}.observe{border:1px solid #e4e6d3;background:#f5f7ed;border-radius:15px;padding:12px;margin:12px 0}.observe h3{font-size:16px;margin:0 0 6px}.observe p{font-size:15px;line-height:1.5;margin:0 0 10px}.observe-actions{display:flex;gap:7px;flex-wrap:wrap}.observe-actions button{flex:1;min-width:max-content}
+.selection{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 9px}.slot{background:#f9f4e8;border:1px dashed #d5c9ad;color:#675945;border-radius:20px;padding:7px 11px;font-size:14px;min-height:37px}.slot.filled{border:1px solid #cfe2cd;background:var(--mint);color:var(--deep);font-weight:800}.status{color:#764838;font-size:14px;line-height:1.45;margin:0 0 8px}.status:empty,.save-label:empty{display:none}.primary,.secondary{border:1px solid transparent;border-radius:13px;font-weight:800;padding:9px 12px;min-height:43px;line-height:1.25}.primary{background:#24594b;color:#fffdf4;box-shadow:0 3px 0 #173b30}.primary:disabled{background:#e5e9dc;color:#55675c;box-shadow:none}.secondary{background:#fffdf5;border-color:#d7ddcb;color:var(--deep)}.wide{width:100%}.text-button{border:0;background:transparent;color:#386450;padding:3px 0;text-decoration:underline;text-underline-offset:4px;font-weight:750;font-size:14px}.top-back{margin:-2px 0 10px}.book .prompt,.poster h3{font-family:Georgia,serif}.recall{display:grid;gap:6px;margin:0 0 11px}.recall-card{display:flex;align-items:center;gap:9px;border:1px solid #e4e7d8;border-radius:12px;background:#f5f7ef;padding:7px 8px}.recall-card p{margin:0;flex:1;font-size:14px;line-height:1.4}.recall-card button{white-space:nowrap;min-height:35px;font-size:13px;padding:6px 8px}.help{font-size:15px;padding:8px 10px;margin:0 0 11px;background:#f8f1e0;border-radius:11px}.help summary{cursor:pointer;font-weight:750}.help p{margin:7px 0 0;line-height:1.45}.phrase{color:#3b5e46}.draft-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;margin-bottom:5px}#draft-count,.save-label{font-size:13px;color:var(--muted);font-weight:550}textarea{display:block;width:100%;resize:vertical;min-height:145px;border:1px solid #ddd6c0;border-radius:12px;padding:8px 11px;background:repeating-linear-gradient(#fffdf6 0 28px,#ede4cd 28px 29px);color:#233b30;font-size:17px;line-height:29px}textarea::placeholder{color:#7c8175}.checklist{border:0;padding:0;margin:12px 0 8px;display:grid;gap:4px;font-size:14px;line-height:1.35}.checklist legend{font-weight:800;margin-bottom:5px}.checklist label{display:flex;align-items:center;gap:7px;min-height:28px}.checklist input{width:17px;height:17px;accent-color:var(--deep);flex:none;margin:0}.save-label{margin:10px 0 0;text-align:center}.poster{background:#fff8de;border:1px solid #e5d7a7;border-radius:3px 17px 15px 7px;padding:22px 17px 15px;margin:21px 0 13px;position:relative;box-shadow:3px 4px 0 #e4d6aa66}.tape{width:90px;height:23px;position:absolute;top:-9px;left:calc(50% - 45px);transform:rotate(-5deg);background:#f4bc9dc4;clip-path:polygon(0 0,100% 4%,96% 30%,100% 60%,96% 100%,0 95%,4% 59%,0 30%)}.poster h3{font-size:22px;margin:0 0 9px}.poster p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:9px 0 0}#poster-tags{display:flex;flex-wrap:wrap;gap:5px}#poster-tags span{border-radius:15px;background:#e7edce;padding:3px 8px;font-size:13px}.board-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+@media(hover:hover) and (pointer:fine){.spot:hover,.secondary:hover,.places button:hover{border-color:#a5bda7;background:#e9f1e5}.pin:hover{filter:brightness(1.03)}.primary:not(:disabled):hover{background:#316b58}}
+@media(max-width:980px){.game{grid-template-columns:minmax(0,1.35fr) minmax(315px,1fr)}.book-content,.book-title{padding-left:17px;padding-right:17px}}
+@media(max-width:720px){.shell{padding:14px 12px 24px}.masthead{margin-bottom:13px;gap:8px}.title-group{gap:8px}.title-group h1{font-size:clamp(22px,6vw,33px)}.eyebrow{font-size:12px}.seal{width:42px;height:42px;border-radius:14px;transform-origin:left;box-shadow:inset 0 0 0 1px #eab57c,0 2px 0 #edbb83}.seal i{left:20px;top:16px;height:17px}.seal::before,.seal::after{width:13px;height:11px;left:21px;top:10px}.seal::after{left:9px;top:16px}.steps{font-size:12px;padding:2px;gap:0}.steps span{padding:6px 8px}.steps span:not([aria-current]){display:none}.game{grid-template-columns:minmax(0,1fr);gap:12px}.stage{position:relative;top:auto;border-radius:21px}.viewport{height:clamp(245px,42svh,360px)}.writing .viewport,.displaying .viewport{height:clamp(210px,33svh,280px)}.scene-glass,.drag-note{padding:6px 8px;font-size:12px;left:9px}.scene-glass{top:9px}.drag-note{bottom:9px}.toolstrip{right:8px;bottom:8px}.toolstrip button{width:39px;height:39px}.pin{min-height:35px;padding:6px 7px;font-size:13px}.places{padding:4px}.places button{font-size:14px;gap:5px;min-height:43px}.book-title{padding-top:10px;padding-bottom:10px}.book-content{padding-top:15px}.book{border-radius:19px}}
+
+body{min-height:100vh;min-height:100svh}
+
+</style>
+
+
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div class="title-group">
+      <div class="seal" aria-hidden="true"><i></i></div>
+      <div>
+        <p class="eyebrow">Unit 2 · 五年级英语写作</p>
+        <h1>午休后的校园</h1>
+      </div>
+    </div>
+    <nav class="steps" aria-label="课堂进度">
+      <span data-progress="explore" aria-current="step">选场景</span>
+      <span data-progress="write">写短文</span>
+      <span data-progress="board">贴海报</span>
+    </nav>
+  </header>
+  <div class="game">
+    <section class="stage" id="stage" aria-label="3D 校园">
+      <div class="viewport">
+        <canvas id="campus" aria-label="可旋转的立体校园模型"></canvas>
+        <div class="scene-glass"><span class="scene-dot"></span><span id="scene-label">校园全景</span></div>
+        <div class="pins" id="pins"></div>
+        <div class="toolstrip" aria-label="旋转视角">
+          <button id="turn-left" aria-label="向左转动" title="向左转动">↶</button>
+          <button id="reset-camera" aria-label="恢复视角" title="恢复视角">◎</button>
+          <button id="turn-right" aria-label="向右转动" title="向右转动">↷</button>
+        </div>
+        <p class="drag-note">拖动转一转</p>
+      </div>
+      <nav class="places" aria-label="场景">
+        <button type="button" data-scene="map" aria-pressed="true"><span class="place-icon map" aria-hidden="true"></span>全景</button>
+        <button type="button" data-scene="paper" aria-pressed="false"><span class="place-icon paper" aria-hidden="true"></span>教室</button>
+        <button type="button" data-scene="bottle" aria-pressed="false"><span class="place-icon bottle" aria-hidden="true"></span>走廊</button>
+        <button type="button" data-scene="lunch" aria-pressed="false"><span class="place-icon lunch" aria-hidden="true"></span>食堂</button>
+      </nav>
+    </section>
+    <section class="book" aria-label="写作手账">
+      <div class="book-title"><span id="book-title">改造手账</span><span class="book-tab" id="book-tab">选 2 处</span></div>
+      <div class="book-content">
+        <section id="explore-panel">
+          <h2>你想改造哪两处？</h2>
+          <p class="lead">午休结束了，校园里还留着一些小线索。选两处去看看，想想能做些什么。</p>
+          <div id="spot-list" class="spot-list"></div>
+          <div id="observe" class="observe" hidden></div>
+          <div id="selection" class="selection" aria-label="已选场景"></div>
+          <p class="status" id="selection-status" role="status"></p>
+          <button class="primary wide" id="start-writing" disabled>去写短文</button>
+        </section>
+        <section id="write-panel" hidden>
+          <button class="text-button top-back" id="change-scenes">返回改造手账</button>
+          <h2 class="prompt" lang="en">How can we make our school greener?</h2>
+          <p class="lead">用英语写 5–7 句。说说你看到了什么、两个地方各可以怎么改，再解释一个建议的理由。</p>
+          <div class="recall" id="recall"></div>
+          <details class="help">
+            <summary>打开词组和句型提示</summary>
+            <div id="writing-help"></div>
+          </details>
+          <label class="draft-label" for="draft">我的英文短文 <span id="draft-count"></span></label>
+          <textarea id="draft" lang="en" spellcheck="true" placeholder="At lunchtime, I saw..." maxlength="2400" rows="6"></textarea>
+          <fieldset class="checklist">
+            <legend>贴海报前，自己读一遍</legend>
+            <label><input type="checkbox" id="check-details">我写了两处具体做法，也说了一个理由。</label>
+            <label><input type="checkbox" id="check-verbs">我检查了 can / should 后的动词原形。</label>
+          </fieldset>
+          <p class="status" id="writing-status" role="status"></p>
+          <button class="primary wide" id="post">贴到校园公告栏</button>
+          <p class="save-label" id="save-label"></p>
+        </section>
+        <section id="board-panel" hidden>
+          <h2 id="board-title" tabindex="-1">已经贴到校园公告栏！</h2>
+          <article class="poster">
+            <div class="tape" aria-hidden="true"></div>
+            <h3 lang="en">How can we make our school greener?</h3>
+            <div id="poster-tags"></div>
+            <p id="poster-text" lang="en"></p>
+          </article>
+          <div class="board-actions">
+            <button class="secondary" id="edit">继续修改</button>
+            <button class="primary" id="copy">复制英文短文</button>
+          </div>
+          <p class="status" id="board-status" role="status"></p>
+        </section>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+
+window.CampusWorld = class CampusWorld {
+  constructor(canvas, positionPins) {
+    this.canvas = canvas;
+    this.context = canvas.getContext("2d");
+    this.depthRenderer = this.createDepthRenderer();
+    this.positionPins = positionPins;
+    this.motion = matchMedia("(prefers-reduced-motion: reduce)");
+    this.angle = .59;
+    this.goalAngle = this.angle;
+    this.scene = "map";
+    this.value = 0;
+    this.goalValue = 0;
+    this.models = new Map();
+    this.geometry = [];
+    this.decoration = [];
+    this.anchors = {};
+    this.frame = 0;
+    new ResizeObserver(() => this.requestDraw()).observe(canvas);
+    this.attachDrag();
+  }
+
+  attachDrag() {
+    let drag;
+    const canvas = this.canvas;
+    canvas.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      drag = {id:event.pointerId, x:event.clientX, angle:this.angle};
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener("pointermove", event => {
+      if (drag?.id !== event.pointerId) return;
+      this.angle = drag.angle + (event.clientX - drag.x) * .010;
+      this.goalAngle = this.angle;
+      this.requestDraw();
+    });
+    const stop = () => { drag = undefined; };
+    canvas.addEventListener("lostpointercapture", stop);
+    canvas.addEventListener("pointercancel", stop);
+  }
+
+  enter(scene, changed) {
+    if (this.scene !== scene) {
+      this.scene = scene;
+      this.angle = this.goalAngle = scene === "map" ? .52 : .44;
+      this.value = this.goalValue = changed ? 1 : 0;
+    } else {
+      this.goalValue = changed ? 1 : 0;
+    }
+    this.requestDraw();
+  }
+
+  rotate(amount) {
+    this.goalAngle = amount ? this.goalAngle + amount : (this.scene === "map" ? .52 : .44);
+    this.requestDraw();
+  }
+
+  requestDraw() {
+    if (this.frame) return;
+    this.frame = requestAnimationFrame(time => {
+      this.frame = 0;
+      const delta = Math.min(48, time - (this.lastTime || time - 17));
+      const blend = this.motion.matches ? 1 : 1 - Math.exp(-delta / 54);
+      this.lastTime = time;
+      this.angle += (this.goalAngle - this.angle) * blend;
+      this.value += (this.goalValue - this.value) * blend;
+      if (Math.abs(this.goalAngle - this.angle) < .001) this.angle = this.goalAngle;
+      if (Math.abs(this.goalValue - this.value) < .003) this.value = this.goalValue;
+      this.draw();
+      if (this.angle !== this.goalAngle || this.value !== this.goalValue) this.requestDraw();
+    });
+  }
+
+  face(points, color, layer = 0, direction) {
+    const [a,b,c] = points;
+    const u = b.map((p,i) => p-a[i]);
+    const v = c.map((p,i) => p-a[i]);
+    const cross = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const normal = direction || cross;
+    const len = Math.hypot(...normal) || 1;
+    const unit = normal.map(n => n / len);
+    const light = Math.max(.69, Math.min(1.13, .90 + .24*(-.38*unit[0]+.85*unit[1]+.33*unit[2])));
+    const rgb = color.match(/.{2}/g).map(p => parseInt(p,16));
+    const shaded = rgb.map(c => Math.min(255,Math.round(c*light)));
+    const fill = "rgb(" + shaded.join(",") + ")";
+    this.geometry.push({points,normal:unit,fill,shaded,layer});
+  }
+
+  box(x,y,z,w,h,d,color,turn=0,layer=0) {
+    const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+    const points = corners.map(([a,b,c]) => [x+a*w/2*Math.cos(turn)+c*d/2*Math.sin(turn),y+b*h/2,z-a*w/2*Math.sin(turn)+c*d/2*Math.cos(turn)]);
+    const sides = [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]];
+    sides.forEach(indices => this.face(indices.map(index => points[index]),color,layer));
+  }
+
+  cylinder(x,y,z,r,h,color,top=r,steps=14,layer=0) {
+    const ring = (size,level) => Array.from({length:steps},(_,i) => [x+size*Math.cos(i*2*Math.PI/steps),level,z+size*Math.sin(i*2*Math.PI/steps)]);
+    const bottom = ring(r,y-h/2), cap = ring(top,y+h/2);
+    bottom.forEach((point,i) => {
+      const next = (i+1)%steps;
+      this.face([point,cap[i],cap[next],bottom[next]],color,layer);
+    });
+    if (top > 0) this.face([...cap].reverse(),color,layer,[0,1,0]);
+    this.face(bottom,color,layer,[0,-1,0]);
+  }
+
+  oval(x,y,z,rx,ry,rz,color,bands=5,steps=10) {
+    for (let j=0;j<bands;j++) {
+      const latitude = k => -Math.PI/2 + Math.PI*k/bands;
+      const point = (k,i) => {
+        const az = i*2*Math.PI/steps;
+        return [x+rx*Math.cos(latitude(k))*Math.cos(az),y+ry*Math.sin(latitude(k)),z+rz*Math.cos(latitude(k))*Math.sin(az)];
+      };
+      for (let i=0;i<steps;i++) {
+        const points = [point(j,i),point(j+1,i),point(j+1,i+1),point(j,i+1)];
+        const centre = points.reduce((sum,p) => sum.map((s,k) => s+p[k]/4),[0,0,0]);
+        this.face(points,color,0,[(centre[0]-x)/rx,(centre[1]-y)/ry,(centre[2]-z)/rz]);
+      }
+    }
+  }
+
+  shadow(x,z,rx,rz) { this.decoration.push({x,z,rx,rz}); }
+
+  lawn(w,d,top="b5cf89") {
+    this.box(0,-.32,0,w-.13,.61,d-.13,"cba975",0,-90);
+    this.box(0,-.095,0,w,.23,d,top,0,-80);
+  }
+
+  tree(x,z,s=1,pink=false) {
+    this.shadow(x,z,.6*s,.4*s);
+    this.cylinder(x,.62*s,z,.11*s,1.24*s,"95694f",.075*s,8);
+    const colors = pink ? ["ecacaa","f3bcba","f5c4af"] : ["75aa79","9bc478","b1ce86"];
+    this.oval(x-.24*s,1.32*s,z+.04*s,.57*s,.67*s,.53*s,colors[0]);
+    this.oval(x+.23*s,1.52*s,z-.13*s,.60*s,.76*s,.55*s,colors[1]);
+    this.oval(x+.04*s,1.79*s,z+.13*s,.44*s,.54*s,.45*s,colors[2]);
+  }
+
+  flowers(x,z,s=1,color="ef9b94") {
+    [[0,0,.19],[.22,.10,.15],[-.15,.16,.23]].forEach(([dx,dz,h],i) => {
+      this.cylinder(x+dx*s,h*s/2,z+dz*s,.02*s,h*s,"639165",.017*s,5);
+      this.oval(x+dx*s,h*s,z+dz*s,.075*s,.046*s,.071*s,i===1?"f7d180":color,3,7);
+    });
+  }
+
+  shrub(x,z,s=1) {
+    this.oval(x,.25*s,z,.36*s,.28*s,.29*s,"7ba77b",4,8);
+    this.oval(x+.21*s,.19*s,z-.06*s,.27*s,.23*s,.24*s,"a1bc75",4,8);
+  }
+
+  roof(x,y,z,w,d,h,color) {
+    const l=x-w/2,r=x+w/2,f=z+d/2,b=z-d/2;
+    const a=[l,y,b],c=[l,y,f],e=[x,y+h,f],g=[x,y+h,b],i=[r,y,b],k=[r,y,f];
+    this.face([a,c,e,g],color,0,[-h,w/2,0]);
+    this.face([g,e,k,i],color,0,[h,w/2,0]);
+    this.face([c,k,e],"f6d9ad",0,[0,0,1]);
+    this.face([a,g,i],"e3c69a",0,[0,0,-1]);
+    for (let j=1;j<=8;j++) {
+      const edge=b+j*d/9;
+      this.face([[l,y+.008,edge],[l,y+.008,edge+.043],[x,y+h+.008,edge+.043],[x,y+h+.008,edge]],"e2a08d",0,[-h,w/2,0]);
+      this.face([[x,y+h+.008,edge],[x,y+h+.008,edge+.043],[r,y+.008,edge+.043],[r,y+.008,edge]],"e2a08d",0,[h,w/2,0]);
+    }
+  }
+
+  window(x,y,z,s=1) {
+    this.box(x,y,z,.61*s,.71*s,.14*s,"fdefcb");
+    this.box(x,y+.015*s,z+.079*s,.485*s,.56*s,.031*s,"7ea7aa");
+    this.box(x,y+.015*s,z+.100*s,.034*s,.56*s,.020*s,"f5e2b8");
+    this.box(x,y+.015*s,z+.100*s,.485*s,.034*s,.020*s,"f5e2b8");
+    this.box(x,y-.35*s,z+.065*s,.67*s,.08*s,.18*s,"c79373");
+  }
+
+  house(x,z,w,d,wall,top,style) {
+    this.shadow(x,z,w*.64,d*.71);
+    this.box(x,.10,z,w+.15,.18,d+.15,"e1bd87");
+    this.box(x,.92,z,w,1.64,d,wall);
+    const front = z+d/2;
+    this.box(x,.55,front+.04,.52,.92,.075,style==="hall"?"5c9688":"a16e4d");
+    this.box(x+.145,.49,front+.084,.058,.058,.028,"f5cd7b");
+    for (const offset of [-.31,.31]) this.window(x+w*offset,1.06,front,.76);
+    this.box(x,.12,front+.19,.69,.13,.33,"e0c59a");
+    this.box(x,.055,front+.36,.83,.09,.30,"e9cb9c");
+    this.box(x,1.76,z,w+.28,.11,d+.27,top);
+    if (style==="school") {
+      this.roof(x,1.80,z,w+.32,d+.33,.71,top);
+      this.cylinder(x,2.34,z,.12,.96,"a57b61",.085,8);
+      this.box(x+.19,2.80,z,.40,.24,.05,"edb879");
+    } else {
+      this.box(x,1.83,z,w+.18,.14,d+.21,top);
+      if (style==="food") {
+        for (let i=0;i<9;i++) this.box(x+(i-4)*w/10,1.37,front+.20,w/10,.095,.48,i%2?"fbecd1":"ed9b87");
+      } else {
+        for (const off of [-.44,.44]) this.box(x+off*w,.76,front+.19,.095,1.47,.095,"f4e5b8");
+        this.box(x,1.50,front+.19,w+.13,.14,.57,"8fbba3");
+      }
+    }
+  }
+
+  bench(x,z) {
+    for (const dx of [-.34,.34]) this.box(x+dx,.18,z,.105,.34,.33,"81907a");
+    for (const dz of [-.115,0,.115]) this.box(x,.35,z+dz,.93,.085,.105,"d99e68");
+    this.box(x,.52,z-.15,.93,.19,.058,"e2ae77");
+  }
+
+  buildMap() {
+    this.lawn(9,6.4);
+    this.box(0,.027,.27,8.78,.03,.75,"f0dcad",0,-70);
+    this.box(0,.029,1.66,.82,.03,2.24,"f0dcad",0,-69);
+    for (let i=0;i<14;i++) this.box((i-6.5)*.53,.054,.28,.47,.025,.48,i%3?"e6c99b":"f6e1b8",0,-62);
+    for (let i=0;i<4;i++) this.box(0,.053,1.01+i*.52,.51,.025,.46,"ecd5ab",0,-61);
+    this.house(-2.50,-1.37,2.60,1.72,"f1d7a8","df9381","school");
+    this.house(.51,-1.82,2.53,1.37,"e9e9bc","81af99","hall");
+    this.house(2.96,-.82,2.05,1.93,"f6d5b3","d89482","food");
+    this.tree(-3.8,1.44,1.05,true);
+    this.tree(2.81,2.23,.93,false);
+    this.tree(3.9,1.30,.74,false);
+    this.tree(-.88,-2.75,.67);
+    this.tree(3.94,-2.32,.68,true);
+    this.shrub(-3.83,-.50,.90);
+    this.shrub(-2.98,2.61,.88);
+    this.shrub(1.49,2.71,.75);
+    this.shrub(3.85,2.69,.9);
+    this.bench(-1.61,1.30);
+    this.flowers(-1.70,2.60,1.2);
+    this.flowers(-3.56,2.67,.95,"f6c18a");
+    this.flowers(1.30,1.23,1.1);
+    this.flowers(3.51,2.60,.92);
+    this.flowers(4.12,.2,1);
+    for (let i=0;i<5;i++) this.box(-.56+i*.28,.24,3.02,.10,.46,.11,"f8e3ac");
+    this.box(0,.34,3.02,1.26,.085,.08,"e1ad75");
+    this.anchors = {paper:[-2.72,2.31,-.20],bottle:[.63,2.05,-1.42],lunch:[3.12,2.00,.38]};
+  }
+
+  platform(color,edge) {
+    this.lawn(6.8,4.65,color);
+    this.box(0,-.03,0,6.54,.13,4.37,edge,0,-75);
+    for (let i=0;i<7;i++) for (let j=0;j<5;j++) {
+      this.box((i-3)*.91,.035,(j-2)*.83,.89,.047,.81,(i+j)%3===0?"fae9c7":edge,0,-66);
+    }
+  }
+
+  desk(x,z,w=2.65,depth=1.5,y=1.13) {
+    this.shadow(x,z,w*.63,depth*.69);
+    for (const a of [-1,1]) for (const b of [-1,1]) {
+      this.box(x+a*(w/2-.18),y*.47,z+b*(depth/2-.16),.13,y*.91,.13,"a77753");
+    }
+    this.box(x,y-.12,z,w-.08,.26,depth-.07,"cf9d69");
+    this.box(x,y,z,w,.14,depth,"ebbb81");
+  }
+
+  buildClassroom(value) {
+    this.platform("a4bf8d","e3c19b");
+    for (let i=0;i<9;i++) this.box(-2.89+i*.72,1.06,-2.10,.72,2.10,.17,i%2?"ead6a9":"f0dcb2");
+    this.box(-.22,1.29,-1.973,3.26,1.16,.13,"af8450");
+    this.box(-.22,1.30,-1.893,3.02,.95,.04,"578273");
+    for (let i=0;i<3;i++) this.box(-.61+i*.13,1.28-i*.13,-1.864,.94-i*.22,.033,.025,"d6e8bf");
+    this.box(.81,.77,-1.84,.17,.05,.12,"eee5b9");
+    this.window(2.33,1.34,-2.00,1.23);
+    this.desk(.10,.38,3.15,1.72,1.18);
+    this.bench(-.1,1.65);
+    this.box(-1.04,1.287,.28,.54,.09,.62,"7ea990",.22);
+    this.box(-1.06,1.338,.29,.50,.024,.58,"95bca5",.22);
+    this.cylinder(-.91,1.39,-.16,.092,.30,"dd9483",.115,10);
+    this.box(-.94,1.60,-.16,.032,.29,.035,"eac072",.24);
+    this.box(-.85,1.59,-.16,.032,.26,.035,"80ab84",.24);
+    this.cylinder(2.39,.24,-.76,.27,.43,"df987d",.33,12);
+    this.shrub(2.40,-.77,.79);
+    this.shrub(2.58,-.81,.64);
+    const cx=.41,cy=1.265+Math.sin(Math.PI*value)*.38,cz=.41;
+    const a=Math.PI*value, ct=Math.cos(a), st=Math.sin(a);
+    const point=(u,v,offset=0) => [cx+u,cy+v*st+offset*ct,cz+v*ct-offset*st];
+    const paper = (v1,v2,u1,u2,offset,color,normal) =>
+      this.face([point(u1,v1,offset),point(u1,v2,offset),point(u2,v2,offset),point(u2,v1,offset)],color,0,normal);
+    paper(-.57,.57,-.60,.60,.016,"fff4cf",[0,ct,-st]);
+    for(let i=0;i<5;i++) paper(-.36+i*.16,-.329+i*.16,-.39,.35-i*.05,.024,"b7956f",[0,ct,-st]);
+    paper(-.57,.57,-.60,.60,-.016,"fff9da",[0,-ct,st]);
+    this.anchors = {action:[.55,1.43,.60]};
+  }
+
+  cup(x,y,z,s=1) {
+    this.cylinder(x,y+.24*s,z,.145*s,.46*s,"e8aa93",.21*s,12);
+    this.cylinder(x,y+.45*s,z,.218*s,.075*s,"fbebc7",.218*s,12);
+    this.cylinder(x,y+.50*s,z,.052*s,.04*s,"bd8f70",.052*s,9);
+  }
+
+  buildHall(value) {
+    this.platform("9dbd91","d0dec0");
+    for(let i=0;i<7;i++) this.box(-2.82+i*.83,1.08,-2.08,.83,2.13,.18,"e3e8bd");
+    this.box(2.17,1.08,-1.96,1.21,2.03,.12,"79a493");
+    this.box(2.17,1.08,-1.88,.93,1.94,.07,"8ab6a4");
+    this.box(2.41,.99,-1.827,.07,.08,.045,"efcc81");
+    this.window(-1.05,1.18,-1.953,1.7);
+    this.window(.40,1.18,-1.953,1.7);
+    this.bench(-1.54,-.89);
+    this.box(-2.36,.30,-.94,.55,.59,.53,"df9e7a");
+    this.shrub(-2.32,-.91,1.25);
+    this.desk(.85,-.18,2.34,1.15,.92);
+    this.cylinder(-1.09,.34,.63,.39,.66,"81a991",.47,12);
+    this.cylinder(-1.09,.69,.63,.49,.13,"aad1af",.49,12);
+    this.cylinder(-1.09,.77,.63,.34,.024,"546f5b",.34,12);
+    if (value < .98) {
+      this.cup(-1.29,.77-.35*value,.68,1-.32*value);
+      this.cup(-.96,.77-.50*value,.61,.86-.26*value);
+      this.cup(.70,1.00-.37*value,-.21,1.04-.36*value);
+    }
+    if(value > .03) {
+      const lift = .34 - .34*value;
+      this.cylinder(.71,1.34+lift,-.18,.24,.70,"78b39c",.22,16);
+      this.cylinder(.71,1.73+lift,-.18,.22,.13,"8dc9af",.13,16);
+      this.cylinder(.71,1.88+lift,-.18,.136,.183,"527b64",.136,14);
+      this.cylinder(.71,1.34+lift,-.18,.247,.19,"b9dcc2",.242,16);
+    }
+    this.anchors = {action:[.65,1.94,-.08]};
+  }
+
+  dish(x,y,z,size) {
+    this.cylinder(x,y,z,size,.08,"f3d9b3",size,18);
+    this.cylinder(x,y+.052,z,size*.77,.04,"fff1cf",size*.77,18);
+  }
+
+  buildLunch(value) {
+    this.platform("cfad91","edc6a9");
+    for(let i=0;i<8;i++) this.box(-2.87+i*.815,1.02,-2.08,.815,2.01,.17,i%2?"f3d6a9":"eed0a7");
+    this.window(-2.11,1.22,-1.96,1.32);
+    this.box(.64,1.41,-1.967,2.57,.87,.10,"aa7a56");
+    this.box(.64,1.41,-1.895,2.43,.74,.04,"72927a");
+    for(let j=0;j<3;j++) this.box(.48,1.60-j*.178,-1.86,1.43-j*.19,.038,.025,"e6e5b3");
+    this.desk(.12,.35,3.47,1.72,1.11);
+    this.bench(.08,1.87);
+    this.box(.04,1.198,.32,2.76,.095,1.32,"c77f73");
+    this.box(.04,1.253,.32,2.54,.041,1.16,"e6a289");
+    this.dish(-.32,1.302,.30,.49);
+    this.dish(.72,1.302,.36,.35);
+    for(let i=0;i<4;i++) {
+      this.oval(.55+i*.104,1.41,.30+Math.sin(i)*.11,.135,.083,.077,i%2?"85a96c":"a5bd75",4,8);
+      this.oval(.64+i*.067,1.42,.41+Math.cos(i)*.06,.061,.058,.060,"e8a575",3,8);
+    }
+    const size=1-.49*value;
+    for(let i=0;i<20;i++) {
+      const r=.38*Math.sqrt(i/20);
+      const a=i*2.39996;
+      this.oval(-.32+Math.cos(a)*r*size,1.39+(.13-.25*r)*size,.30+Math.sin(a)*r*size,.118*size,.060*size,.099*size,i%3?"fff2d5":"f0daac",3,7);
+    }
+    this.box(-1.06,1.333,.30,.057,.049,.65,"a57556",.25);
+    this.box(-.96,1.333,.30,.057,.049,.65,"a57556",.25);
+    this.cup(1.41,1.20,-.08,.80);
+    this.anchors = {action:[-.34,1.65,.42]};
+  }
+
+  buildBoard() {
+    this.platform("a8c58a","e7d5a7");
+    this.tree(-2.48,-.75,.87,true);
+    this.tree(2.24,-1.02,.83,false);
+    this.bench(2.29,.94);
+    this.flowers(-2.50,1,1.4);
+    this.flowers(2.8,1.45,1.25,"eaa37c");
+    this.flowers(1.31,1.62,1,"ecb08b");
+    this.shrub(-2.29,1.31,1.05);
+    this.shadow(0,.1,2.0,.6);
+    for(const x of [-1.37,1.37]) this.box(x,1.22,0,.15,2.42,.20,"a17756");
+    this.box(0,1.60,0,3.06,1.77,.19,"bb8b5b");
+    this.box(0,1.61,.105,2.84,1.55,.034,"dfb67b");
+    this.box(0,2.55,0,3.26,.14,.47,"77a58a");
+    this.box(-.71,1.71,.139,.58,.84,.034,"f6ddae",-.035);
+    this.box(.89,1.65,.139,.55,.72,.034,"eeae9d");
+    this.box(.12,1.67,.164,.99,1.11,.04,"fff2c8");
+    this.box(.13,2.16,.196,.39,.12,.022,"ebaf95");
+    for(let j=0;j<5;j++) this.box(.11,1.97-j*.14,.194,.66-(j===4?.18:0),.032,.018,"91ac83");
+    this.anchors = {board:[.22,2.43,.40]};
+  }
+
+  model() {
+    const variable = this.scene !== "map" && this.scene !== "board";
+    const key = variable && this.value === 1 ? this.scene+"-after" : this.scene;
+    const canCache = !variable || this.value === 0 || this.value === 1;
+    if (canCache && this.models.has(key)) return this.models.get(key);
+    this.geometry = [];
+    this.decoration = [];
+    this.anchors = {};
+    const scenes = {map:"buildMap",paper:"buildClassroom",bottle:"buildHall",lunch:"buildLunch",board:"buildBoard"};
+    this[scenes[this.scene]](this.value);
+    const result = {geometry:this.geometry,decoration:this.decoration,anchors:this.anchors};
+    if (canCache) this.models.set(key,result);
+    return result;
+  }
+
+
+  createDepthRenderer() {
+    const surface = document.createElement("canvas");
+    const gl = surface.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+    if (!gl) return null;
+    const shader = (type, source) => {
+      const unit = gl.createShader(type);
+      gl.shaderSource(unit,source);
+      gl.compileShader(unit);
+      return unit;
+    };
+    const vert = shader(gl.VERTEX_SHADER,
+      "attribute vec3 position; attribute vec3 color; varying vec3 tint; void main(){ gl_Position=vec4(position,1.0); tint=color; }");
+    const frag = shader(gl.FRAGMENT_SHADER,
+      "precision mediump float; varying vec3 tint; void main(){ gl_FragColor=vec4(tint,1.0); }");
+    const program = gl.createProgram();
+    gl.attachShader(program,vert);
+    gl.attachShader(program,frag);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
+    const buffer = gl.createBuffer();
+    const position = gl.getAttribLocation(program,"position");
+    const color = gl.getAttribLocation(program,"color");
+    return (faces, width, height, dpr) => {
+      if (gl.isContextLost()) return null;
+      const w = Math.round(width*dpr), h = Math.round(height*dpr);
+      if (surface.width!==w || surface.height!==h) {
+        surface.width=w;
+        surface.height=h;
+      }
+      const size = faces.reduce((total,face)=>total+(face.points.length-2)*18,0);
+      const vertices = new Float32Array(size);
+      let offset = 0;
+      const vertex = ([x,y,z], [r,g,b]) => {
+        vertices[offset++] = x*2/width-1;
+        vertices[offset++] = 1-y*2/height;
+        vertices[offset++] = -z/15;
+        vertices[offset++] = r/255;
+        vertices[offset++] = g/255;
+        vertices[offset++] = b/255;
+      };
+      for (const {points,shaded} of faces) {
+        for(let i=1;i<points.length-1;i++) {
+          vertex(points[0],shaded);
+          vertex(points[i],shaded);
+          vertex(points[i+1],shaded);
+        }
+      }
+      gl.viewport(0,0,w,h);
+      gl.clearColor(0,0,0,0);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STREAM_DRAW);
+      gl.enableVertexAttribArray(position);
+      gl.enableVertexAttribArray(color);
+      gl.vertexAttribPointer(position,3,gl.FLOAT,false,24,0);
+      gl.vertexAttribPointer(color,3,gl.FLOAT,false,24,12);
+      gl.drawArrays(gl.TRIANGLES,0,offset/6);
+      return surface;
+    };
+  }
+
+  drawSky(ctx,width,height) {
+    const clouds = [[.14,.24,.90],[.84,.16,.81],[.92,.43,.38],[.28,.11,.43]];
+    for (const [x,y,size] of clouds) {
+      ctx.save();
+      ctx.translate(x*width,y*height);
+      const scale = Math.min(1,width/620)*size;
+      ctx.scale(scale,scale);
+      ctx.fillStyle = "#fffdf0a6";
+      ctx.beginPath();
+      ctx.ellipse(0,0,49,12,0,0,Math.PI*2);
+      ctx.ellipse(-13,-8,20,13,0,0,Math.PI*2);
+      ctx.ellipse(12,-9,21,17,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  draw() {
+    const {canvas,context:ctx} = this;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
+    if (canvas.width !== Math.round(width*dpr) || canvas.height !== Math.round(height*dpr)) {
+      canvas.width = Math.round(width*dpr);
+      canvas.height = Math.round(height*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,width,height);
+    this.drawSky(ctx,width,height);
+    const model = this.model();
+    const yaw=this.angle, pitch=this.scene==="map"?.49:.51;
+    const sx=Math.sin(yaw),cx=Math.cos(yaw),sy=Math.sin(pitch),cy=Math.cos(pitch);
+    const map = this.scene === "map";
+    const scale = Math.min(width/(map?11.35:9.35),height/(map?7.65:6.2));
+    const originY = height*(map?.598:.63);
+    const projection = ([x,y,z]) => {
+      const toward = x*sx+z*cx;
+      return [(x*cx-z*sx)*scale+width/2,(toward*sy-y*cy)*scale+originY,toward*cy+y*sy];
+    };
+    const cam = [sx*cy,sy,cx*cy];
+    const drawFace = ({points,fill}) => {
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = fill;
+      ctx.lineWidth = .75;
+      ctx.beginPath();
+      points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    };
+    const faces = [];
+    for (const {points,normal,fill,shaded,layer} of model.geometry) {
+      if (normal[0]*cam[0]+normal[1]*cam[1]+normal[2]*cam[2] < .001) continue;
+      const screen = points.map(projection);
+      const depth = screen.reduce((sum,p) => sum+p[2],0)/screen.length;
+      faces.push({points:screen,fill,shaded,layer,depth});
+    }
+    faces.sort((a,b) => a.layer-b.layer || a.depth-b.depth);
+    const shadow = (x,y,rx,ry,color) => {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(rx,ry);
+      const blur = ctx.createRadialGradient(0,0,.10,0,0,1);
+      blur.addColorStop(0,color);
+      blur.addColorStop(1,"#62785200");
+      ctx.fillStyle = blur;
+      ctx.beginPath();
+      ctx.arc(0,0,1,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    };
+    shadow(width/2,originY+scale*.99,scale*(map?5.5:4.25),scale*(map?2.30:1.98),"#516b4f68");
+    faces.filter(face=>face.layer<0).forEach(drawFace);
+    for (const blob of model.decoration) {
+      const [x,y] = projection([blob.x,.066,blob.z]);
+      shadow(x,y,blob.rx*scale,blob.rz*scale*.63,"#54664864");
+    }
+    const objects = faces.filter(face=>face.layer>=0);
+    const depthSurface = this.depthRenderer?.(objects,width,height,dpr);
+    if (depthSurface) ctx.drawImage(depthSurface,0,0,width,height);
+    else objects.forEach(drawFace);
+    const pinPoints = Object.fromEntries(Object.entries(model.anchors).map(([key,p])=>[key,projection(p)]));
+    this.positionPins(pinPoints,width,height);
+  }
+};
+
+</script>
+<script>
+"use strict";
+
+const spots = {
+  paper:{
+    name:"教室", brief:"只写了一面的纸", action:"把纸翻过来", reverse:"翻回正面",
+    before:"桌上的纸有一面写了字。另一面是什么样的？",
+    after:"纸的另一面还空着。下次画画或打草稿时，可以先用这一面。",
+    recall:"纸的一面写了字，另一面还能用。",
+    phrases:["both sides of the paper（纸的两面）","use the paper again（把纸再用一次）"]
+  },
+  bottle:{
+    name:"走廊", brief:"用过的一次性杯子", action:"换成自己的水瓶", reverse:"看原来的杯子",
+    before:"走廊的垃圾桶里有用过的一次性杯子，桌上还放着一个。",
+    after:"桌上换成了能天天带来的水瓶。想想明天带它来，能少用掉什么？",
+    recall:"自带可重复使用的水瓶，少用一次性杯子。",
+    phrases:["bring our own water bottles（自带水瓶）","use fewer paper cups（少用纸杯）"]
+  },
+  lunch:{
+    name:"食堂", brief:"盘子里剩下的饭", action:"先盛小份饭", reverse:"看看原来的饭量",
+    before:"午饭过后，托盘里还剩下一大团饭。下次盛饭时可以怎么做？",
+    after:"试试先盛一小份，吃完还饿就再添。想想这样为什么会少剩些饭。",
+    recall:"先盛小份饭，吃完还饿再添。",
+    phrases:["take a small portion first（先盛小份）","waste less food（少浪费食物）"]
+  }
+};
+
+const $ = id => document.getElementById(id);
+const spotIds = Object.keys(spots);
+const storageKey = "campus-garden-writing-v1";
+let storageOK = true;
+
+function readState() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+  } catch {
+    storageOK = false;
+    return {};
+  }
+}
+
+const previous = readState();
+const selected = Array.isArray(previous.selected)
+  ? [...new Set(previous.selected.filter(id=>spotIds.includes(id)))].slice(0,2)
+  : [];
+const changes = Object.fromEntries(spotIds.map(id=>[id,previous.changes?.[id]===true]));
+let mode = selected.length===2 && ["write","board"].includes(previous.mode) ? previous.mode : "explore";
+let scene = mode==="board" ? "board" : mode==="write" ? selected[0] : "map";
+
+const draft = $("draft");
+draft.value = typeof previous.draft==="string" ? previous.draft.slice(0,2400) : "";
+$("check-details").checked = previous.checkDetails===true;
+$("check-verbs").checked = previous.checkVerbs===true;
+
+function save() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify({
+      selected,changes,mode,draft:draft.value,
+      checkDetails:$("check-details").checked,checkVerbs:$("check-verbs").checked
+    }));
+    storageOK = true;
+  } catch {
+    storageOK = false;
+  }
+  $("save-label").textContent = storageOK ? "草稿自动保存在这台设备的浏览器里。" : "浏览器暂时无法保存草稿，请先复制内容再关闭。";
+}
+
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function button(text, className, activate) {
+  const node = make("button", text, className);
+  node.type = "button";
+  node.addEventListener("click",activate);
+  return node;
+}
+
+function putPins(points,width,height) {
+  for (const pin of $("pins").children) {
+    const point = points[pin.dataset.kind];
+    if (!point) continue;
+    const safe = Math.max(24,pin.offsetWidth/2+6);
+    pin.style.left = Math.max(safe,Math.min(width-safe,point[0]))+"px";
+    pin.style.top = Math.max(72,Math.min(height-60,point[1]))+"px";
+    pin.style.visibility = "visible";
+  }
+  const hallPin = $("pins").querySelector('[data-kind="bottle"]');
+  const lunchPin = $("pins").querySelector('[data-kind="lunch"]');
+  const paperPin = $("pins").querySelector('[data-kind="paper"]');
+  if (hallPin && lunchPin && paperPin) {
+    const items = [paperPin,hallPin,lunchPin].sort((a,b) => parseFloat(a.style.top)-parseFloat(b.style.top));
+    for(let i=1;i<items.length;i++) {
+      for(let j=0;j<i;j++) {
+        const first=items[j], next=items[i];
+        if(Math.abs(parseFloat(first.style.left)-parseFloat(next.style.left)) < (first.offsetWidth+next.offsetWidth)/2+7
+          && Math.abs(parseFloat(first.style.top)-parseFloat(next.style.top)) < 39) {
+          next.style.top = (parseFloat(first.style.top)+39)+"px";
+        }
+      }
+    }
+  }
+}
+
+const world = new CampusWorld($("campus"),putPins);
+
+function renderPins() {
+  const container = $("pins");
+  const retainFocus = container.contains(document.activeElement) ? document.activeElement.dataset.kind : "";
+  container.replaceChildren();
+  const add = (kind,label,activate) => {
+    const pin = button(label,"pin",activate);
+    pin.dataset.kind = kind;
+    pin.style.visibility = "hidden";
+    container.append(pin);
+  };
+  if (scene==="map") {
+    spotIds.forEach(id=>add(id,spots[id].name,()=>openScene(id)));
+  } else if (scene==="board") {
+    add("board","读我的海报",()=> $("board-title").focus());
+  } else {
+    add("action",changes[scene] ? spots[scene].reverse : spots[scene].action,performAction);
+  }
+  if (retainFocus==="action" && scene in spots) requestAnimationFrame(()=>container.querySelector('[data-kind="action"]')?.focus({preventScroll:true}));
+}
+
+function renderStage() {
+  $("scene-label").textContent = spots[scene]?.name || (scene==="board" ? "校园公告栏" : "校园全景");
+  $("campus").setAttribute("aria-label",(spots[scene]?.name || $("scene-label").textContent)+"的可旋转立体模型");
+  document.querySelectorAll("[data-scene]").forEach(node=>{
+    const id = node.dataset.scene;
+    node.setAttribute("aria-pressed",String(id===scene));
+  });
+  renderPins();
+  world.enter(scene,changes[scene]);
+}
+
+function openScene(id, scroll = false) {
+  if (mode==="board") {
+    mode="write";
+    renderMode();
+    save();
+  }
+  $("selection-status").textContent = "";
+  scene=id;
+  renderStage();
+  if(mode==="explore") renderExplore();
+  if(mode==="write") renderRecall();
+  if(scroll && matchMedia("(max-width: 720px)").matches) $("stage").scrollIntoView({block:"nearest"});
+}
+
+function performAction() {
+  if (!spots[scene]) return;
+  changes[scene] = !changes[scene];
+  renderStage();
+  if(mode==="explore") renderExplore();
+  if(mode==="write") renderRecall();
+  save();
+}
+
+function toggleSelection(id) {
+  const index = selected.indexOf(id);
+  const selectionStatus = $("selection-status");
+  selectionStatus.textContent = "";
+  if (index>=0) {
+    selected.splice(index,1);
+  } else if (selected.length<2) {
+    selected.push(id);
+  } else {
+    selectionStatus.textContent = "已经选了两处。想换一个，先点掉下面一个已选场景。";
+    return;
+  }
+  renderExplore();
+  save();
+}
+
+function renderExplore() {
+  const list = $("spot-list");
+  list.replaceChildren();
+  spotIds.forEach(id=>{
+    const item = spots[id];
+    const control = button("","spot",()=>openScene(id,true));
+    const icon = make("span","","medal");
+    icon.append(make("i","","place-icon "+id));
+    icon.setAttribute("aria-hidden","true");
+    const label= make("span","","spot-text");
+    label.append(make("strong",item.name),make("small",item.brief));
+    control.append(icon,label,make("span",selected.includes(id)?"已选":"走进去","spot-tag"));
+    list.append(control);
+  });
+  list.hidden = scene!=="map";
+  const observe = $("observe");
+  observe.replaceChildren();
+  observe.hidden = scene==="map";
+  if (spots[scene]) {
+    const id=scene, item=spots[id];
+    const actions=make("div","","observe-actions");
+    actions.append(
+      button(changes[id]?item.reverse:item.action,"secondary",performAction),
+      button(selected.includes(id)?"取消选中":"选这个场景","primary",()=>toggleSelection(id))
+    );
+    observe.append(make("h3",item.name+"里的小线索"),make("p",changes[id]?item.after:item.before),actions);
+    if (selected.length<2) {
+      const back=button("回全景继续选","text-button",()=>openScene("map",true));
+      back.style.marginTop="9px";
+      observe.append(back);
+    }
+  }
+  const selection = $("selection");
+  selection.replaceChildren();
+  selected.forEach(id=>{
+    const remove=button(spots[id].name+" ×","slot filled",()=>toggleSelection(id));
+    remove.setAttribute("aria-label","取消选择"+spots[id].name);
+    selection.append(remove);
+  });
+  for(let i=selected.length;i<2;i++) selection.append(make("span","待选场景","slot"));
+  $("start-writing").disabled = selected.length!==2;
+  $("book-tab").textContent = selected.length+" / 2 已选";
+}
+
+function renderRecall() {
+  const recall=$("recall");
+  recall.replaceChildren();
+  for(const id of selected) {
+    const item=spots[id];
+    const row=make("div","","recall-card");
+    const detail=make("p");
+    detail.append(make("strong",item.name),document.createTextNode(" · "+(changes[id]?item.recall:item.before)));
+    const review=button(scene===id?"正在看":"回看","secondary",()=>openScene(id,true));
+    review.setAttribute("aria-label","回看"+item.name);
+    row.append(detail,review);
+    recall.append(row);
+  }
+  const help=$("writing-help");
+  help.replaceChildren();
+  selected.forEach(id=>help.append(make("p",spots[id].name+"  "+spots[id].phrases.join(" / "),"phrase")));
+  const starters=make("p","I saw … / We can … / We should … because …");
+  starters.lang="en";
+  help.append(starters);
+}
+
+function refreshDraft() {
+  const words=draft.value.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[];
+  $("draft-count").textContent=words.length ? words.length+" 个英文词" : "";
+  const suggestion = draft.value.match(/\b(?:can|should)\s+to\b/i);
+  $("writing-status").textContent=suggestion ? "读读 “"+suggestion[0]+"” 这一处，再检查情态动词后面的动词。" : "";
+  return words.length;
+}
+
+function renderBoard() {
+  $("poster-text").textContent = draft.value.trim();
+  $("poster-tags").replaceChildren(...selected.map(id=>make("span",spots[id].name)));
+}
+
+function renderMode() {
+  document.body.classList.toggle("writing",mode==="write");
+  document.body.classList.toggle("displaying",mode==="board");
+  for(const section of ["explore","write","board"]) {
+    $(section+"-panel").hidden = mode!==section;
+    const progress=document.querySelector('[data-progress="'+section+'"]');
+    if(mode===section) progress.setAttribute("aria-current","step");
+    else progress.removeAttribute("aria-current");
+  }
+  $("book-title").textContent = {explore:"改造手账",write:"英语写作",board:"校园公告栏"}[mode];
+  if(mode==="explore") renderExplore();
+  if(mode==="write") {
+    $("book-tab").textContent="写 5–7 句";
+    renderRecall();
+    refreshDraft();
+  }
+  if(mode==="board") {
+    $("book-tab").textContent="已贴好";
+    $("board-status").textContent="";
+    renderBoard();
+  }
+}
+
+function changeMode(next, nextScene, focus) {
+  mode = next;
+  scene = nextScene;
+  renderMode();
+  renderStage();
+  save();
+  if (focus) $(focus).focus();
+}
+
+document.querySelectorAll("[data-scene]").forEach(node=>node.addEventListener("click",()=>openScene(node.dataset.scene)));
+$("turn-left").addEventListener("click",()=>world.rotate(-.37));
+$("turn-right").addEventListener("click",()=>world.rotate(.37));
+$("reset-camera").addEventListener("click",()=>world.rotate(0));
+$("start-writing").addEventListener("click",()=>changeMode("write",selected.includes(scene)?scene:selected[0],"draft"));
+$("change-scenes").addEventListener("click",()=>changeMode("explore","map"));
+$("edit").addEventListener("click",()=>changeMode("write",selected[0],"draft"));
+$("post").addEventListener("click",()=>{
+  if(!refreshDraft()) {
+    $("writing-status").textContent="先写下你看到的变化和建议，再贴到公告栏。";
+    draft.focus();
+    return;
+  }
+  changeMode("board","board","board-title");
+});
+draft.addEventListener("input",()=>{
+  $("check-details").checked=false;
+  $("check-verbs").checked=false;
+  refreshDraft();
+  save();
+});
+$("check-details").addEventListener("change",save);
+$("check-verbs").addEventListener("change",save);
+$("copy").addEventListener("click",async ()=>{
+  try {
+    await navigator.clipboard.writeText(draft.value.trim());
+    $("board-status").textContent="英文短文已复制。";
+  } catch {
+    const selection=window.getSelection();
+    const range=document.createRange();
+    range.selectNodeContents($("poster-text"));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $("board-status").textContent="短文已选中，可以用系统菜单复制。";
+  }
+});
+renderMode();
+renderStage();
+save();
+
+</script>
+</body>
+</html>
