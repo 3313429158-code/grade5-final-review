@@ -1414,6 +1414,9 @@ body .direct-hero.personal h1,body .direct-hero.personal p{text-shadow:0 1px 5px
 @media(prefers-reduced-motion:reduce){#inkflip{transition:none}.ink .inkhero{animation:none}}
 .quiz-mode details[data-question^="InkM"] .material:has(.inkfigure){max-height:none;overflow:visible}
 .inkhead .inkhero{opacity:1}
+
+.inkdetail mark{background:#f9e5aa;color:#583418;padding:1px 2px;border-radius:3px}
+.inkdetail .ink-tip,.feedback .ink-tip{background:#fff6e5;color:#764125;padding:10px 13px;border-radius:9px;border-left:3px solid #c68645;line-height:1.7;margin:9px 0}
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner">
@@ -2052,7 +2055,7 @@ function shortQueue(sub,ids){
 function buildRound(sub,queue,label,opts){
  return {ids:[...new Set(queue.map(id=>stepMap[id].q.id))],queue,index:0,label,sub,opts:{...opts,sub,short:true},records:{},finished:false,draft:{},selected:null,submitted:false,showScratch:false}
 }
-function bringRound(z){
+function bringRound(z){if(z.opts.ink)Pens.refreshOrders(z);
  if(screen==='reward-manager'||screen==='teacher')teacherUntil=0;
  closeDialog();session=z;session.showScratch=false;screen='quiz';saveResume();render();window.scrollTo(0,0)
 }
@@ -2180,7 +2183,7 @@ function studyHelp(q,s){
  if(!hint||session.submitted)return '';
  return '<details class="thought" '+(session.helpOpen?'open':'')+'><summary>'+islandArt(0,'guide-icon')+'想一想'+(guideDiagram(q.id)?' · 看示意图':'')+'</summary><p>'+esc(hint)+'</p>'+guideDiagram(q.id)+'</details>'
 }
-function materialText(q,s){
+function materialText(q,s,show=false){
  let body=q.context||'';
  if(/^E06[0-4]$/.test(q.id)){
   const [title,...lines]=body.split('\n');
@@ -2188,7 +2191,7 @@ function materialText(q,s){
  }else if(/^E06[5-9]$/.test(q.id)){
   const lines=body.split('\n');body=lines.slice(0,6).join('\n')+'\n\n'+lines.slice(6).join(' ')
  }
- const hit=session?.submitted&&clue(q,s);
+ const hit=(show||session?.submitted)&&clue(q,s);
  const display=t=>/^E06[0-9]$/.test(q.id)?t.replace(/^([^\n]+)\n/,'<b class="reader-title">$1</b>'):t;
  if(!hit)return display(esc(body));
  const pattern=hit.split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+');
@@ -3374,44 +3377,98 @@ function toolEvents(){
 const Pens=(()=>{
 const groups=[],pool={},rounds={},num=x=>+x.toFixed(5),nums=a=>a.map(x=>typeof x==='number'?String(num(x)):x),m='math',e='english';
 let group,edition;
+const mathErrors=Object.fromEntries(`分界点|你把第一档的用量全按第二档单价算了。先画出分界点，看看有没有超过。|你多收了一个单位。用量刚好到分界点，超出量是 0。
+进一计费|你按实际多出的 0.1 计费了。这里有“不足 1 按 1 计”的约定。|只算第一档会漏掉那 0.1。超过一点点也要付一个单位的钱。
+小老师找错|你已经付了第一档的钱，第二项却又把全部用量算了一次。|第一项把超出的部分也按低价收了，第二项又收了一次高价。
+逆推总量|你算出的是第二档的用量。第一档的钱已经付过了，记得把那段用量加回来。|把这个数代回去，费用比账单少了一份第二档单价。
+预算与检验|多用半个单位也要按整个单位收费，余下的钱不够。|余款只够半份单价，不能再买一个完整的计费单位。
+续重进一|你对整件包裹进一了，还要去掉已经算在首重里的 1 千克。|续重还有不足 1 千克的零头，按规则也要收 1 千克的钱。
+选对价目行|你用的是市内价格。题目寄往市外，首重和续重都要换到市外那一行。|首重的 1 千克已经交过钱，不能再算续重。
+首重加回|你求出了续重。题目问包裹总重，还包括首重的 1 千克。|把你的重量减去首重，再算一次钱，看看超出了多少。
+三段收费|超过 5 千米的部分单价已经变化，不能继续每千米收 1.8 元。|你少算了尾数。最后不足 1 千米的部分仍要按 1 千米收费。
+两种方案|差额算对了，省钱的是总价更低的那辆车。|差额多了 0.9 元，检查甲车最后不足 1 千米的费用。
+找一份量|这是两份再加一点的价钱。先找被拿来乘 2 的那件商品。|预算是能花的钱，比较倍数时用的是一件商品的价钱。
+倍数与差|把多出的部分放进括号，乘 2 后就把它算了两次。|“还多”说明比两份更长，线段末尾要往右再接一段。
+合并与代入|你只减了第二件商品的价钱，第一件也要付钱。|你算出了花掉的钱。题目问还剩多少，别忘了从预算里减去。
+同向求差|两车同向，货车走过的部分和客车走过的重叠，求相差的路程要做减法。|客车的速度也要乘时间，不能拿每小时的速度直接减去路程。
+相向求和|两辆车从两头靠近，两段路程都要从全长里扣掉。|你算出的是两辆车已经行驶的总路程，还差最后一步。
+积的小数点|积大了 10 倍。小数点要再往左移一位。|积小了 10 倍。小数点要往右移一位。
+积的大小|只有取全长的 1 倍，长度才相等。|把全长平均分成 10 份，只拿出 8 份，会比全长更短。
+提取相同因数|两个乘数相减只差 1。检查一下括号里减法的小数点。|1 只是括号里的得数，还要乘提出来的相同因数。
+估大与实付|你比较的是估计的总价。往大估后超出，实际买时仍有可能够。|把单价乘 6 后还有几角几分找零，不能把总价直接按整元结账。
+末步取近似值|每度电的价格先取近似值，会把误差放大。应先用完整的单价算总价。|看总价的千分位，达到 5 才给百分位加 1。
+商不变|除数扩大了 100 倍，被除数却只扩大了 10 倍。|只移动除数的小数点，商会变成原来的百分之一。
+保留一位小数|比正确结果多了 0.1。看百分位判断一次即可，不要重复进位。|结果少了 0.1。检查商的十分位，以及百分位是否需要进一。
+连除简算|把两个除数倒过来相除，不能代替原来的两次除法。|连续除两次，可以一次除以两个除数的积，不能用和。
+去尾与进一|绳子的段数对了，但剩余的果汁也要有瓶子装。|瓶子数对了，剩下的绳子长度不够再剪一整段。
+循环节定位|你取到了目标数字后面的一位。从小数点后的第 1 位开始数。|你往前错了一位。先把每三位圈成一组，再从组的第一位数。
+梯形的两底|找到下面的长底后，还要加上和它平行的上底。|你加的是上底和高。下面的长边才是另一条底。
+梯形面积|你算的是两个相同梯形拼出的平行四边形面积。|你算出了整个长方形，右侧的三角形不属于菜地。
+反求高|你求出的是高的一半。面积公式原来有除以 2，反推时要先乘 2。|高多算了一倍。把它代回梯形面积公式检查。
+共用高|这是菜地面积，整个院子还包括旁边的花圃。|你只求了三角形花圃，题目问的是整块长方形。
+围栏与面积|篱笆围了三条边，其中一条是高，先扣掉它。|你算出了两底之和乘高，求一个梯形还要除以 2。
+找隐藏的底|这是绿色梯形的上底。把整条长边减去它，才得到黄色部分的水平边。|这是整条长边，绿色部分已经占了一段。
+阴影面积|底和高找对了。三角形只占同底等高长方形的一半。|整个花园包含绿色梯形，先找出浅黄色三角形自己的底。
+平移补形|你用平方米减了米。小路的底要先乘高，才能从总面积里减去。|平移后剩下的草地拼成了长方形，面积不用除以 2。
+等高比底|两个三角形的面积公式都有除以 2，比较时不必再乘 2。|底增加的是长度，不能直接和面积相加。看看大底是小底的几倍。
+面积单位与产量|道路上不种菜。先用总面积减掉道路面积。|收获量用千克，道路面积用平方米，不能直接相减。
+俯视图|图中有一格标着 0，那个位置上没有积木。|同一位置叠了几层，从上面都只能看见最上面的一块。
+数总块数|这是有积木的位置数，每一摞下面藏着的也要计入。|方格数和积木总数不同。标 0 的格子没有积木，有的格子叠了好几层。
+正面轮廓|你只读了后排。若前面那一摞更高，要换成前面的层数。|你只读了前排。若后面更高，伸出来的部分也看得见。
+左面轮廓|从左看，同一排的积木会重叠。每一排只数最高的那一摞。|这是全部积木的数量，里面有从左边看被挡住的。
+反推最少块数|底层确实有 6 块，还要补出正面能看到的更高层。|这是前后两摞都堆到最高的摆法。要求最少，每列只堆高其中一摞。
+数平移格数|向左移动时已经越过了竖直虚线，还会停在它的右边吗？|核对竖直方向。最后的点还在 O 上方，没有移到 O 下方。
+轴对称|这是点到对称轴的距离。轴另一边还有同样长的一段。|对称轴竖直，只数水平方向的格子，不加上下的格数。
+顺时针 90°|你画的是逆时针方向。想象时针从 12 走到 3。|方向选对了，横竖格数要对调。原来向右的距离会转到下方。
+半周旋转|你只做了左右对称，转半周时上下方向也会反过来。|转半周只改变左右、上下的方向，横竖格数不交换。
+连续变换|平移后的点在正右边。逆时针转动时，想象从钟面 3 点转到 12 点。|向下平移已经消除了上下的距离，旋转半径要看原来向右的格数。
+可能性大小|袋里还有红球，白球多也不能保证一定摸到。|球的大小相同，但两种颜色的球数不同。
+放回后再摸|上几次的结果不能让下一次必定出现白球。|每次摸完都放回，红球所占的份数没有变大。
+比赛公平|这是白球总数。袋里已经有一部分红球，只补相差的个数。|你把两种球的个数相加了。要补到一样多，应先比较相差几个。
+共用一边|相邻正方形共用的小棒不能算两次。|每多一个正方形只加 3 根，但第一个要用 4 根。
+两端不摆|这是间隔的段数。两端都不摆时，灯数比段数少 1。|你按两端都摆计算了。把头尾两盏去掉再数。`.split('\n').map(line=>{const [name,...tips]=line.split('|');return [name,tips]}));
 function make(sub,name,desc,art){
  group={id:(sub===m?'M':'E')+(groups.filter(x=>x.sub===sub).length+1),name,sub,desc,art,sets:[]};groups.push(group)
 }
 function begin(i){edition=i;group.sets[i]=[]}
 function put(skill,ctx,prompt,answers,why,detail='',graph='',hit='',level=0){
  const arr=group.sets[edition],index=arr.length,id='Ink'+group.id+'_'+edition+'_'+index,k=id+'.a',sub=group.sub;
- const opts=nums(answers),answer=opts[0],s={id:k,mode:'choice',opts:shuffle(opts),answer,expected:answer,explain:why,prompt};
- const q={id,sub,cat:sub===m?[8,8,7,11,12,3,5,10,13,14][groups.indexOf(group)]:[3,3,3,3,3,2,8,8,5,5,5,5,7,7,6,6][index],steps:[s],title:'',context:ctx,source:'期末笔试 · 自编变式',difficulty:['基础','基础','进阶','综合','挑战'][(level||index+1)-1],answer,explain:why,ink:{index,skill,group:group.id,edition,graph,detail}};
+ const opts=nums(answers),answer=opts[0],wrongTips=sub===m?Object.fromEntries(opts.slice(1).map((v,j)=>[v,mathErrors[skill][j]])):{},s={id:k,mode:'choice',opts:shuffle(opts),answer,expected:answer,explain:why,prompt};
+ const q={id,sub,cat:sub===m?[8,8,7,11,12,3,5,10,13,14][groups.indexOf(group)]:[3,3,3,3,3,2,8,8,5,5,5,5,7,7,6,6][index],steps:[s],title:'',context:ctx,source:'期末笔试 · 自编变式',difficulty:['基础','基础','进阶','综合','挑战'][(level||index+1)-1],answer,explain:why,ink:{wrongTips,index,skill,group:group.id,edition,graph,detail}};
  arr.push(k);pool[k]=q;byId[id]=q;stepMap[k]={q,s};if(hit)evidence[id]=hit
 }
 const svg=(name,body,h=145)=>'<svg class="inkfigure" viewBox="0 0 340 '+h+'" role="img" aria-label="'+name+'"><g fill="#d9eee3" stroke="#397569" stroke-width="2" stroke-linejoin="round">'+body+'</g></svg>';
 const T=(x,y,t)=>'<text x="'+x+'" y="'+y+'" stroke="none" fill="#364942" font-size="14" text-anchor="middle">'+t+'</text>';
 function segments(a,b){return svg('分段线段图，长度为示意','<path d="M20 42H192" stroke-width="6"/><path d="M192 42H320" stroke="#c57342" stroke-width="6"/><path d="M20 34v16 M192 31v22 M320 34v16"/>'+T(106,24,a)+T(256,24,b)+T(170,72,'按题意分段理解'),83)}
+function taxiSteps(k,price){
+ const at=n=>20+300*n/k
+ return svg('出租车三段计价线段图','<path d="M20 44H'+at(2)+'" stroke-width="8"/><path d="M'+at(2)+' 44H'+at(5)+'" stroke-width="8" stroke="#c48336"/><path d="M'+at(5)+' 44H320" stroke-width="8" stroke="#9074ac"/>'+[0,2,5,k].map(n=>T(at(n),27,n)+'<path d="M'+at(n)+' 36v16"/>').join('')+T(at(1),72,price+' 元')+T(at(3.5),72,'3 × 1.8')+T(at((5+k)/2),72,(k-5)+' × 0.9')+T(170,97,'上面标里程（千米），下面算各段车费（元）'),108)
+}
 function pair(a,b,c){return svg('两条线段比较数量','<path d="M70 30h145M70 70h145" stroke-width="6"/><path d="M215 70h84" stroke="#c57342" stroke-width="6"/><path d="M70 21v18M215 21v18M70 61v18M215 61v18M299 61v18"/>'+T(34,35,a)+T(34,75,b)+T(144,21,c)+T(260,58,'多的部分'),90)}
 function series(fn){for(let i=0;i<3;i++){begin(i);fn(i)}}
 make(m,'长安小掌柜','分段收费 · 正算与倒推',7)
 series(i=>{
  const [thing,unit,h,p,v,inc]=[['用水','吨',20,1.8,2.6,4],['用电','度',80,0.5,0.8,12],['用气','立方米',15,2.4,3.2,6]][i];
- const f=num(h*p),total=h+inc,c=num(f+inc*v),ctx='小满家本月的'+thing+'收费单规定，前 '+h+' '+unit+'每'+unit+' '+p+' 元，超过 '+h+' '+unit+'的部分每'+unit+' '+v+' 元。超出部分不足 1 '+unit+'按 1 '+unit+'计。';
- const g=segments('前 '+h+' '+unit+' × '+p+' 元','超出量 × '+v+' 元');
+ const f=num(h*p),total=h+inc,c=num(f+inc*v),ctx='小满家的'+thing+'收费单规定，前 '+h+' '+unit+'每'+unit+' '+p+' 元，超过 '+h+' '+unit+'的部分每'+unit+' '+v+' 元。超出部分不足 1 '+unit+'按 1 '+unit+'计。';
+ const g=segments('前 '+h+' '+unit+' × '+p+' 元','超出计费量 × '+v+' 元');
  put('分界点',ctx,'恰好用了 '+h+' '+unit+'，需要付多少元？',[f,h*v,f+v],'“超过”才进入第二档。刚好到分界点，全部按第一档算，'+h+' × '+p+' ＝ '+f+'（元）。','把全部用量按高价算，或者多收一个单位，都越过了分界点。',g)
  put('进一计费',ctx,'实际用了 '+num(h+.1)+' '+unit+'，应付多少元？',[f+v,f+.1*v,f],'先减去 '+h+'，多出 0.1 '+unit+' 要按 1 '+unit+' 收。'+f+' ＋ '+v+' ＝ '+num(f+v)+'（元）。','0.1 不能舍去，也不能直接乘第二档单价。',g)
  put('小老师找错',ctx,'本月用了 '+total+' '+unit+'。同桌写成 '+total+' × '+v+'，怎样改才对？',[h+' × '+p+' ＋ '+inc+' × '+v,h+' × '+p+' ＋ '+total+' × '+v,total+' × '+p+' ＋ '+inc+' × '+v],'把总量切成两段，'+total+' − '+h+' ＝ '+inc+'。各算各的单价，再相加得 '+c+' 元。','另两种算法都有一部分被重复收费。',g)
- put('逆推总量',ctx,'奶奶只记得这月交了 '+c+' 元。这个月最多用了多少'+unit+'？',[total,inc,total-1],'先扣第一档 '+f+' 元。余下 '+num(c-f)+' 元能付 '+inc+' 个超额单位。再加回 '+h+'，最多 '+total+' '+unit+'。代回两段费用正好是 '+c+' 元。','只写 '+inc+'，回答的是超出量。',g)
+ put('逆推总量',ctx,'奶奶只记得这月交了 '+c+' 元。这个月最多用了多少'+unit+'？',[total,inc,total-1],'先扣第一档 '+f+' 元。余下 '+num(c-f)+' 元，用 '+num(c-f)+' ÷ '+v+' ＝ '+inc+' 求出超出部分的计费量。再加回第一档，'+h+' ＋ '+inc+' ＝ '+total+'（'+unit+'）。为什么问“最多”？用 '+num(total-.5)+' '+unit+' 也收 '+c+' 元，再超过 '+total+' '+unit+' 才会多收一份。','只写 '+inc+'，回答的是超出量。',g)
  const b=num(c+v*.5)
- put('预算与检验',ctx,'下月最多花 '+b+' 元。最多能用多少'+unit+'？',[total,total+.5,total+1],'先扣 '+f+' 元。余款能付 '+inc+' 个完整的超额单位。用 '+total+' '+unit+' 收 '+c+' 元，再多一点就要 '+num(c+v)+' 元，超过预算。','预算只能买得起完整的计费单位。',g)
+ put('预算与检验',ctx,'下月仍按这张收费单计费，最多花 '+b+' 元。最多能用多少'+unit+'？',[total,total+.5,total+1],'先扣第一档，'+b+' − '+f+' ＝ '+num(b-f)+'（元）。再算 '+num(b-f)+' ÷ '+v+' ＝ '+(inc+.5)+'。只够付 '+inc+' 个完整单位，所以最多用 '+h+' ＋ '+inc+' ＝ '+total+'（'+unit+'）。用 '+total+' '+unit+' 收 '+c+' 元，再多一点就要 '+num(c+v)+' 元，超过预算。','预算只能买得起完整的计费单位。',g)
 })
 make(m,'驿站小管家','比较方案 · 多段计费',10)
 series(i=>{
  const [f,p,n,other]=[[15,5,3,22],[12,4,4,18],[10,3,5,17]][i],w=num(n+.4),bill=f+n*p;
- let ctx='小猫寄出一盒书。市内首重 1 千克收 '+f+' 元，续重每千克 '+p+' 元。市外首重 1 千克收 '+other+' 元，续重每千克 '+(p+3)+' 元。两地续重不足 1 千克都按 1 千克计。'
+ let ctx='小猫准备寄一箱书。市内首重 1 千克收 '+f+' 元，续重每千克 '+p+' 元。市外首重 1 千克收 '+other+' 元，续重每千克 '+(p+3)+' 元。两地续重不足 1 千克都按 1 千克计。'
  put('续重进一',ctx,'寄 '+w+' 千克到市外，续重按几千克计费？',[n,n+1,n-1],'首重只扣一次。'+w+' − 1 ＝ '+num(w-1)+'，向上取整到 '+n+' 千克。','先扣首重，再对剩下的重量进一。')
  put('选对价目行',ctx,'寄 '+w+' 千克到市外，应付多少元？',[other+n*(p+3),bill,other+(n+1)*(p+3)],'选择市外这一行。续重按 '+n+' 千克计，'+other+' ＋ '+n+' × '+(p+3)+' ＝ '+(other+n*(p+3))+'（元）。','不能混用市内价，也不要把首重再算一遍。')
- put('首重加回',ctx,'现在改寄市内，预算 '+bill+' 元，最多能寄多少千克？',[n+1,n,n+2],'先减市内首重费。余款 '+(bill-f)+' 元可付 '+n+' 千克续重。总重最多是 1 ＋ '+n+' ＝ '+(n+1)+' 千克。','把最大重量代回，费用正好等于预算。',segments('首重 1 千克','续重按整千克付费'))
+ put('首重加回',ctx,'寄往市内，预算 '+bill+' 元，最多能寄多少千克？',[n+1,n,n+2],'先选市内价。扣掉首重费用，('+bill+' − '+f+') ÷ '+p+' ＝ '+n+'（千克），这是续重。再加回首重，1 ＋ '+n+' ＝ '+(n+1)+'（千克）。检验一下，'+f+' ＋ '+n+' × '+p+' ＝ '+bill+'（元），再多 0.1 千克就要多收 '+p+' 元。','把最大重量代回，费用正好等于预算。',segments('首重 1 千克','续重按整千克付费'))
  let price=[8,9,10][i],d=[6.5,7.1,8.7][i],k=Math.ceil(d),fee=num(price+3*1.8+(k-5)*.9);
  ctx='书展散场后回家，全程 '+d+' 千米。甲车起步 2 千米内 '+price+' 元，超过 2 千米至 5 千米的部分每千米 1.8 元，超过 5 千米的部分每千米 0.9 元。全程不足整千米的尾数按 1 千米计。乙车走全程一口价 20 元。';
- put('三段收费',ctx,'坐甲车要付多少元？',[fee,price+(k-2)*1.8,fee-.9],'先把全程按 '+k+' 千米计。中间一段始终是 5 − 2 ＝ 3 千米。'+price+' ＋ 3 × 1.8 ＋ '+(k-5)+' × 0.9 ＝ '+fee+'（元）。','中间一段从第 2 千米结束处开始算。',segments('起步＋中段至 5 千米','其余 × 0.9 元'))
- put('两种方案',ctx,'哪种方式更省钱，省多少？',['甲车省 '+num(20-fee)+' 元','乙车省 '+num(20-fee)+' 元','甲车省 '+num(20-fee+.9)+' 元'],'先统一比较全程费用。甲车 '+price+' ＋ 3 × 1.8 ＋ '+(k-5)+' × 0.9 ＝ '+fee+' 元，比 20 元少 '+num(20-fee)+' 元。','要把最后不足 1 千米的部分也算进去。')
+ put('三段收费',ctx,'坐甲车要付多少元？',[fee,price+(k-2)*1.8,fee-.9],'先把全程按 '+k+' 千米计。中间一段始终是 5 − 2 ＝ 3 千米。'+price+' ＋ 3 × 1.8 ＋ '+(k-5)+' × 0.9 ＝ '+fee+'（元）。','中间一段从第 2 千米结束处开始算。',taxiSteps(k,price))
+ put('两种方案',ctx,'哪种方式更省钱，省多少？',['甲车省 '+num(20-fee)+' 元','乙车省 '+num(20-fee)+' 元','甲车省 '+num(20-fee+.9)+' 元'],'先统一比较全程费用。甲车 '+price+' ＋ 3 × 1.8 ＋ '+(k-5)+' × 0.9 ＝ '+fee+' 元，比 20 元少 '+num(20-fee)+' 元。','要把最后不足 1 千米的部分也算进去。',taxiSteps(k,price))
 })
 make(m,'神探破案馆','读长题 · 画线段图列式',15)
 series(i=>{
@@ -3420,15 +3477,15 @@ series(i=>{
  put('找一份量',c,'题意中的“1 份”是哪一个量？',[a+'的单价',b+'的单价','200 元预算'],'顺着“比谁的 2 倍多”往前找，先确定 '+a+'的单价 a。预算和倍数关系无关。')
  put('倍数与差',c,'哪一个式子表示一件'+b+'的价钱？',['2a＋'+x,'2(a＋'+x+')','2a－'+x],'先画两份 a，再往后接 '+x+'。多出的只有一段，不能也乘 2。','看清“还多”和“还少”。',segments('a ＋ a','多 '+x+' 元'))
  put('合并与代入',c,'若 a ＝ 25，付完两件商品后还剩多少元？',[200-75-x,200-50-x,75+x],'两件共 a ＋ 2a ＋ '+x+' ＝ 3a ＋ '+x+'，代入得 '+(75+x)+' 元。再从预算中减去总价，剩 '+(125-x)+' 元。','只减较贵的一件，就漏掉了第一件。')
- c='两辆车同时从同一个车站沿同一条路向东行驶。客车每小时行 '+v+' 千米，货车每小时行 x 千米，货车较慢。行驶 '+t+' 小时后，客车刚好到站。'
- put('同向求差',c,'货车离终点还有多少千米？',[t+'('+v+'－x)',t+'('+v+'＋x)',v+'－'+t+'x'],'同一段时间内，快车比慢车多走的路程就是相差的距离。先求速度差，再乘共同时间。','两车同向，要减去货车已经走的路程。',pair('货车','客车',t+'x'))
- put('相向求和','甲、乙两地相距 m 千米。两辆车同时从两地相向出发，每小时分别行 a 和 b 千米。中途没有停留，'+d+' 小时后还没相遇。','此时两车还相距多少千米？',['m－'+d+'(a＋b)','m－'+d+'(a－b)',d+'(a＋b)'],'两车都在缩短间距。已走的总路程为 '+d+'(a＋b)，用全长减去它才是剩下的路程。','分清已走和剩余。',segments('两车已经走的合计','剩余距离'))
+ c='两辆车同时从同一个车站出发，沿同一条路向东匀速行驶，目的地相同。客车每小时行 '+v+' 千米，货车每小时行 x 千米，货车较慢。行驶 '+t+' 小时后，客车刚好到达目的地。'
+ put('同向求差',c,'货车离终点还有多少千米？',[t+'('+v+'－x)',t+'('+v+'＋x)',v+'－'+t+'x'],'先画两条同起点的线段。客车走了 '+t+' × '+v+' ＝ '+num(t*v)+' 千米，货车走了 '+t+'x 千米。相差 '+num(t*v)+' − '+t+'x ＝ '+t+'('+v+' − x) 千米。也可以每小时先求差，再乘时间。','两车同向，要减去货车已经走的路程。',pair('货车','客车',t+'x'))
+ put('相向求和','甲、乙两地相距 m 千米。两辆车同时从两地相向出发，每小时分别行 a 和 b 千米。中途没有停留，'+d+' 小时后还没相遇。','此时两车还相距多少千米？',['m－'+d+'(a＋b)','m－'+d+'(a－b)',d+'(a＋b)'],'从两头向中间画线段。甲车走 '+d+'a，乙车走 '+d+'b，合起来走了 '+d+'(a＋b) 千米。剩下的距离是 m − '+d+'(a＋b) 千米。把三段加起来应该正好等于 m。','分清已走和剩余。',segments('两车已经走的合计','剩余距离'))
 })
 make(m,'算盘小铺','小数乘法 · 估算与简算',9)
 series(i=>{
  const a=[1.25,2.5,.75][i],b=[2.4,1.6,3.6][i],v=[19.96,9.85,12.37][i],d=[4.4,3.6,7.8][i],p=[4.26,3.47,5.28][i];
  put('积的小数点','每米丝带 '+a+' 元，买了 '+b+' 米。','应付多少元？',[a*b,a*b*10,a*b/10],'先按整数乘，再从右边数出两个因数一共有的 '+(i===1?2:3)+' 位小数。'+a+' × '+b+' ＝ '+num(a*b)+'。','先估一估积的大致范围，再核对小数点。')
- put('积的大小','一条彩绳长 '+a+' 米，取全长的 0.8 做中国结。','取出的长度和原长相比怎样？',['比原来短','和原来一样长','比原来长'],'0.8 在 0 和 1 之间。'+a+' × 0.8 ＝ '+num(a*.8)+'，只取了原长的八成。')
+ put('积的大小',['一条彩绳长 1.25 米，取全长的 0.8 做中国结。','一卷丝带长 2.5 米，平均分成 10 份，取其中 8 份扎礼盒。','剪纸用的绳子长 0.75 米，留下全长的 0.2，取出其余部分。'][i],'取出的长度和原长相比怎样？',['比原来短','和原来一样长','比原来长'],['','8 份占 10 份的 0.8。','取出的部分占 1 − 0.2 ＝ 0.8。'][i]+'0.8 在 0 和 1 之间。'+a+' × 0.8 ＝ '+num(a*.8)+'，只取了原长的八成。')
  put('提取相同因数','小满想用最少的步骤算出 '+v+' × '+num(d+1)+' − '+d+' × '+v+'。','得数是多少？',[v,v*10,1],'两项都有 '+v+'。提出来后，括号里是 '+num(d+1)+' − '+d+' ＝ 1，所以得 '+v+'。','括号里算出 1 后还要乘外面的因数。')
  put('估大与实付','文具每件 '+p+' 元，买 6 件。小满把单价估到 '+Math.ceil(p)+' 元，发现估计的总价超过手里的 '+Math.ceil(p*6)+' 元。','这些钱够吗？',['够，实际付 '+num(p*6)+' 元','不够，估出来就超了','刚好，一分不剩'],'估大后超过预算，还要精算。'+p+' × 6 ＝ '+num(p*6)+' 元，小于 '+Math.ceil(p*6)+' 元。','估大能判断“肯定够”的条件是估计值也没有超过预算。')
  const n=[117,126,148][i],u=[.5283,.5783,.6187][i];
@@ -3440,7 +3497,7 @@ series(i=>{
  put('商不变','小猫要算 '+n+' ÷ '+d+'，想把除数变成整数。','哪一个式子和原式的商相同？',[Math.round(n*100)+' ÷ '+Math.round(d*100),num(n*10)+' ÷ '+Math.round(d*100),n+' ÷ '+Math.round(d*100)],'除数扩大到原来的 100 倍，被除数也要扩大到原来的 100 倍。')
  put('保留一位小数','计算 '+n+' ÷ '+d+'，按四舍五入法保留一位小数。','正确的近似数是？',[+(n/d).toFixed(1),+(n/d).toFixed(1)+.1,+(n/d).toFixed(1)-.1],'商约为 '+(n/d).toFixed(4)+'，要看百分位上的 '+Math.floor(n/d*100)%10+'，最后写成 '+(n/d).toFixed(1)+'。')
  put('连除简算','小猫把 '+a+' ÷ 1.25 ÷ 8 改成了 '+a+' ÷ (1.25 ÷ 8)。','括号里该怎样改，才能简算？',['1.25 × 8','8 ÷ 1.25','1.25 ＋ 8'],'连续除以两个数相当于除以它们的积。1.25 × 8 ＝ 10，原式等于 '+num(a/10)+'。','括号内也写除法会改变运算结果。')
- put('去尾与进一','有 '+L+' 米彩绳，每 '+b+' 米剪成一段，不能拼接。另有 '+L+' 升果汁，每瓶最多装 '+b+' 升。','最多剪几段，至少用几个瓶子装完？',[k+' 段，'+(k+1)+' 瓶',k+' 段，'+k+' 瓶',(k+1)+' 段，'+(k+1)+' 瓶'],'商的整数部分是 '+k+'，还余 '+num(L-k*b)+'。短绳不能成段，剩下的果汁却还需要一个瓶子。','先看问的是“最多做几个”还是“至少几个能装完”。')
+ put('去尾与进一','有 '+L+' 米彩绳，每 '+b+' 米剪成一段，不能拼接。另有 '+L+' 升果汁，每瓶最多装 '+b+' 升。','最多剪几段，至少用几个瓶子装完？',[k+' 段，'+(k+1)+' 瓶',k+' 段，'+k+' 瓶',(k+1)+' 段，'+(k+1)+' 瓶'],''+L+' ÷ '+b+' 的整数部分是 '+k+'。用 '+L+' − '+b+' × '+k+' ＝ '+num(L-k*b)+' 验算。绳子还剩 '+num(L-k*b)+' 米，果汁还剩 '+num(L-k*b)+' 升。短绳不能成段，剩下的果汁却还需要一个瓶子。','先看问的是“最多做几个”还是“至少几个能装完”。')
  put('循环节定位','小数 0.'+unit+unit+'… 的循环节是 '+unit+'。','小数点后第 '+pos+' 位是几？',[unit[(pos-1)%3],unit[pos%3],unit[(pos+1)%3]],'每 3 位为一组。'+pos+' ÷ 3 ＝ '+Math.floor(pos/3)+(r?' 余 '+r+'，取下一组第 '+r+' 位。':'，刚好分完，取上一组最后一位。'))
 })
 function trap(a,b,h,shade=false){
@@ -3462,10 +3519,10 @@ series(i=>{
  const b=[12,15,18][i],a=b/3,h=[5,6,8][i],t=(b-a)*h/2,f=trap(a,b,h,true),ctx='长方形花园长 '+b+' 米、宽 '+h+' 米，绿色部分是梯形，右上角浅黄色部分是三角形。'
  put('找隐藏的底',ctx,'右上角三角形的水平边长几米？',[b-a,a,b],'从整条长边减去绿色部分的上底。'+b+' − '+a+' ＝ '+(b-a)+' 米。','',f)
  put('阴影面积',ctx,'浅黄色阴影的面积是多少平方米？',[t,t*2,b*h],'水平边 '+(b-a)+' 米，与它垂直的边为 '+h+' 米。面积是 '+(b-a)+' × '+h+' ÷ 2 ＝ '+t+' 平方米。','另一个办法是用整块面积减去绿色面积。',f)
- put('平移补形','一块长 '+b+' 米、宽 '+h+' 米的长方形草地中间有一条斜的小路。小路是平行四边形，上下底都是 '+(i+1)+' 米，底边与长方形长边在同一直线上，高和草地的宽相等。','去掉小路，草地还剩多少平方米？',[(b-i-1)*h,b*h-(i+1),(b-i-1)*h/2],'把小路两侧拼拢，剩下的面积是 ('+b+' − '+(i+1)+') × '+h+' ＝ '+((b-i-1)*h)+' 平方米。','去掉的是一块面积，不能只减一个长度。',svg('斜穿草地的小路','<rect x="35" y="16" width="270" height="100"/><path fill="#ffebc7" d="M165 16h'+(270*(i+1)/b)+'l-55 100h-'+(270*(i+1)/b)+'Z"/>'+T(170,136,b+' 米')))
- put('等高比底','同一条河堤旁，两块三角形苗圃等高，底分别长 '+a+' 米和 '+b+' 米。小块面积是 '+(a*h/2)+' 平方米。','大块面积是多少平方米？',[b*h/2,b*h,a*h/2+b-a],'等高的三角形，底变成原来的 3 倍，面积也变成原来的 3 倍。'+(a*h/2)+' × 3 ＝ '+b*h/2+'。','面积和底成倍变化，不能直接加底的差。')
+ put('平移补形','一块长 '+b+' 米、宽 '+h+' 米的长方形草地中间有一条斜的小路。小路是平行四边形，上下底都是 '+(i+1)+' 米，上底、下底分别落在长方形的两条长边上，高和草地的宽相等。','去掉小路，草地还剩多少平方米？',[(b-i-1)*h,b*h-(i+1),(b-i-1)*h/2],'把小路两侧拼拢，剩下的面积是 ('+b+' − '+(i+1)+') × '+h+' ＝ '+((b-i-1)*h)+' 平方米。','去掉的是一块面积，不能只减一个长度。',svg('斜穿草地的小路','<rect x="35" y="16" width="270" height="100"/><path fill="#ffebc7" d="M165 16h'+(270*(i+1)/b)+'l-55 100h-'+(270*(i+1)/b)+'Z"/>'+T(170,136,b+' 米')))
+ put('等高比底','同一条河堤旁，两块三角形苗圃等高，底分别长 '+a+' 米和 '+b+' 米。小块面积是 '+(a*h/2)+' 平方米。','大块面积是多少平方米？',[b*h/2,b*h,a*h/2+b-a],'先比底，'+b+' ÷ '+a+' ＝ 3。高相等，底变成原来的 3 倍，面积也变成原来的 3 倍。'+(a*h/2)+' × 3 ＝ '+b*h/2+'。','面积和底成倍变化，不能直接加底的差。')
  let n=num(1.2+i*.3)
- put('面积单位与产量','农场有 '+num(n)+' 公顷地，留下 '+(i+2)*500+' 平方米做道路，其余种菜。每平方米收菜 2.5 千克。','一共可以收菜多少千克？',[(n*10000-(i+2)*500)*2.5,n*25000,n*25000-(i+2)*500],'先统一单位，'+num(n)+' 公顷是 '+num(n*10000)+' 平方米。减道路后剩 '+num(n*10000-(i+2)*500)+' 平方米，最后乘每平方米的产量。','先求实际种植面积，再求产量。')
+ put('面积单位与产量','农场有 '+num(n)+' 公顷地，留下 '+(i+2)*500+' 平方米做道路，其余种菜。每平方米收菜 2.5 千克。','一共可以收菜多少千克？',[(n*10000-(i+2)*500)*2.5,n*25000,n*25000-(i+2)*500],'1 公顷＝10000 平方米。先换算，'+num(n)+' × 10000 ＝ '+num(n*10000)+'（平方米）。扣掉道路，剩 '+num(n*10000-(i+2)*500)+' 平方米。产量为 '+num(n*10000-(i+2)*500)+' × 2.5 ＝ '+num((n*10000-(i+2)*500)*2.5)+'（千克）。','先求实际种植面积，再求产量。')
 })
 function blocks(grid){
  let body='';grid.forEach((row,j)=>row.forEach((v,i)=>{
@@ -3476,7 +3533,7 @@ function blocks(grid){
 make(m,'玲珑积木阁','三视图 · 层数与遮挡',11)
 series(i=>{
  const grid=[[[1,2,0],[3,1,1]],[[2,0,4],[1,1,2]],[[0,3,2],[1,4,1]]][i],g=blocks(grid),ctx='这是小正方体的俯视层数图。每格的数表示这里叠了几层，0 表示没有积木。',front=grid[0].map((x,k)=>Math.max(x,grid[1][k])),n=grid.flat().reduce((x,y)=>x+y),side=grid.reduce((sum,row)=>sum+Math.max(...row),0),min=front.reduce((sum,val)=>sum+val,3),F=front.join('、');
- put('俯视图',ctx,'从正上方能看到几个小正方形？',[5,6,n],'只数有积木的位置，多层也只占 1 格。6 个位置中有 1 格为 0。','',g)
+ put('俯视图',ctx,['从正上方能看到几个小正方形？','拿走最高一摞最上面的一块。从正上方还能看到几个小正方形？','把最高的一摞只留底层那一块，其他位置不动。从正上方看有几格被占用？'][i],[5,6,[8,9,8][i]],(i?'拿走上面的积木后，原来的位置上还有积木。':'')+'只数有积木的位置，多层也只占 1 格。6 个位置中有 1 格为 0。','',g)
  put('数总块数',ctx,'搭这个造型一共用几块？',[n,5,6],'把所有位置的层数加起来。'+grid.flat().join(' ＋ ')+' ＝ '+n+'。','正上方有遮挡，不能只数看得见的顶面。',g)
  put('正面轮廓',ctx,'从正面看，从左到右每列最高几层？',[F,grid[0].join('、'),grid[1].join('、')],'前后重叠的两摞取较高的一摞，三列分别为 '+F+' 层。','看正面要沿着视线比较前后两排。',g)
  put('左面轮廓',ctx,'从左面看，两排的轮廓一共能看见几个小正方形？',[side,side+1,n],'后排最高 '+Math.max(...grid[0])+' 层，前排最高 '+Math.max(...grid[1])+' 层，两排合计 '+side+' 格。','每排取最大值，再相加。',g)
@@ -3484,8 +3541,8 @@ series(i=>{
 })
 make(m,'方格织锦','平移 · 旋转与对称',4)
 series(i=>{
- const n=i+2,t=i+1,ctx='图上每个小方格的边长是 1。红点 A 在 O 点的右边 '+n+' 格、上方 '+t+' 格处。',f=svg('方格图中的 O 和 A','<defs><pattern id="inkGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke-width="1" stroke="#9dbbb1"/></pattern></defs><rect x="64" y="0" width="192" height="160" fill="url(#inkGrid)" stroke="none"/><path d="M160 0V160" stroke-dasharray="4 3"/><circle cx="160" cy="80" r="3"/><circle cx="'+(160+n*16)+'" cy="'+(80-t*16)+'" r="4" fill="#bf5040"/>'+T(146,94,'O')+T(174+n*16,84-t*16,'A'),165)
- put('数平移格数',ctx,'A 向左移 '+(n+1)+' 格后，落在 O 的哪一侧？',['左上方','右上方','左下方'],'先向左 '+n+' 格到虚线，再往左 1 格。高度没变。','',f)
+ const n=i+2,t=i+1,ctx='图上每个小方格的边长是 1 个单位。红点 A 在 O 点的右边 '+n+' 格、上方 '+t+' 格处。',f=svg('方格图中的 O 和 A','<defs><pattern id="inkGrid'+i+'" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke-width="1" stroke="#9dbbb1"/></pattern></defs><rect x="64" y="0" width="192" height="160" fill="url(#inkGrid'+i+')" stroke="none"/><path d="M160 0V160" stroke-dasharray="4 3"/><circle cx="160" cy="80" r="3"/><circle cx="'+(160+n*16)+'" cy="'+(80-t*16)+'" r="4" fill="#bf5040"/>'+T(146,94,'O')+T(174+n*16,84-t*16,'A'),165)
+ put('数平移格数',ctx,['A 向左移 3 格后，落在 O 的哪一侧？','A 先向右移 1 格，再向左移 5 格，最后在 O 的哪个方向？','A 向左移 5 格，再向下移 1 格，最后在 O 的哪个方向？'][i],['左上方','右上方','左下方'],['先向左 2 格到虚线，再往左 1 格。高度没变。','先到 O 右边第 4 格，再左移 5 格。最后在 O 左边 1 格、上方 2 格。','先到 O 左边 1 格、上方 3 格。再向下移 1 格，仍在 O 上方 2 格。'][i],'',f)
  put('轴对称',ctx,'以竖直虚线为对称轴，A 和它的对称点相距几格？',[2*n,n,n+t],'A 到轴有 '+n+' 格，对称点在另一侧也相距 '+n+' 格。合起来 '+2*n+' 格。','',f)
  put('顺时针 90°',ctx,'A 绕 O 顺时针转 90° 后在哪里？',['向右 '+t+' 格、向下 '+n+' 格','向左 '+t+' 格、向上 '+n+' 格','向右 '+n+' 格、向下 '+t+' 格'],'原来向右的 '+n+' 格变为向下，原来向上的 '+t+' 格变为向右。先画两段直角路线检查。','',f)
  put('半周旋转',ctx,'绕 O 转 180° 后，A 点相对于 O 在哪里？',['向左 '+n+' 格、向下 '+t+' 格','向左 '+n+' 格、向上 '+t+' 格','向左 '+t+' 格、向下 '+n+' 格'],'转半周后，O 是两个对应点连线的中点。左右、上下都要反过来，格数不变。','',f)
@@ -3493,10 +3550,10 @@ series(i=>{
 })
 make(m,'奇巧灯会','可能性 · 排列规律与植树',8)
 series(i=>{
- const a=i+2,b=a*2,n=i+5,ctx='灯会摸球游戏中有 '+a+' 个红球、'+b+' 个白球。球除颜色外完全相同，每次摸一个，放回后摇匀。';
- put('可能性大小',ctx,'下次摸球，哪种说法对？',['白球更可能被摸到','一定摸到白球','两种颜色机会一样'],'白球数量更多，机会更大。袋里还有红球，所以不能说一定。')
- put('放回后再摸',ctx,'连续 3 次摸到红球，下一次呢？',['白球仍更可能出现','下一次一定摸到白球','红球出现的机会变大了'],'每次都放回，袋内两色球的个数没变。之前的结果不能决定下一次。')
- put('比赛公平',ctx,'只允许加红球，至少再加几个能让两种颜色机会相同？',[b-a,b,a+b],'同一个袋子里两色球数量相等才公平。'+b+' − '+a+' ＝ '+(b-a)+'。')
+ const a=i+2,b=a*2,n=i+5,ctx='本题开始时，袋中有 '+a+' 个红球、'+b+' 个白球。球除颜色外完全相同。每次摇匀后随机摸一个，记录颜色再放回。';
+ put('可能性大小',ctx,['下次摸球，哪种说法对？','再往袋里加 2 个红球，摇匀后摸一次，哪种说法对？','拿出 3 个白球再摇匀，下一次摸球，哪种说法对？'][i],['白球更可能被摸到','一定摸到白球','两种颜色机会一样'],['红球 2 个，白球 4 个。','加球后红球 3 ＋ 2 ＝ 5（个），白球 6 个。','拿走后白球 8 − 3 ＝ 5（个），红球 4 个。'][i]+'白球多，机会更大。袋里还有红球，所以不能说一定。')
+ put('放回后再摸',ctx,['连续 3 次摸到红球，下一次呢？','小满连续摸到 4 次白球。她说下一次该轮到红球了。哪种判断正确？','前 10 次有 7 次摸到红球。第 11 次摸球前，怎样判断？'][i],['白球仍更可能出现','下一次一定摸到白球','红球出现的机会变大了'],'每次都放回，袋内两色球的个数没变。之前的结果不能决定下一次。')
+ put('比赛公平',ctx,'只允许加红球，至少再加几个能让两种颜色机会相同？',[b-a,b,a+b],'球的大小、形状等相同，且随机摸取，两色球数量相等时机会相同。'+b+' − '+a+' ＝ '+(b-a)+'。')
  put('共用一边','用小棒横着拼 '+n+' 个相同的正方形，排成一行，相邻两个正方形共用一条边。','需要多少根小棒？',[3*n+1,4*n,3*n],'第一个用 4 根，后面每个添 3 根。4 ＋ 3 × '+(n-1)+' ＝ '+(3*n+1)+'。也可以用 3n＋1 验算。')
  put('两端不摆','河边一段长 '+(n*8)+' 米的直路，每隔 8 米摆一盏灯，两端都不摆。','实际摆几盏灯？',[n-1,n,n+1],'全长除以间距得到 '+n+' 段。两端都不摆，只有中间的分界点有灯，因此少 1。','画一条线段，先试试分 3 段时中间只有 2 个点。')
 })
@@ -3508,55 +3565,55 @@ We need three ___ for lunch.|tomatoes/tomato/tomatos|three 后接复数，tomato
 There is too ___ sugar in the drink.|much/many/a|sugar 在这里表示糖这种物质，用 much。many 修饰可数名词复数。
 Tom ___ milk every morning.|drinks/drink/drinking|every morning 表示习惯。Tom 是第三人称单数，动词用 drinks。
 You should ___ more water.|drink/to drink/drinks|should 后接动词原形。不能加 to，也不随主语变化。
-I have some rice ___ lunch.|for/of/to|表示某一餐吃什么，可以用 have ... for lunch。
-Would you like some milk? — ___ I have water.|No, thanks./Here you are./It is a bottle.|别人邀请你喝牛奶，后面说已有水，用 No, thanks. 婉拒。
+要表达“我的午餐吃米饭”，应填哪个词？ I have some rice ___ lunch.|for/of/to|表示某一餐吃什么，可以用 have ... for lunch。
+Would you like some milk? — ___ I have water.|No, thanks./No, I am not./Yes, you can.|别人邀请你喝牛奶，后面说已有水，用 No, thanks. 婉拒。
 ___ — Two, please. One for my sister and one for me.|How many apples would you like?/How much milk do you want?/Whose apples are these?|Two 告诉我们问的是可数物品的数量。问物主用 Whose。
 What does Mia usually have for lunch?|Noodles./Sandwiches./An apple.|usually 问平时的习惯，别把今天的午餐当成每天的。|Mia usually eats noodles for lunch.
 What does Mia choose to drink today?|Water./Milk./Juice.|but 前说的是 Tom，后面说的才是 Mia。|but Mia chooses water
-Why does Mia save a sandwich?|To share it with her sister./To feed a bird./To give it to Tom.|because 后说明留下一份的理由。|because she wants to share it with her sister after school
+Why does Mia save a sandwich?|To share it with her sister./To eat it under the tree before lunch./To share it with Tom after school.|because 后说明留下一份的理由。share 后面的 with her sister 指明和谁分享，Tom 带的是牛奶。|because she wants to share it with her sister after school
 What do the children do before lunch?|They wash their hands./They go home./They buy some food.|Before lunch 是时间线索。|Before lunch, the children wash their hands
-哪一组内容最适合写进这份午餐推荐？|米饭、鱼、水和少吃糖的建议/早餐的时间和地点/上周日的两场球赛|逐项核对午餐、两样食物、饮品和建议。
+哪一组内容最适合写进这份午餐推荐？|米饭、鱼、水和少吃糖的建议/米饭、鱼和少吃糖的建议/米饭、鱼、水和午餐的时间|米饭和鱼是两样食物，水是饮品，少吃糖是建议。缺了饮品或只写用餐时间，都没有满足全部要求。
 Which sentence gives advice?|You should eat more vegetables./I like vegetables./There are two carrots.|should 表示建议。另两句分别讲喜好和数量。
 改错 “You should to eat slowly.”|You should eat slowly./You should eating slowly./You should eats slowly.|去掉多余的 to，后面保留原形 eat。
 哪句话能同时说明饮品和选择理由？|I choose water because I am thirsty./I choose water./I am thirsty.|because 把选择和理由连成一句，单说一半没有完成要求。
 #纸盒的新家|环保行动|给班级写一张绿色周末倡议卡。写两项行动，说明一件旧物的新用途，并给出理由。|写出两项行动|用 use … to … 说明用途|检查 can 和 should 后的动词
 The Box by the Window
 On Friday, Ben wants to throw away a shoe box. His friend May has a better idea. They cut a small door in the box and put a soft towel inside. It becomes a bed for a toy cat. On Saturday, Ben uses an old cup to hold pencils. He takes the cup to school on Monday, but the box stays at home.
-We can ___ old boxes again.|use/to use/uses|can 后接原形。不要把表示目的的 to 放在 can 后。
-We use a cup ___ our pencils.|to hold/holds/held|第一个动词是 use，后面的 to hold 说明用途。
+We can ___ old boxes again.|use/to use/uses|can 后接原形，连起来读 can use。对比 We can use a box to make a bed. 里面的 to make 回答“用来做什么”，to 不跟在 can 后。
+We use a cup ___ our pencils.|to hold/holds/held|先读 We use a cup，再追问“拿杯子来做什么”。to hold our pencils 说明目的。对比 We can hold pencils. 这时 can 后不加 to。
 There are two ___ by the door.|boxes/boxs/box|box 以 x 结尾，复数加 es。
 May ___ paper at school every day.|recycles/recycle/recycling|May 是一个人的名字，一般现在时用 recycles。
 This bag belongs to Ben. It is ___ bag.|Ben’s/Bens/Ben|表示 Ben 的物品，在名字后加 ’s。
 The paper is on the floor. Please pick ___ up.|it/they/its|pick it up 表示把它捡起来。代词 it 放在 pick 和 up 中间。
-What can we do with this old bottle? — ___|We can use it to water flowers./Yes, it is./It is Monday.|What can we do 问能做什么，需要回答一个具体用途。
+What can we do with this old bottle? — ___|We can use it to water flowers./It is an old water bottle./It is next to the flowers.|What can we do 问能做什么。water 在这里是动词，意思是浇水。另两项分别说它是什么和它在哪里。
 ___ — Because we can use them again.|Why do you keep these bags?/Where are the bags?/How many bags do you have?|由 Because 倒推，应该问原因。
 What does Ben want to do at first?|Throw away the box./Make a bag./Buy a toy cat.|at first 指改变主意前的打算。|Ben wants to throw away a shoe box
 What goes inside the box to make it soft?|A towel./A pencil./A shoe.|找放进盒子里的物品。|put a soft towel inside
 What does the box become?|A bed for a toy cat./A house for a bird./A pencil holder.|不要把杯子的新用途安到鞋盒上。|It becomes a bed for a toy cat.
 Which thing goes to school, and when?|The cup on Monday./The box on Monday./The cup on Saturday.|Saturday 是改造杯子的时间，带去学校是在 Monday。|He takes the cup to school on Monday
-倡议卡中还缺哪项？已写“节约用水、关灯、这样能保护环境”。|旧物的新用途/自己的年龄/最喜欢的学科|对照任务，行动和理由都有了，还缺一个再利用的实例。
+倡议卡中还缺哪项？已写“节约用水、关灯、这样能保护环境”。|旧物的新用途/两项环保行动/行动的理由|对照任务，行动和理由都有了，还缺一个再利用的实例。
 哪句完整说明了旧物的新用途？|We can use old bags to carry books./We have old bags./My bag is green.|use 后写物品，to 后写用来做什么。
 改错 “We should to save paper.”|We should save paper./We should saves paper./We should saving paper.|should 后直接接 save。不要和 use paper to make ... 混淆。
-哪句适合作为邀请同学一起行动的结尾？|Let’s start this weekend!/My birthday is in May./It was sunny yesterday.|Let’s 加动词原形，能邀请同学一起行动，时间也合适。
+哪句适合作为邀请同学一起行动的结尾？|Let’s start this weekend!/I started last weekend./My friends have a plan for this weekend.|Let’s 加动词原形，能邀请同学一起行动，时间也合适。
 #友谊信箱|朋友与建议|给新朋友写一张便条。写一次小分歧，提出一条建议，并解释理由。|交代分歧|用 should 或 can 提建议|用 because 说清原因
 Two Colours, One Kite
-Lily and Sam want to make a kite for the school fair. Lily likes red, but Sam wants a blue kite. At first, they stop talking. Then Sam draws two small kites on paper. Lily says, “We only have time to make one. Why not use both colours?” Sam smiles. He cuts the paper and Lily draws a red sun on a blue sky. They finish the kite together before lunch.
+Lily and Sam want to make a kite for the school fair. Lily likes red, but Sam wants a blue kite. They cannot agree on a colour, so they stop talking. Then Sam draws two small kites on paper. Lily says, “We only have time to make one. Why not use both colours?” Sam smiles. He cuts the paper and Lily draws a red sun on a blue sky. They finish the kite together before lunch.
 My friend ___ her books with me every week.|shares/share/sharing|My friend 指一个人。every week 表示经常发生，用 shares。
 Sam and I ___ good friends.|are/am/is|两个人相当于 we，要用 are。
-We should ___ to each other.|listen/listens/to listen|should 后用 listen，后面的 to 属于 listen to。
+We should ___ to each other.|listen/listens/to listen|把它分成两块来读，should ＋ listen to each other。should 后直接用 listen。句子里已有的 to 属于 listen to，表示“听……说话”。
 This is the kite of my friend Sam. It is ___.|Sam’s/Sams/Sam|用 Sam’s 表示萨姆的风筝，后面重复的 kite 可以省略。
-I help him ___ he cannot carry the big box alone.|because/but/or|后半句解释我帮他的原因。but 表转折，or 表选择。
+用后半句解释帮助他的原因。I help him ___ he cannot carry the big box alone.|because/but/or|后半句解释我帮他的原因。but 表转折，or 表选择。
 Please share the paper ___ your partner.|with/at/from|share something with somebody 表示与某人分享某物。
 I’m sorry I broke your pencil. — ___ I have another one.|That’s OK./You’re welcome./Happy birthday!|第一句在道歉，That’s OK. 可以表示没关系。You’re welcome. 用来回应感谢。
 ___ — We can take turns.|We both want to use the same pen. What can we do?/What colour is the pen?/Where is my pen?|take turns 是轮流使用，解决的是两个人都想用笔的问题。
-Why do they stop talking at first?|They want different colours./They have no paper./They do not like kites.|but 提示两个人的想法不同。|Lily likes red, but Sam wants a blue kite.
+Why do they stop talking at first?|They want different colours./They have no paper./They do not like kites.|从 but 看出两人喜欢的颜色不同。cannot agree 表示意见不一致，so 后面写结果。|Lily likes red, but Sam wants a blue kite.
 How many kites do they actually make?|One./Two./Three.|两只小风筝是画在纸上的草图。|We only have time to make one.
 What does Sam do after he smiles?|He cuts the paper./He draws the red sun./He eats lunch.|He 指 Sam。分清谁剪纸、谁画太阳。|He cuts the paper and Lily draws a red sun
 What is the best lesson from the story?|We can listen and use both ideas./We should always work alone./We must use only one colour.|结局是同一只风筝上出现两个人喜欢的颜色。|Lily draws a red sun on a blue sky.
-朋友想踢球，你想画画。哪句先交代了分歧？|You want to play football, but I want to draw./We are both ten./It is sunny today.|but 前后分别写两个人的想法，读者就明白了分歧。
-哪条建议同时照顾到上题中的两个人？|We can draw first and play football later./You must go home./I will draw alone all day.|first 和 later 排出先后，两件事都可以做。
+朋友想踢球，你想画画。哪句先交代了分歧？|You want to play football, but I want to draw./We both want to draw./You want to play football, and so do I.|but 前后分别写两个人的想法，读者就明白了分歧。
+朋友想踢球，你想画画。哪条建议能让两个人都做自己想做的事？|We can draw first and play football later./We can play football all afternoon./We can both draw instead of playing football.|first 和 later 排出先后，两件事都可以做。
 改错 “My friend help me every day.”|My friend helps me every day./My friend helping me every day./My friend can helps me every day.|主语是第三人称单数。用 helps，若加 can 则用 help。
-给“We should take turns”选一个合适的理由。|because we both need the pen/because the pen is blue/because I like apples|解释为什么需要轮流，而不是单纯描述物品。
+只有一支笔，两个人都要用。给“We should take turns”选一个合适的理由。|because we both need the pen/because the pen is blue/because I like apples|解释为什么需要轮流，而不是单纯描述物品。
 #心愿树下|计划与行动|写下自己的一个学习目标、两项具体行动和这样做的理由。至少一项行动写清频率或时长。|目标与两项行动齐全|写清时间或频率|核对 will 和 be going to
 Two Reading Plans
 Lily and Lucy both want to read better. Lily will read an English story for twenty minutes before breakfast every day. On Fridays, she will tell it to her brother. Lucy is going to learn five new words after dinner. She will read each word three times. On Sundays, the girls will meet at the library because they want to share their favourite books.
@@ -3565,17 +3622,17 @@ Lily ___ going to run tomorrow.|is/am/are|主语只有 Lily 一个人，用 is g
 My sister and I ___ going to read together.|are/is/am|两个人相当于 we，be 动词用 are。
 He will ___ five new words tonight.|learn/learns/to learn|will 后面用原形 learn，不受 he 影响。
 I want ___ a better reader.|to be/be/am|want to be 表示想要成为。和 will be 对照记忆。
-I’m good ___ drawing, but I’m afraid of swimming.|at/in/for|be good at 表示擅长。be afraid of 表示害怕。
+选出表示“擅长”的搭配。I’m good ___ drawing, but I’m afraid of swimming.|at/in/for|be good at 表示擅长。be afraid of 表示害怕。
 How often will you practise? — ___|Every evening./For ten minutes./At the library.|How often 问频率。For ten minutes 回答时长，At the library 回答地点。
 ___ — For fifteen minutes.|How long will you read?/When will you read?/What will you read?|for 加一段时间，问句用 How long。
 What will Lily do before breakfast?|Read for twenty minutes./Learn five words./Tell a story to her brother.|先圈 Lily，再找 before breakfast。讲故事只在周五。|Lily will read an English story for twenty minutes before breakfast every day.
-Which plan belongs to Lucy?|Learn five words after dinner./Read twenty books every day./Learn three words before breakfast.|先对应人物。five 是单词数，three 是朗读次数。|Lucy is going to learn five new words after dinner.
+Which plan belongs to Lucy?|Learn five words after dinner./Read a story before breakfast./Read each word five times.|先对应人物。five 是单词数，three 是朗读次数。|Lucy is going to learn five new words after dinner.
 How many times will Lucy read each word?|Three times./Five times./Twenty times.|each word 问每个词要读几遍。|She will read each word three times.
 Why will the girls go to the library?|To share their favourite books./To meet Lily’s brother./To have breakfast.|Why 问原因，用 because 后面的信息回答。|because they want to share their favourite books
-哪句话表达了一个目标？|I want to be a better runner./I have two pens./Today is Friday.|先说想达到什么结果，再写怎样做。
-哪句话把行动和频率都写清楚了？|I will run in the park three times a week./I like running./I will try.|three times a week 表示每周三次，可以检查是否完成。
+哪句话表达了一个目标？|I want to be a better runner./I ran for ten minutes yesterday./I have a pair of running shoes.|先说想达到什么结果，再写怎样做。
+哪句话把行动和频率都写清楚了？|I will run in the park three times a week./I will run for ten minutes./I like running in the park.|three times a week 是频率，回答“多久一次”。for ten minutes 是时长，回答“一次多久”。喜欢跑步也没有说明频率。
 改错 “I will to read every day.”|I will read every day./I will reading every day./I will reads every day.|will 后不加 to，直接接动词原形。
-计划已写每天读故事。哪句能补充另一项行动和理由？|I will keep a diary because I want to write better./I will read a story every day./I have a blue bag.|第一项行动是读故事，第二项可以写日记。because 补出理由。
+计划已写每天读故事。哪句能补充另一项行动和理由？|I will keep a diary because I want to write better./I will read a story every day./I will keep a diary after dinner.|再说一遍读故事，没有新增行动。写日记是第二项行动，还要用 because 补出理由，只写时间不够。
 #云端未来城|未来生活|给未来的自己写一段话，介绍两项未来生活的变化，说明其中一项带来的好处。|两项变化不同|说明一项好处|检查 will 和 won’t 的用法
 A School in 2050
 In 2050, our school will have a garden on the roof. A small robot will check the soil every morning. It will water the vegetables only when the soil is dry. Children will still plant seeds by hand. On rainy days, they will use a camera to watch the garden from the classroom. They won’t need to go outside to see the plants.
@@ -3589,29 +3646,29 @@ Will everyone live on the moon? — No, ___.|they won’t/they don’t/they aren
 ___ — It will check the soil.|What will the robot do?/Where is the robot?/Is it a robot?|回答说的是未来的动作，问句要有 What 和 will。
 Where will the garden be?|On the roof./In the classroom./Under the school.|from the classroom 表示孩子观察的地点。|our school will have a garden on the roof
 When will the robot water the vegetables?|Only when the soil is dry./Every morning without checking./Only on rainy days.|每天做的是检查，是否浇水取决于土壤是否干燥。|only when the soil is dry
-Who will plant the seeds?|The children./The robot./The camera.|still 表示这件事仍由孩子来做。|Children will still plant seeds by hand.
+Who will plant the seeds?|The children./The robot./The teachers.|still 表示这件事仍由孩子来做。|Children will still plant seeds by hand.
 How will the children see the plants on rainy days?|With a camera./By going outside./By asking a robot to draw them.|won’t need to go outside 提示可以留在室内观察。|they will use a camera to watch the garden from the classroom
 哪一组包含两项不同的未来变化？|机器人打扫教室、校车使用太阳能/机器人扫地、机器人清扫地面/昨天上课、今天放学|不要把同一件事换个说法重复两次。
-哪句能说明太阳能校车带来的好处？|It will help keep the air clean./The bus is yellow./I have a bike.|介绍变化后，再说明它怎样帮助我们。
+哪句能说明太阳能校车带来的好处？|It will help keep the air clean./It will be yellow and white./It will stop outside the school gate.|颜色和停靠地点都能描述校车，但题目要找太阳能的好处。help keep the air clean 表示有助于保持空气清洁。
 改错 “My robot will helps me.”|My robot will help me./My robot will to help me./My robot will helping me.|即使主语是单数，will 后也用原形 help。
-哪句话准确表达“我们将不必带很多书”？|We won’t need to carry many books./We won’t carry any bags./We don’t like books.|won’t need to 表示将不必。many books 指很多书，和书包不同。
+哪句话准确表达“我们将不必带很多书”？|We won’t need to carry many books./We won’t carry any bags./We will need to carry many books.|won’t need to 表示将不必。many books 指很多书，和书包不同。
 #月下寄书|传统节日邮件|给朋友写一封中秋节邮件，介绍家人通常做的两件事，写出自己的感受和原因。|有称呼和署名|写两件习俗活动|感受有理由，注意一般现在时
 A Letter from Lin
-Dear Anna,\nThe Mid-Autumn Festival is my favourite festival. My grandparents usually come to our home in the afternoon. Dad makes tea and Mum cuts the mooncakes into small pieces. After dinner, we sit in the garden and look at the moon. This year it is cloudy, so we tell stories inside instead. I still feel happy because all my family are together.\nLove,\nLin
+Dear Anna,\nThe Mid-Autumn Festival is my favourite festival. My grandparents usually come to our home in the afternoon. Dad makes tea and Mum cuts the mooncakes into small pieces. After dinner, we usually sit in the garden and look at the moon. This year it is cloudy, so we tell stories inside instead. I still feel happy because all my family are together.\nLove,\nLin
 My sister usually ___ dinner with us.|has/have/having|My sister 是第三人称单数，表示日常习惯用 has。
 We eat two ___ after dinner.|mooncakes/mooncake/mooncake’s|two 后接复数，不能把所有格当成复数。
 This is ___ favourite festival. She likes it very much.|her/she/hers|名词前要用形容词性物主代词 her。hers 后面不再接名词。
 Mum ___ the cake into small pieces every year.|cuts/cut/cutting|Mum 是第三人称单数，every year 提示经常发生。
 The children ___ happy today.|are/is/am|children 已经是复数，be 动词用 are。
-We look ___ the moon after dinner.|at/for/to|look at 是看，look for 是寻找。这里要表达赏月。
-Happy New Year! — ___|Happy New Year!/Here you are./I am ten.|节日祝福可以用相同的祝福回应。
-___ — We usually eat mooncakes.|What do you usually eat at this festival?/How old are you?/Where is your school?|答语说的是吃的东西，先找 What，再核对 usually eat。
+想表达“我们晚饭后赏月”，应该填哪个介词？ We look ___ the moon after dinner.|at/for/to|look at the moon 表示看月亮。look for the moon 表示寻找月亮。先看中文要表达哪一种动作，再选介词。
+Happy New Year! — ___|Happy New Year!/You’re welcome!/Happy birthday!|节日祝福可以用相同的祝福回应。
+___ — We usually eat mooncakes.|What do you usually eat at this festival?/When do you usually eat mooncakes?/Who makes the mooncakes?|答语说的是吃的东西，先找 What，再核对 usually eat。
 Who writes this letter?|Lin./Anna./Lin’s dad.|开头 Dear 后是收信人，结尾署名是写信人。|Love,\nLin
 Who cuts the mooncakes?|Mum./Dad./Grandpa.|Dad 泡茶，Mum 切月饼。|Mum cuts the mooncakes into small pieces
 Why do they stay inside this year?|It is cloudy./They are at school./They have no garden.|usually 说平常，今年有变化，要找 This year。|This year it is cloudy
 Why is Lin still happy?|The family are together./The moon is bright./Anna brings a cake.|still 表示尽管没能赏月，仍然很开心。|because all my family are together
 写邮件给 Anna，哪句适合放在开头？|Dear Anna,/Love, Lin/Goodbye, Anna.|开头写收信人的名字，落款才写自己的名字。
-哪一句写了两项中秋活动？|We eat mooncakes and look at the moon./I love the festival./The moon is round.|and 连接两个并列动作。另两句没有交代两件活动。
+哪一句写了两项中秋活动？|We eat mooncakes and look at the moon./We eat mooncakes in the garden./The moon is round and bright.|and 连接两个并列动作。另两句没有交代两件活动。
 改错 “My father make tea every year.”|My father makes tea every year./My father making tea every year./My father make teas every year.|一般现在时要看主语。父亲一个人，用 makes。
 哪句把感受和原因说完整了？|I am happy because we can be together./I am happy./We can be together.|because 前是感受，后面是产生这种感受的原因。
 `.trim().split('#').slice(1)
@@ -3642,13 +3699,13 @@ const extras=`冠词|It takes me ___ hour to finish the poster.|an/a/two|hour �
 数量|How ___ water do you need to make the soup?|much/many/a|water 在这里是不可数名词，询问多少用 How much。
 物主代词|We love ___ new classroom.|our/us/we|名词 classroom 前面要用 our，表示我们的。
 物主代词|This pen is not yours. It is ___.|mine/my/me|空格后没有名词，用 mine 代替 my pen。me 是宾格。
-所有格|The two girls share one room. It is the ___ room.|girls’/girl’s/girls|两名女孩用复数 girls。复数已经以 s 结尾，后面加撇号表示所属。
+所有格|两人共用的房间，注意撇号的位置。The two girls share one room. It is the ___ room.|girls’/girl’s/girls|两名女孩用复数 girls。复数已经以 s 结尾，后面加撇号表示所属。
 所有格|These toys belong to the children. They are the ___ toys.|children’s/childrens’/children|children 已经是复数，词尾没有 s，所有格仍加 ’s。
 不定式|I want ___ the mooncakes with my friends.|to share/shares/sharing|want to do something 表示想做某事。
 不定式|My brother hopes ___ a doctor one day.|to be/being/is|hope 后可以用 to 加动词原形，表示希望做某事。
 用途|We use old paper ___ cards.|to make/makes/made|先写利用的材料，再用 to make 表示目的。
 用途|The students use a map ___ the museum.|to find/finds/found|use ... to find ... 表示借助某物找到目标。
-原因|I take my umbrella ___ it is raining.|because/but/or|下雨是带伞的原因，用 because。
+原因|用后半句说明带伞的原因。I take my umbrella ___ it is raining.|because/but/or|下雨是带伞的原因，用 because。
 原因|___ are you happy? — Because my friend is here.|Why/When/How often|Because 引出原因，用 Why 提问。
 情态动词|You shouldn’t ___ so many sweets.|eat/eats/to eat|shouldn’t 后仍用原形 eat。否定形式不改变这一点。
 情态动词|Can your brother ___ a bike?|ride/rides/to ride|Can 已经放在句首，主语后面的动作仍用原形。
@@ -3656,7 +3713,7 @@ const extras=`冠词|It takes me ___ hour to finish the poster.|an/a/two|hour �
 将来时|___ there be a library in the new school? — Yes, there will.|Will/Are/Does|There will be 的一般疑问句要把 Will 提到句首。
 搭配|Tina is afraid ___ snakes.|of/at/with|be afraid of 表示害怕，后面可以接名词。
 搭配|I will get ready ___ the school fair.|for/to/with|get ready for 后面跟活动，get ready to 后面才接动词。
-搭配|Please don’t throw the boxes ___. We can use them again.|away/up/on|throw away 表示扔掉，第二句说还可以再用，所以前面是否定祈使句。
+搭配|想表达“请别把盒子扔掉”，应填哪个词？ Please don’t throw the boxes ___. We can use them again.|away/up/on|throw away 表示扔掉，第二句说还可以再用，所以前面是否定祈使句。
 主谓一致|There ___ three empty bottles on the desk.|are/is/am|空格后的 three empty bottles 是复数，用 are。
 三单|Tim often ___ his homework before dinner.|does/do/doing|often 表示习惯。Tim 一个人，do 变为 does。
 复数|One child has a kite. Two ___ have balls.|children/childs/childrens|child 的复数是 children，不再加 s。
@@ -3682,6 +3739,17 @@ function progressLine(list){
 function statusLine(s){
  let bad=active(s),due=dueInk(s),wait=waiting(s).length-due.length
  return '<div class="inkstatus">'+(bad.length?btn('订正 '+bad.length+' 题','retry',s,'secondary'):'')+(due.length?btn('换题复测 '+due.length+' 项','due',s,'primary'):'')+(wait?'<small>明天复测 '+wait+' 项</small>':'')+'</div>'
+}
+function refreshOrders(z){
+ if(!z?.orders)return z
+ for(const k of z.queue){
+   const s=stepMap[k]?.s,old=z.orders[k]
+   if(!pool[k]||!s||!Array.isArray(old)||s.opts.every(v=>old.includes(v)))continue
+   if(z.records[k]||z.paper?.[k])continue
+   z.orders[k]=shuffle(s.opts)
+   if(z.queue[z.index]===k&&!s.opts.includes(z.selected))z.selected=null
+ }
+ return z
 }
 function saved(s){
  return Object.values(state.inkRuns||{}).filter(z=>z?.sub===s&&!z.finished&&z.queue?.[z.index]&&z.queue.every(k=>pool[k]?.sub===s)).sort((x,y)=>y.savedTime-x.savedTime)
@@ -3717,7 +3785,7 @@ function variants(k){
  const t=key(k),s=pool[k].sub,g=find(t.group);
  if(s===m)return g.sets.map(r=>r[t.index]).filter(id=>id!==k);
  let candidates=ids(e).filter(x=>x!==k&&key(x).skill===t.skill)
- if(candidates.length>2&&t.skill==='情态动词'){const verb=x=>pool[x].steps[0].prompt.toLowerCase().match(/can|should|will|won’t/)?.[0];let same=candidates.filter(x=>verb(x)===verb(k));if(same.length)return same}
+ if(candidates.length>=2&&t.skill==='情态动词'){const verb=x=>pool[x].steps[0].prompt.toLowerCase().match(/can|should|will|won’t/)?.[0];let same=candidates.filter(x=>verb(x)===verb(k));if(same.length)return same}
  return candidates
 }
 function retest(s){
@@ -3739,14 +3807,18 @@ function mock(s,start=false){
  const prev=saved(s).find(x=>x.opts.mockInk)
  if(prev)return bringRound(prev)
  if(!start)return showDialog('<h2>殿试 · '+rankName(s)+'笔试模拟</h2><p>'+(s===m?'基础判断 5 题、计算 6 题、图形 4 题、应用 5 题。共 100 分。':'词汇语法 6 题、对话 2 题、阅读 4 题、写作辨析 2 题。共 70 分。')+'</p><p>每题 5 分，按选择题计分。点下一题后不能回改。交卷前可以退出续做，交卷后统一看解析。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button>'+btn('开始答题','test',s,'primary')+'</div>')
- const queue=[],take=(a,n)=>{const candidates=shuffle(a).filter(x=>!queue.includes(x)).sort((a,b)=>Number(!!log(a))-Number(!!log(b)));while(n-->0&&candidates.length){const pos=candidates.findIndex(x=>!queue.some(y=>key(x).skill===key(y).skill));queue.push(candidates.splice(Math.max(0,pos),1)[0])}}
+ const queue=[],take=(a,n)=>{const candidates=shuffle(a).filter(x=>!queue.includes(x)).sort((a,b)=>Number(!!log(a))-Number(!!log(b)));while(n-->0&&candidates.length){const fresh=x=>!queue.some(y=>key(x).skill===key(y).skill)
+ const apart=x=>!queue.some(y=>pool[x].context&&pool[x].context===pool[y].context)
+ let pos=candidates.findIndex(x=>fresh(x)&&apart(x))
+ if(pos<0)pos=candidates.findIndex(fresh)
+ queue.push(candidates.splice(Math.max(0,pos),1)[0])}}
  if(s===m){
  const collect=(gs,idx)=>gs.flatMap(i=>find('M'+i).sets.flatMap(row=>idx.map(j=>row[j])))
  take(collect([3,8,9,10],[0,1,2]),5);take(collect([4],[0,1,2,4]),3);take(collect([5],[0,1,2,3,4]),3)
  for(const i of [6,7,8,9])take(collect([i],[2,3,4]),1);
  for(const i of [3,6,2,1,2])take(collect([i],[3,4]),1)
  }else{
- const u=units(e).slice(0,6);for(const g of u)take(g.sets[0],1);
+ const u=units(e).slice(0,6);for(const g of shuffle(u))take(g.sets[0],1);
  take(u.flatMap(g=>g.sets[1]),2)
  const g=shuffle(u).sort((a,b)=>a.sets[2].filter(log).length-b.sets[2].filter(log).length)[0];queue.push(...g.sets[2]);
  take(u.flatMap(g=>g.sets[3]),2)
@@ -3770,16 +3842,22 @@ function recap(){
  
  A.innerHTML='<div class="ink"><section class="inkhead '+z.sub+'">'+islandArt(bad.length?12:11,'inkhero')+'<div><small>'+esc(z.label)+'</small><h1>'+(exam?ok*5+' / '+qs.length*5+' 分':'答对 '+ok+' / '+qs.length+' 题')+'</h1><p>'+(bad.length?'先订正，再隔天换题试试。':z.opts.pairs?'完成这次复测啦！':'这一组全对，收下一朵小红花！')+'</p></div></section><div class="inkcontinue">'+btn('返回笔试','open',z.sub,'secondary')+(bad.length?btn('订正这 '+bad.length+' 题','again','','primary'):z.sub===e&&g.task&&!exam&&z.opts.ink.endsWith('-3')?btn('开始独立写作','draft',g.id,'primary'):!exam&&z.sub===m&&!z.opts.pairs&&/^M\d+-[01]$/.test(z.opts.ink)?btn('换一卷','set',g.id+'-'+(key(qs[0]).edition+1),'primary'):'')+'</div><h2>逐题解析</h2>'+qs.map((k,i)=>{
  let {q,s}=stepMap[k],r=z.records[k],right=r?.status==='correct';
- return '<details class="inkdetail" '+(right?'':'open')+'><summary>'+(i+1)+'　'+key(k).skill+'　'+(right?'✓ 正确':'待订正')+'</summary><p>'+esc(q.context)+'</p>'+inkGraph(q,true)+'<b>'+esc(s.prompt)+'</b><p>你的答案　'+esc(r?.answer)+'</p><p>正确答案　'+esc(s.answer)+'</p><p>'+esc(s.explain)+'</p>'+(r?.working?'<p>我的列式　'+esc(r.working)+'</p>':'')+'</details>'
+ return '<details class="inkdetail" '+(right?'':'open')+'><summary>'+(i+1)+'　'+key(k).skill+'　'+(right?'✓ 正确':'待订正')+'</summary><p>'+materialText(q,s,true)+'</p>'+inkGraph(q,false)+'<b>'+esc(s.prompt)+'</b><p>你的答案　'+esc(r?.answer)+'</p><p>正确答案　'+esc(s.answer)+'</p>'+wrongTip(q,r)+'<p>'+esc(s.explain)+'</p>'+inkGraph(q,true)+(r?.working?'<p>我的列式　'+esc(r.working)+'</p>':'')+'</details>'
  }).join('')+'</div>'
 }
 function inkGraph(q,reveal){
  if(!q.ink?.graph)return ''
- return reveal===q.ink.graph.includes('线段')?q.ink.graph:''
+ return reveal===q.ink.graph.includes('线段')?q.ink.graph.replaceAll('inkGrid'+q.ink.edition,'inkGrid'+q.id):''
+}
+function wrongTip(q,r){
+ const tips=q.ink.wrongTips;
+ if(r?.status!=='wrong'||!Object.hasOwn(tips,r.answer))return ''
+ return '<p class="ink-tip"><b>再看这一步</b>　'+esc(tips[r.answer])+'</p>'
 }
 function advice(q,r){
  const t=q.ink;
- return '<p class="inkhint">'+esc(t.skill)+(r.status==='correct'||!t.detail?'':'　·　'+esc(t.detail))+'</p>'+inkGraph(q,true)
+ const tip=wrongTip(q,r);
+ return tip+'<p class="inkhint">'+esc(t.skill)+(r.status==='correct'||tip||!t.detail?'':'　·　'+esc(t.detail))+'</p>'+inkGraph(q,true)
 }
 function writing(id){
  const g=find(id),old=state.inkDraft?.[id]||{},txt=old.txt||''
@@ -3835,7 +3913,7 @@ function lab(tab='0'){
  });return
  }
  let x=2,y=1;const draw=()=>{
- const g=pool[find('M9').sets[0][0]].ink.graph.replace('inkGrid','inkLabGrid').replace('url(#inkGrid)','url(#inkLabGrid)').replace('</g>','<circle cx="'+(160+x*16)+'" cy="'+(80-y*16)+'" r="7" fill="none" stroke="#3050ab" stroke-width="3"/></g>')
+ const g=pool[find('M9').sets[0][0]].ink.graph.replaceAll('inkGrid0','inkLabGrid').replace('</g>','<circle cx="'+(160+x*16)+'" cy="'+(80-y*16)+'" r="7" fill="none" stroke="#3050ab" stroke-width="3"/></g>')
  el.innerHTML='<p>红点 A 不动。看看蓝圈能走到哪一格。</p>'+g+'<div class="inkcontinue">'+['向右移 1 格','绕 O 顺时针转 90°','沿虚线对称','重置'].map(t=>'<button class="secondary">'+t+'</button>').join('')+'</div><p>蓝圈相对 O 的位置　'+(x<0?'左':'右')+Math.abs(x)+' 格，'+(y<0?'下':'上')+Math.abs(y)+' 格。</p>';
  el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===0&&x>=4)return toast('到边缘啦，先换个方向。');[x,y]=[[x+1,y],[y,-x],[-x,y],[2,1]][i];draw()})
  };draw()
@@ -3870,7 +3948,7 @@ function transfer(l){
  if(!score(l.transfer))return [l.transfer]
  return [unique.sort((a,b)=>score(a)-score(b))[0]]
 }
-return {entry,open,board,action,mark,recap,inkGraph,advice,report,lesson,transfer,collectMock,pool,groups,variants}
+return {refreshOrders,entry,open,board,action,mark,recap,inkGraph,advice,report,lesson,transfer,collectMock,pool,groups,variants}
 })();
 
 rewardBoot();updateStats();render();
