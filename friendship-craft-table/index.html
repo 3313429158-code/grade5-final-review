@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f4f5">
+<title>朋友手工桌 · My best friend</title>
+<style>
+:root{color-scheme:light;--ink:#332b48;--muted:#635876;--plum:#544381;--deep:#433364;--paper:#fffdf8;--line:#e7def0;--lavender:#ede6f8;--warm:#fbe7d9;--ease:cubic-bezier(.23,1,.32,1);font-family:"Avenir Next","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 6% 3%,#fff2e6 0%,transparent 62%),#f4f1fa;color:var(--ink);font-size:16px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #7055aa;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1420px;margin:auto;padding:28px clamp(16px,4vw,58px) 40px}
+.masthead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:15px}
+.brand p{font-size:14px;font-weight:740;margin:0 0 4px;color:#685977}
+h1{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-size:clamp(30px,4.4vw,56px);font-weight:800;line-height:1.08;letter-spacing:.045em;margin:0}
+.stamp{width:65px;height:62px;flex:none;border-radius:19px;background:linear-gradient(140deg,#f9d793,#efaa9a);border:1px solid #eeb18f;box-shadow:0 4px 0 #eeb09a;position:relative}
+.stamp i{position:absolute;left:14px;right:14px;top:23px;height:25px;border-radius:46% 46% 43% 43%;background:#fff3d9;box-shadow:0 2px 0 #e8b395;z-index:1}
+.stamp i::after{content:"";position:absolute;width:4px;height:5px;border-radius:100%;background:#774a51;left:9px;top:10px;box-shadow:14px 0 #774a51,7px 6px #e28e8c}
+.stamp::before,.stamp::after{content:"";position:absolute;left:17px;top:15px;width:15px;height:18px;background:#fff3d9;border-radius:4px 11px 3px 12px;transform:rotate(-24deg)}
+.stamp::after{left:auto;right:17px;transform:scaleX(-1) rotate(-24deg)}
+.steps{display:flex;gap:3px;border:1px solid #e8def0;background:#fffafbe6;border-radius:24px;padding:4px;white-space:nowrap}
+.steps span{font-size:14px;font-weight:750;border-radius:18px;padding:7px 12px;color:var(--muted)}
+.steps [aria-current]{color:var(--deep);background:#e9dff6}
+.layout{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(340px,1fr);gap:clamp(16px,2.3vw,32px);align-items:start}
+.stage,.notebook{border:1px solid #e7d9ed;box-shadow:0 14px 32px #493c6420;min-width:0}
+.stage{position:sticky;top:16px;overflow:hidden;border-radius:27px;background:#fcf8fe}
+.stage-image{height:clamp(395px,59svh,600px);position:relative;background:radial-gradient(ellipse at 47% 30%,#fff3d6,transparent 69%),linear-gradient(155deg,#e4def4,#f1dded 64%,#f8dfd0);isolation:isolate}
+#world,.pin-space{position:absolute;inset:0;width:100%;height:100%}
+#world{display:block;touch-action:pan-y;cursor:grab}
+#world:active{cursor:grabbing}
+.stage-name{position:absolute;left:15px;top:15px;background:#fff9eff0;border:1px solid #fff;border-radius:18px;padding:7px 12px;font-size:14px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.stage-name span{width:8px;height:8px;border-radius:50%;background:#ba7789}
+.pin-space{pointer-events:none}
+.object-pin{position:absolute;left:50%;top:50%;translate:-50% -100%;visibility:hidden;pointer-events:auto;white-space:nowrap;background:#5c4789;color:white;font-size:15px;font-weight:750;border:2px solid #fff8ea;min-height:43px;border-radius:15px;padding:8px 12px;box-shadow:0 4px 14px #4f346249}
+.object-pin::after{content:"";position:absolute;left:calc(50% - 5px);bottom:-7px;width:9px;height:9px;background:#5c4789;transform:rotate(45deg);border-right:2px solid #fff8ea;border-bottom:2px solid #fff8ea}
+.rotation{position:absolute;right:14px;bottom:13px;display:flex;gap:5px}
+.rotation button{width:42px;height:42px;border:1px solid #fff;background:#fffaf2e8;border-radius:13px;font-size:23px;color:var(--deep);box-shadow:0 3px 8px #6e53741b}
+.stage-footer{min-height:51px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 15px;color:var(--muted);font-size:14px;line-height:1.4}
+.notebook{background:var(--paper);border-radius:24px;overflow:hidden}
+.notebook-head{background:#efe7f8;border-bottom:1px dashed #cdbde4;padding:13px 21px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.notebook-head span{background:#fff9f5;color:var(--muted);font-size:13px;padding:5px 9px;border-radius:16px;font-weight:730}
+.notebook-body{padding:19px 21px 21px}
+h2{margin:0 0 8px;font-size:clamp(23px,2.45vw,31px);line-height:1.18}
+#write-title,#essay-title{font-family:Georgia,serif;font-size:clamp(27px,3vw,36px)}
+.intro{margin:0 0 12px;line-height:1.55;color:var(--muted)}
+.activities{display:grid;gap:7px;margin:12px 0 0}
+.activity{width:100%;border:1px solid #eadced;border-radius:14px;background:#fbf0f3;padding:8px 10px;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left}
+.activity:nth-child(2){background:#f0eafb}
+.activity:nth-child(3){background:#eaf5ef;border-color:#dce8dd}
+.activity[aria-pressed="true"]{outline:2px solid #8768b0;outline-offset:-2px}
+.activity span:nth-child(2){display:grid;gap:2px;flex:1}
+.activity small{font-size:13px;color:var(--muted)}
+.activity em{font-style:normal;font-size:13px;font-weight:800;color:var(--deep)}
+.tool-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:#fffaf3;position:relative}
+.tool-icon::before,.tool-icon::after {content:"";display:block;position:absolute}
+.tool-icon.card::before{width:17px;height:20px;border-radius:3px;background:#ea9ca9;transform:rotate(-13deg);box-shadow:2px 2px #cc7387}
+.tool-icon.card::after{width:8px;height:7px;background:#fff1cf;clip-path:polygon(50% 13%,69% 0%,100% 16%,96% 53%,50% 100%,4% 55%,0 17%,32% 0%);transform:rotate(-13deg)}
+.tool-icon.draw::before{width:6px;height:20px;border-radius:3px;background:#aa8ede;transform:rotate(37deg);border-bottom:5px solid #f2c99e}
+.tool-icon.draw::after{width:11px;height:2px;background:#e6a6ad;bottom:7px;right:6px}
+.tool-icon.boat::before{width:22px;height:9px;background:#7ab4a6;bottom:8px;clip-path:polygon(0 0,100% 0,77% 100%,20% 100%)}
+.tool-icon.boat::after{width:11px;height:14px;background:#edb787;top:6px;left:14px;clip-path:polygon(0 0,100% 90%,0 90%)}
+.roles,.moment,.memory{border:1px solid #eadfed;border-radius:13px;padding:11px 12px;background:#faf4fa;margin:11px 0 0;font-size:15px;line-height:1.5}
+.roles p,.moment p,.memory p{margin:4px 0 0;color:var(--muted)}
+.roles div,.write-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.roles div button{flex:1}
+.primary,.secondary{font-weight:800;min-height:42px;border-radius:12px;padding:7px 12px;border:1px solid transparent;font-size:15px;line-height:1.26}
+.primary{background:var(--plum);color:white;box-shadow:0 3px 0 var(--deep)}
+.secondary{background:#fffaf8;border-color:#dfd2ea;color:var(--deep)}
+.wide{width:100%;margin-top:12px}
+.text-button{border:0;background:transparent;color:var(--plum);font-weight:750;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:3px 0}
+.back{margin-bottom:8px}
+.moment{min-height:81px}
+.memory{margin:9px 0;font-size:14px;background:#f6effb}
+.memory small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+details{margin:7px 0;border:1px solid #e9def0;border-radius:12px;background:#faf4fc;font-size:14px}
+summary{padding:8px 10px;font-size:15px;font-weight:760;cursor:pointer}
+details[open]>summary{border-bottom:1px solid #e9def0}
+.prompt-inner{padding:0 10px 10px}
+.prompt-inner blockquote{margin:6px 0;line-height:1.5}
+.prompt-inner ol,.checks ul{margin:7px 0 8px;padding:0 12px 0 29px;line-height:1.52}
+.prompt-inner ol{font-size:14px}
+.source-label{font-size:13px;color:var(--muted);line-height:1.35;margin:7px 0 0}
+#sentence-bank{padding:2px 8px 5px}
+#sentence-bank details{background:#fffcf8;margin:5px 0}
+#sentence-bank summary{font-size:14px;padding:7px 9px}
+#sentence-bank ul{padding:0 12px 0 29px;line-height:1.52}
+#sentence-bank li+li{margin-top:4px}
+.draft-label{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 5px;font-weight:800}
+#draft-count{font-size:13px;color:var(--muted);font-weight:550}
+textarea{width:100%;min-height:145px;resize:vertical;display:block;border:1px solid #e3d6e8;border-radius:11px;background:repeating-linear-gradient(#fffdf6 0 27px,#eee4ed 27px 28px);font-size:17px;line-height:28px;padding:8px 10px}
+textarea::placeholder{color:#736b7b}
+.feedback{color:#75445b;font-size:14px;line-height:1.45;margin:5px 0}
+.feedback:empty{display:none}
+dialog{width:min(540px,calc(100% - 30px));max-height:85svh;border:1px solid #ebd9ef;background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 18px 55px #3a264848}
+dialog::backdrop{background:#2e224663}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dialog-head h2{margin:0}
+#essay-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.62}
+.model p{line-height:1.55;margin:10px}
+@media(hover:hover) and (pointer:fine){.activity:hover,.secondary:hover,.rotation button:hover{border-color:#baa4d7;background:#f5eefb}.primary:hover,.object-pin:hover{background:#655094}}
+@media(max-width:810px){.layout{grid-template-columns:minmax(0,1.15fr) minmax(310px,1fr)}.notebook-head,.notebook-body{padding-left:15px;padding-right:15px}}
+@media(max-width:700px){.shell{padding:13px 11px 24px}.masthead{margin-bottom:13px;gap:6px}.brand{gap:8px}.brand p{font-size:12px}.brand h1{font-size:clamp(25px,6.8vw,34px)}.stamp{width:43px;height:42px;border-radius:13px;box-shadow:0 2px 0 #eeb09a}.stamp i{top:15px;left:8px;right:8px;height:19px}.stamp i::after{left:6px;top:7px;width:3px;height:4px;box-shadow:11px 0 #774a51,5px 4px #e28e8c}.stamp::before,.stamp::after{width:10px;height:12px;top:10px;left:10px}.stamp::after{left:auto;right:10px}.steps{padding:2px}.steps span{font-size:12px;padding:5px 8px}.steps span:not([aria-current]){display:none}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.stage{position:relative;top:auto;border-radius:20px}.stage-image{height:clamp(246px,39svh,330px)}.in-writing .stage-image{height:clamp(207px,31svh,280px)}.stage-name{left:9px;top:9px;padding:6px 8px;font-size:12px}.object-pin{font-size:13px;min-height:37px;padding:6px 8px}.rotation{right:8px;bottom:8px}.rotation button{width:39px;height:39px}.stage-footer{min-height:42px;padding:6px 9px}.notebook{border-radius:18px}.notebook-body{padding-top:13px}.notebook-head{padding-top:9px;padding-bottom:9px}}
+.drop-zone{position:absolute;translate:-50% -50%;width:clamp(60px,11%,91px);height:clamp(37px,7%,55px);border-radius:50%;border:2px dashed #8666ae;background:#fff7ed4f;box-shadow:0 0 0 2px #fffaed9c;pointer-events:none}
+.drop-zone.over{background:#e8d4ff9c;border-color:#4d326d;box-shadow:0 0 0 4px #fff7edb0}
+.object-pin.draggable{touch-action:none;cursor:grab}
+.object-pin.grabbing{z-index:2;cursor:grabbing;box-shadow:0 6px 15px #4f346255}
+
+</style>
+
+
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <span class="stamp" aria-hidden="true"><i></i></span>
+      <div><p>五上英语 · Unit 3 Happy together</p><h1>朋友手工桌</h1></div>
+    </div>
+    <nav class="steps" aria-label="练习进度">
+      <span data-phase="choose" aria-current="step">选手工</span>
+      <span data-phase="play">一起做</span>
+      <span data-phase="write">写作文</span>
+    </nav>
+  </header>
+  <div class="layout">
+    <section class="stage" id="stage" aria-label="立体手工桌">
+      <div class="stage-image">
+        <canvas id="world" aria-label="可旋转的 3D 手工桌，桌边有两只小猫"></canvas>
+        <div class="stage-name"><span aria-hidden="true"></span><b id="stage-name">手工桌</b></div>
+        <div class="pin-space"><span id="drop-zone" class="drop-zone" aria-hidden="true" hidden></span><button class="object-pin" id="object-action" type="button" hidden></button></div>
+        <div class="rotation" aria-label="手工桌视角">
+          <button type="button" id="turn-left" aria-label="向左转动">↶</button>
+          <button type="button" id="reset" aria-label="恢复视角">◎</button>
+          <button type="button" id="turn-right" aria-label="向右转动">↷</button>
+        </div>
+      </div>
+      <div class="stage-footer"><span id="stage-tip">拖动桌面，转一转</span><button type="button" id="again" class="text-button" hidden>回看过程</button></div>
+    </section>
+    <section class="notebook" aria-label="手工与写作">
+      <header class="notebook-head"><strong id="notebook-head">挑一件手工</strong><span id="notebook-tag">两人搭档</span></header>
+      <div class="notebook-body">
+        <section id="choose-panel">
+          <h2>今天和朋友做什么？</h2>
+          <p class="intro">挑一件你们想一起做的手工，再决定你来负责哪一部分。</p>
+          <div id="activities" class="activities"></div>
+          <div id="roles" class="roles" hidden></div>
+        </section>
+        <section id="play-panel" hidden>
+          <button class="text-button back" type="button" id="back-choose">换个活动</button>
+          <h2 id="action-title" tabindex="-1"></h2>
+          <p class="intro" id="division"></p>
+          <div class="moment" role="status"><strong id="moment-title"></strong><p id="moment-text"></p></div>
+          <button class="primary wide" type="button" id="do-action"></button>
+          <button class="primary wide" type="button" id="start-writing" hidden>去写 My best friend</button>
+        </section>
+        <section id="write-panel" hidden>
+          <h2 id="write-title" lang="en" tabindex="-1">My best friend</h2>
+          <details class="prompt" id="prompt">
+            <summary>打开单元测评原题</summary>
+            <div class="prompt-inner">
+              <p class="source-label">《自主学习能力测评》Unit 3 · 原卷第 116 页 · 5 分</p>
+              <blockquote>请参考下面的思维导图所给的提示，以“My best friend”为题，介绍一位你的好朋友。<br>要求：语句通顺，意思连贯，不少于 5 句话。注意不能出现真实姓名。</blockquote>
+              <ol lang="en">
+                <li>Who is your best friend?</li>
+                <li>How old is he/she?</li>
+                <li>What do you often do together?</li>
+                <li>How are you similar?</li>
+                <li>How are you different?</li>
+                <li>Why can you be best friends?</li>
+              </ol>
+            </div>
+          </details>
+          <div class="memory" id="memory"></div>
+          <details class="hints">
+            <summary>卡住了？打开逐句例子</summary>
+            <div id="sentence-bank"></div>
+          </details>
+          <label for="draft" class="draft-label">我的英文作文 <span id="draft-count"></span></label>
+          <textarea id="draft" lang="en" spellcheck="true" placeholder="用化名介绍你自己的好朋友……" maxlength="2400" rows="6"></textarea>
+          <details class="checks">
+            <summary>写完自己读一遍</summary>
+            <ul>
+              <li>原题的六个问题都答到了吗？有没有出现真实姓名？</li>
+              <li>写了共同活动、相同点和不同点吗？有没有一个小细节说明你们为什么要好？</li>
+              <li>检查 I like、she likes、we both like。全文至少五句话。</li>
+            </ul>
+          </details>
+          <p class="feedback" id="writing-feedback" role="status"></p>
+          <div class="write-actions"><button id="preview" class="primary" type="button">预览作文</button><button id="copy" class="secondary" type="button">复制作文</button></div>
+          <p id="storage" class="source-label"></p>
+        </section>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="essay-preview" aria-labelledby="essay-title">
+  <div class="dialog-head"><h2 id="essay-title" lang="en">My best friend</h2><form method="dialog"><button type="submit" class="secondary">回去修改</button></form></div>
+  <p id="essay-text" lang="en"></p>
+  <details class="model">
+    <summary>写完后，看看示范短文</summary>
+    <p lang="en">My best friend is Mia. We are both eleven years old. We both enjoy making things. Every Friday, we make cards together in the art room. I like cutting out shapes, but Mia likes painting them. We are best friends because we help each other. When I can’t draw an animal, she shows me how.</p>
+  </details>
+</dialog>
+<script>
+"use strict";
+
+window.CraftWorld = class CampusWorld {
+  constructor(canvas, positionPins) {
+    this.canvas = canvas;
+    this.context = canvas.getContext("2d");
+    this.depthRenderer = this.createDepthRenderer();
+    this.positionPins = positionPins;
+    this.motion = matchMedia("(prefers-reduced-motion: reduce)");
+    this.angle = .44;
+    this.goalAngle = this.angle;
+    this.scene = "none";
+    this.role = 0;
+    this.step = -1;
+    this.value = 0;
+    this.goalValue = 0;
+    this.models = new Map();
+    this.geometry = [];
+    this.decoration = [];
+    this.anchors = {};
+    this.frame = 0;
+    new ResizeObserver(() => this.requestDraw()).observe(canvas);
+    this.attachDrag();
+  }
+
+  attachDrag() {
+    let drag;
+    const canvas = this.canvas;
+    canvas.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      drag = {id:event.pointerId, x:event.clientX, angle:this.angle};
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener("pointermove", event => {
+      if (drag?.id !== event.pointerId) return;
+      this.angle = drag.angle + (event.clientX - drag.x) * .010;
+      this.goalAngle = this.angle;
+      this.requestDraw();
+    });
+    const stop = () => { drag = undefined; };
+    canvas.addEventListener("lostpointercapture", stop);
+    canvas.addEventListener("pointercancel", stop);
+  }
+
+  enter(scene,role,step) {
+    const changedScene = scene !== this.scene || role !== this.role;
+    if (changedScene) {
+      this.scene = scene;
+      this.role = role;
+      this.value = step;
+    }
+    this.step = step;
+    this.goalValue = step;
+    this.requestDraw();
+  }
+
+  rotate(amount) {
+    this.goalAngle = amount ? this.goalAngle + amount : .44;
+    this.requestDraw();
+  }
+
+  requestDraw() {
+    if (this.frame) return;
+    this.frame = requestAnimationFrame(time => {
+      this.frame = 0;
+      const delta = Math.min(48, time - (this.lastTime || time - 17));
+      const blend = this.motion.matches ? 1 : 1 - Math.exp(-delta / 54);
+      this.lastTime = time;
+      this.angle += (this.goalAngle - this.angle) * blend;
+      this.value += (this.goalValue - this.value) * blend;
+      if (Math.abs(this.goalAngle - this.angle) < .001) this.angle = this.goalAngle;
+      if (Math.abs(this.goalValue - this.value) < .003) this.value = this.goalValue;
+      this.draw();
+      if (this.angle !== this.goalAngle || this.value !== this.goalValue) this.requestDraw();
+    });
+  }
+
+  face(points, color, layer = 0, direction) {
+    const [a,b,c] = points;
+    const u = b.map((p,i) => p-a[i]);
+    const v = c.map((p,i) => p-a[i]);
+    const cross = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const normal = direction || cross;
+    const len = Math.hypot(...normal) || 1;
+    const unit = normal.map(n => n / len);
+    const light = Math.max(.69, Math.min(1.13, .90 + .24*(-.38*unit[0]+.85*unit[1]+.33*unit[2])));
+    const rgb = color.match(/.{2}/g).map(p => parseInt(p,16));
+    const shaded = rgb.map(c => Math.min(255,Math.round(c*light)));
+    const fill = "rgb(" + shaded.join(",") + ")";
+    this.geometry.push({points,normal:unit,fill,shaded,layer});
+  }
+
+  box(x,y,z,w,h,d,color,turn=0,layer=0) {
+    const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+    const points = corners.map(([a,b,c]) => [x+a*w/2*Math.cos(turn)+c*d/2*Math.sin(turn),y+b*h/2,z-a*w/2*Math.sin(turn)+c*d/2*Math.cos(turn)]);
+    const sides = [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]];
+    sides.forEach(indices => this.face(indices.map(index => points[index]),color,layer));
+  }
+
+  cylinder(x,y,z,r,h,color,top=r,steps=14,layer=0) {
+    const ring = (size,level) => Array.from({length:steps},(_,i) => [x+size*Math.cos(i*2*Math.PI/steps),level,z+size*Math.sin(i*2*Math.PI/steps)]);
+    const bottom = ring(r,y-h/2), cap = ring(top,y+h/2);
+    bottom.forEach((point,i) => {
+      const next = (i+1)%steps;
+      this.face([point,cap[i],cap[next],bottom[next]],color,layer);
+    });
+    if (top > 0) this.face([...cap].reverse(),color,layer,[0,1,0]);
+    this.face(bottom,color,layer,[0,-1,0]);
+  }
+
+  oval(x,y,z,rx,ry,rz,color,bands=5,steps=10) {
+    for (let j=0;j<bands;j++) {
+      const latitude = k => -Math.PI/2 + Math.PI*k/bands;
+      const point = (k,i) => {
+        const az = i*2*Math.PI/steps;
+        return [x+rx*Math.cos(latitude(k))*Math.cos(az),y+ry*Math.sin(latitude(k)),z+rz*Math.cos(latitude(k))*Math.sin(az)];
+      };
+      for (let i=0;i<steps;i++) {
+        const points = [point(j,i),point(j+1,i),point(j+1,i+1),point(j,i+1)];
+        const centre = points.reduce((sum,p) => sum.map((s,k) => s+p[k]/4),[0,0,0]);
+        this.face(points,color,0,[(centre[0]-x)/rx,(centre[1]-y)/ry,(centre[2]-z)/rz]);
+      }
+    }
+  }
+
+  shadow(x,z,rx,rz) { this.decoration.push({x,z,rx,rz}); }
+
+  slab(x,y,z,w,h,d,radius,color,layer=0) {
+    const pts=[];
+    for(let corner=0;corner<4;corner++) {
+      const tx=[1,-1,-1,1][corner],tz=[1,1,-1,-1][corner];
+      for(let j=0;j<=3;j++) {
+        const angle=(corner+j/3)*Math.PI/2;
+        pts.push([x+tx*(w/2-radius)+radius*Math.cos(angle),z+tz*(d/2-radius)+radius*Math.sin(angle)]);
+      }
+    }
+    const lower=pts.map(([a,b])=>[a,y-h/2,b]),upper=pts.map(([a,b])=>[a,y+h/2,b]);
+    this.face(upper,color,layer,[0,1,0]);
+    this.face(lower,color,layer,[0,-1,0]);
+    lower.forEach((p,i)=>{
+      const next=(i+1)%lower.length;
+      this.face([p,upper[i],upper[next],lower[next]],color,layer);
+    });
+  }
+
+  flat(x,y,z,points,color) {
+    this.face(points.map(([u,v])=>[x+u,y,z+v]),color,0,[0,1,0]);
+  }
+
+  mark(x,z,r,color,kind,y=1.32) {
+    const shapes = {
+      triangle:[[0,-1],[.9,.65],[-.9,.65]],
+      heart:[[0,.86],[-.91,.04],[-.91,-.44],[-.63,-.73],[-.29,-.76],[0,-.47],[.29,-.76],[.63,-.73],[.91,-.44],[.91,.04]]
+    };
+    if(kind==="dot") {
+      this.cylinder(x,y,z,r,.026,color,r,16);
+      return;
+    }
+    const shape=shapes[kind];
+    if(kind==="heart") {
+      shape.forEach((p,i)=>this.flat(x,y,z,[[0,-.10],[p[0]*r,p[1]*r],shape[(i+1)%shape.length].map(n=>n*r)],color));
+    } else this.flat(x,y,z,shape.map(([u,v])=>[u*r,v*r]),color);
+  }
+
+  pencil(x,y,z,turn,color) {
+    this.box(x,y,z,.085,.085,.61,color,turn);
+    this.box(x-.30*Math.sin(turn),y,z-.30*Math.cos(turn),.09,.089,.099,"f4d4aa",turn);
+    this.box(x+.30*Math.sin(turn),y,z+.30*Math.cos(turn),.089,.089,.092,"e7a1a6",turn);
+  }
+
+  tape(x,z,color) {
+    this.cylinder(x,1.335,z,.195,.18,color,.195,18);
+    this.cylinder(x,1.429,z,.128,.017,"fae5c2",.128,16);
+    this.cylinder(x,1.440,z,.096,.010,"a1776a",.096,16);
+  }
+
+  kitten(x,z,fur,accent,friend=false,reach=0) {
+    this.slab(x,.42,z,.82,.15,.72,.12,"bd95cf");
+    this.oval(x,.99,z,.39,.62,.35,accent,6,12);
+    this.oval(x,1.72,z,.57,.49,.46,fur,8,14);
+    for (const side of [-1,1]) {
+      const ear=x+side*.35;
+      const points=[[ear-side*.15,1.91,z+.13],[ear+side*.18,1.94,z+.09],[ear+side*.08,2.31,z+.042]];
+      this.face(points,fur,0,[0,0,1]);
+      this.face(points.map(([u,v,w])=>[u,v,w-.20]),fur,0,[0,0,-1]);
+      this.face([[ear-side*.12,1.97,z+.132],[ear+side*.125,1.99,z+.100],[ear+side*.073,2.20,z+.066]],"e8a0a7",0,[0,0,1]);
+      this.oval(x+side*.17,1.73,z+.433,.046,.068,.038,"63405b",4,8);
+      this.oval(x+side*.290,1.60,z+.385,.081,.050,.031,"ecabb3",4,8);
+      this.oval(x+side*.31+reach*(friend?-.16:.16),1.265,z+.64+reach*.35,.19,.145,.23,fur,5,10);
+    }
+    this.oval(x,1.63,z+.460,.060,.037,.030,"ad6571",4,8);
+    this.oval(x-.074,1.554,z+.432,.070,.033,.034,fur,3,8);
+    if(friend) {
+      this.oval(x-.40,2.03,z+.234,.13,.10,.067,"db83a5",4,9);
+      this.oval(x-.24,2.055,z+.246,.14,.10,.065,"e38caf",4,9);
+      this.oval(x-.321,2.048,z+.325,.065,.065,.042,"f6cacf",4,9);
+    } else {
+      this.mark(x,-.42,.12,"f7c778","heart",1.275);
+    }
+  }
+
+  buildFurniture(reach) {
+    this.slab(0,-.22,0,7.64,.47,5.24,.25,"c39bbb",-90);
+    this.slab(0,-.07,0,7.80,.20,5.37,.26,"e5b9c6",-85);
+    this.slab(0,.027,0,7.55,.08,5.10,.25,"f7ded0",-82);
+    this.slab(0,.069,.08,6.52,.050,4.36,.40,"baaddc",-78);
+    this.slab(0,.098,.08,6.29,.040,4.12,.36,"d7c5ed",-77);
+    for(let i=0;i<11;i++) {
+      this.box(-2.74+i*.54,.126,1.92,.27,.018,.035,"a995c8",0,-75);
+      this.box(-2.74+i*.54,.126,-1.76,.27,.018,.035,"a995c8",0,-75);
+    }
+    this.shadow(0,.36,3.0,1.9);
+    for (const x of [-2.25,2.25]) for (const z of [-.67,1.38]) {
+      this.slab(x,.65,z,.19,1.10,.21,.06,"b87d78");
+      this.slab(x,.18,z,.22,.14,.24,.055,"95636e");
+    }
+    this.slab(0,1.105,.35,5.66,.29,2.91,.22,"cc8f79");
+    this.slab(0,1.246,.35,5.74,.12,2.98,.23,"f4c69d");
+    this.kitten(-1.53,-1.62,"f4d0a6","bfa8e1");
+    this.kitten(1.54,-1.62,"ead6c8","98c4ae",true,reach);
+    this.slab(-2.29,1.329,.94,.67,.085,.87,.08,"b4a1d1");
+    this.slab(-2.29,1.385,.94,.59,.042,.78,.07,"fcf0d6");
+    for(let i=0;i<3;i++) this.box(-2.25,1.410,.73+i*.16,.38,.012,.029,"ad8bb8");
+    this.tape(2.15,1.29,"df97ad");
+    this.tape(1.69,1.26,"89b8a9");
+    this.pencil(-1.62,1.365,1.13,-.35,"9a82cc");
+    this.pencil(-1.82,1.365,1.11,-.30,"dd8ba7");
+    this.pencil(-2.11,1.365,-.20,.67,"7fb29b");
+    this.slab(2.39,1.414,-.28,.66,.27,.64,.09,"ac95cf");
+    this.slab(2.39,1.560,-.28,.55,.033,.54,.07,"8b74af");
+    for(let i=0;i<4;i++) {
+      this.box(2.21+i*.11,1.65+i%2*.05,-.29,.065,.53,.061,["f3b79e","9ec7ae","e7c481","e9a0bc"][i]);
+    }
+    this.slab(-2.37,1.297,-.63,.63,.036,.45,.09,"f4abb7");
+    this.slab(-2.28,1.320,-.59,.60,.045,.36,.08,"eee2a4");
+    this.mark(-2.27,-.57,.115,"e48da1","heart",1.35);
+  }
+
+  card(cut,colored) {
+    this.slab(.03,1.321,.37,1.89,.05,1.50,.12,"fff3d4");
+    this.slab(.03,1.351,.37,1.73,.027,1.34,.10,colored?"f7c5d7":"fff1dc");
+    if(cut) {
+      this.mark(-.12,.34,.37,"dc81a6","heart",1.378);
+      this.mark(.56,.05,.19,"a58fce","triangle",1.379);
+      this.mark(.48,.63,.17,"7eaf9b","dot",1.385);
+    }
+    if(colored) {
+      this.mark(-.58,.00,.109,"e9ab77","dot",1.380);
+      this.mark(.59,.77,.115,"c48ac5","dot",1.380);
+      this.box(.04,1.379,.883,.63,.011,.027,"a878a2");
+    }
+  }
+
+  drawing(outline,face) {
+    this.slab(.03,1.321,.36,1.87,.044,1.53,.11,"fffae6");
+    if(outline) {
+      this.mark(.04,.42,.49,"c792af","dot",1.364);
+      this.mark(.04,.42,.447,"f2d0a9","dot",1.393);
+      this.mark(-.27,.05,.29,"bd83a4","triangle",1.408);
+      this.mark(.34,.05,.29,"bd83a4","triangle",1.408);
+      this.mark(-.27,.077,.21,"efaeb0","triangle",1.416);
+      this.mark(.34,.077,.21,"efaeb0","triangle",1.416);
+    }
+    if(face) {
+      for(const x of [-.14,.22]) {
+        this.box(x,1.431,.42,.077,.016,.093,"65516f");
+        this.mark(x*1.75,.57,.089,"e6a0ad","dot",1.433);
+      }
+      this.mark(.04,.55,.075,"ae6f83","triangle",1.438);
+      this.box(.04,1.433,.65,.155,.017,.026,"ad6982");
+    }
+  }
+
+  paperBoat(folded,flag) {
+    if(!folded) {
+      this.slab(-.08,1.325,.39,1.87,.040,1.37,.09,"bdd8dc");
+      this.box(-.08,1.353,.40,1.51,.012,.019,"e3f1e8");
+    } else {
+      const l=[-.99,1.52,.38],r=[.99,1.52,.38],a=[-.52,1.321,.68],b=[.52,1.321,.68],
+        c=[-.52,1.321,.10],d=[.52,1.321,.10],e=[-.73,1.70,.81],f=[.73,1.70,.81],
+        g=[.73,1.70,-.04],h=[-.73,1.70,-.04],tip=[0,1.94,.38];
+      this.face([l,a,b,r,f,e],"82b3bf",0,[0,.04,1]);
+      this.face([l,h,g,r,d,c],"739eaf",0,[0,.04,-1]);
+      this.face([l,e,f,r,g,h],"e9f5d7",0,[0,1,0]);
+      this.face([e,tip,f],"bdded4",0,[0,.8,.5]);
+      this.face([h,g,tip],"a1c7cf",0,[0,.8,-.5]);
+    }
+    if(flag) {
+      const y=folded?2.08:1.31;
+      const z=folded?.38:-.21;
+      if(folded) this.box(.09,y,z,.034,.57,.039,"b5836b");
+      const p=folded?[[.10,2.37,z],[.45,2.30,z],[.10,2.12,z]]:[[.24,y,.25],[.62,y,.30],[.24,y,.58]];
+      this.face(p,"ea9caa",0,folded?[0,0,1]:[0,1,0]);
+      if(folded) this.face([...p].reverse(),"e28fa3",0,[0,0,-1]);
+    }
+  }
+
+  model() {
+    const moving = Math.abs(this.value-this.goalValue)>.003;
+    const key = this.scene+":"+this.role+":"+this.step;
+    if(!moving && this.models.has(key)) return this.models.get(key);
+    this.geometry=[];
+    this.decoration=[];
+    this.anchors={};
+    const travel=Math.max(0,Math.min(1,this.value-1));
+    const reach=this.step===2?Math.sin(Math.PI*travel):0;
+    this.buildFurniture(reach);
+    const first=this.step>=1, second=this.step>=2;
+    const left=second || first && this.role===0;
+    const right=second || first && this.role===1;
+    if(this.scene==="card") this.card(left,right);
+    else if(this.scene==="draw") {
+      this.drawing(left,right);
+      if(second && this.role===0) {
+        const x=1.78-.43*travel,z=-.72+.57*travel;
+        this.slab(x,1.329,z,.58,.042,.54,.052,"f4ddc2");
+        this.mark(x,z+.02,.158,"d9a8bf","dot",1.365);
+        for(const side of [-1,1]) {
+          this.mark(x+side*.095,z-.091,.093,"c483a4","triangle",1.370);
+          this.mark(x+side*.058,z+.025,.021,"65516f","dot",1.391);
+        }
+      }
+    }
+    else if(this.scene==="boat") this.paperBoat(left,right);
+    else {
+      this.slab(-.05,1.324,.36,1.74,.040,1.43,.12,"f9ead2");
+      this.slab(.04,1.353,.32,1.66,.035,1.34,.10,"e6aedc");
+      this.mark(.06,.34,.44,"fff3cb","heart",1.384);
+      this.mark(-.49,.71,.124,"9ebbab","dot",1.387);
+      this.mark(.58,-.03,.13,"f5cc90","triangle",1.387);
+    }
+    this.anchors.action=[1.24,2.35,-1.18];
+    this.anchors.supply=this.role===0?[-1.62,1.57,1.00]:[1.98,1.57,.89];
+    this.anchors.drop=[.03,1.38,.36];
+    const snapshot={geometry:this.geometry,decoration:this.decoration,anchors:this.anchors};
+    if(!moving) this.models.set(key,snapshot);
+    return snapshot;
+  }
+
+  drawSky(ctx,width,height) {
+    const sparkles=[[.14,.29,8],[.82,.24,12],[.93,.57,6],[.67,.17,5],[.09,.64,6],[.40,.117,5]];
+    for(const [x,y,size] of sparkles) {
+      ctx.save();
+      ctx.translate(x*width,y*height);
+      ctx.fillStyle="#fff8e8bb";
+      ctx.beginPath();
+      ctx.moveTo(0,-size);ctx.quadraticCurveTo(size*.15,-size*.15,size,0);
+      ctx.quadraticCurveTo(size*.15,size*.15,0,size);
+      ctx.quadraticCurveTo(-size*.15,size*.15,-size,0);
+      ctx.quadraticCurveTo(-size*.15,-size*.15,0,-size);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  createDepthRenderer() {
+    const surface = document.createElement("canvas");
+    const gl = surface.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+    if (!gl) return null;
+    const shader = (type, source) => {
+      const unit = gl.createShader(type);
+      gl.shaderSource(unit,source);
+      gl.compileShader(unit);
+      return unit;
+    };
+    const vert = shader(gl.VERTEX_SHADER,
+      "attribute vec3 position; attribute vec3 color; varying vec3 tint; void main(){ gl_Position=vec4(position,1.0); tint=color; }");
+    const frag = shader(gl.FRAGMENT_SHADER,
+      "precision mediump float; varying vec3 tint; void main(){ gl_FragColor=vec4(tint,1.0); }");
+    const program = gl.createProgram();
+    gl.attachShader(program,vert);
+    gl.attachShader(program,frag);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
+    const buffer = gl.createBuffer();
+    const position = gl.getAttribLocation(program,"position");
+    const color = gl.getAttribLocation(program,"color");
+    return (faces, width, height, dpr) => {
+      if (gl.isContextLost()) return null;
+      const w = Math.round(width*dpr), h = Math.round(height*dpr);
+      if (surface.width!==w || surface.height!==h) {
+        surface.width=w;
+        surface.height=h;
+      }
+      const size = faces.reduce((total,face)=>total+(face.points.length-2)*18,0);
+      const vertices = new Float32Array(size);
+      let offset = 0;
+      const vertex = ([x,y,z], [r,g,b]) => {
+        vertices[offset++] = x*2/width-1;
+        vertices[offset++] = 1-y*2/height;
+        vertices[offset++] = -z/15;
+        vertices[offset++] = r/255;
+        vertices[offset++] = g/255;
+        vertices[offset++] = b/255;
+      };
+      for (const {points,shaded} of faces) {
+        for(let i=1;i<points.length-1;i++) {
+          vertex(points[0],shaded);
+          vertex(points[i],shaded);
+          vertex(points[i+1],shaded);
+        }
+      }
+      gl.viewport(0,0,w,h);
+      gl.clearColor(0,0,0,0);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STREAM_DRAW);
+      gl.enableVertexAttribArray(position);
+      gl.enableVertexAttribArray(color);
+      gl.vertexAttribPointer(position,3,gl.FLOAT,false,24,0);
+      gl.vertexAttribPointer(color,3,gl.FLOAT,false,24,12);
+      gl.drawArrays(gl.TRIANGLES,0,offset/6);
+      return surface;
+    };
+  }
+
+  draw() {
+    const {canvas,context:ctx} = this;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
+    if (canvas.width !== Math.round(width*dpr) || canvas.height !== Math.round(height*dpr)) {
+      canvas.width = Math.round(width*dpr);
+      canvas.height = Math.round(height*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,width,height);
+    this.drawSky(ctx,width,height);
+    const model = this.model();
+    const yaw=this.angle, pitch=.57;
+    const sx=Math.sin(yaw),cx=Math.cos(yaw),sy=Math.sin(pitch),cy=Math.cos(pitch);
+    const scale = Math.min(width/9.50,height/6.65);
+    const originY = height*.642;
+    const projection = ([x,y,z]) => {
+      const toward = x*sx+z*cx;
+      return [(x*cx-z*sx)*scale+width/2,(toward*sy-y*cy)*scale+originY,toward*cy+y*sy];
+    };
+    const cam = [sx*cy,sy,cx*cy];
+    const drawFace = ({points,fill}) => {
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = fill;
+      ctx.lineWidth = .75;
+      ctx.beginPath();
+      points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    };
+    const faces = [];
+    for (const {points,normal,fill,shaded,layer} of model.geometry) {
+      if (normal[0]*cam[0]+normal[1]*cam[1]+normal[2]*cam[2] < .001) continue;
+      const screen = points.map(projection);
+      const depth = screen.reduce((sum,p) => sum+p[2],0)/screen.length;
+      faces.push({points:screen,fill,shaded,layer,depth});
+    }
+    faces.sort((a,b) => a.layer-b.layer || a.depth-b.depth);
+    const shadow = (x,y,rx,ry,color) => {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(rx,ry);
+      const blur = ctx.createRadialGradient(0,0,.10,0,0,1);
+      blur.addColorStop(0,color);
+      blur.addColorStop(1,"#62785200");
+      ctx.fillStyle = blur;
+      ctx.beginPath();
+      ctx.arc(0,0,1,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    };
+    shadow(width/2,originY+scale*.99,scale*4.85,scale*2.15,"#516b4f68");
+    faces.filter(face=>face.layer<0).forEach(drawFace);
+    for (const blob of model.decoration) {
+      const [x,y] = projection([blob.x,.066,blob.z]);
+      shadow(x,y,blob.rx*scale,blob.rz*scale*.63,"#54664864");
+    }
+    const objects = faces.filter(face=>face.layer>=0);
+    const depthSurface = this.depthRenderer?.(objects,width,height,dpr);
+    if (depthSurface) ctx.drawImage(depthSurface,0,0,width,height);
+    else objects.forEach(drawFace);
+    const pinPoints = Object.fromEntries(Object.entries(model.anchors).map(([key,p])=>[key,projection(p)]));
+    this.positionPins(pinPoints,width,height);
+  }
+};
+
+</script>
+<script>
+"use strict";
+
+const activities = {
+  card:{
+    name:"做一张卡片", materials:"彩纸、图形和画笔", clue:"make cards together",
+    roles:[
+      {name:"剪图形", action:"把剪好的图形摆上卡片", done:"你剪出了爱心和三角形，把它们摆到卡片上。", help:"朋友给卡片涂色，又用画笔帮你把爱心画得更显眼。", helpWords:"helps me colour the card"},
+      {name:"涂颜色", action:"给卡片涂上颜色",done:"你涂好了卡片的底色，还画上了小圆点。",help:"朋友剪出爱心和三角形，挑了一个位置和你一起摆好。",helpWords:"helps me put the shapes on the card"}
+    ]
+  },
+  draw:{
+    name:"画一只小猫", materials:"画纸、彩铅和小猫草稿", clue:"draw cats together",
+    roles:[
+      {name:"画轮廓",action:"画出小猫的脸和耳朵",done:"你画了圆圆的猫脸和两只尖耳朵。",help:"朋友把草稿推过来，给你看眼睛和鼻子怎么画，再一起添上表情。",helpWords:"shows me how to draw a cat"},
+      {name:"画表情",action:"给小猫画眼睛和鼻子",done:"你在纸上画了眼睛、鼻子和一点腮红。",help:"朋友围着你的表情画出猫脸，又给小猫添上两只尖耳朵。",helpWords:"helps me draw the cat’s face"}
+    ]
+  },
+  boat:{
+    name:"折一艘纸船", materials:"方形折纸和一面小旗", clue:"make paper boats together",
+    roles:[
+      {name:"折船身",action:"把折纸展开成船",done:"你把折好的纸撑开，船身立起来了。",help:"朋友递给你一面小旗，还帮你把旗插在船身中间。",helpWords:"helps me put a flag on the boat"},
+      {name:"做小旗",action:"选好小旗放在纸边",done:"你挑了一面粉色小旗，准备给纸船做装饰。",help:"朋友帮你撑开折纸，把船身摆稳，你们把旗插了上去。",helpWords:"helps me fold and open the boat"}
+    ]
+  }
+};
+
+const examples = [
+  ["第 1 句 · 朋友是谁",["My best friend is Mia.","I have a best friend called Ruby.","My best friend is Sam, and we are in the same class."]],
+  ["第 2 句 · 几岁",["She is ten years old.","He is eleven years old.","We are both eleven years old."]],
+  ["第 3 句 · 平时一起做什么",["We often read storybooks together at lunchtime.","After school, we sometimes play badminton in the park.","Every Friday, we make cards together in the art room."]],
+  ["第 4 句 · 哪里相同",["We both like drawing animals.","We both enjoy making things.","We are both quiet, but we talk a lot when we are together."]],
+  ["第 5 句 · 哪里不同",["I like drawing, but she likes taking photos.","I am good at English, but he is good at maths.","I like cutting out shapes, but she likes painting them."]],
+  ["第 6 句 · 为什么是好朋友",["We are best friends because we help each other.","I like spending time with her because she always listens to me.","We are different, but we always find something fun to do together."]],
+  ["可加第 7 句 · 给一个小细节",["When I can’t draw an animal, she shows me how.","When I forget my ruler, he shares his with me.","When I feel sad, she sits with me and makes me laugh."]]
+];
+
+const $=id=>document.getElementById(id);
+const variants=Object.keys(activities);
+const key="friendship-craft-table-v1";
+
+function previousState() {
+  try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
+  catch { return {}; }
+}
+
+const prior=previousState();
+const state={
+  activity:variants.includes(prior.activity)?prior.activity:"",
+  role:prior.role===1?1:0,
+  phase:"choose",
+  step:[0,1,2].includes(prior.step)?prior.step:0
+};
+if(state.activity && prior.phase==="play") state.phase="play";
+if(state.activity && prior.phase==="write" && state.step===2) state.phase="write";
+const draft=$("draft");
+draft.value=typeof prior.draft==="string"?prior.draft.slice(0,2400):"";
+const pin=$("object-action");
+const drop=$("drop-zone");
+const dragLabels={card:["拖图形","拖画笔"],draw:["拖彩铅","拖画笔"],boat:["拖折纸","拖小旗"]};
+let drag=null;
+let didDrag=false;
+let dropPoint=null;
+let pinPoint=null;
+
+function storeState() {
+  try {
+    localStorage.setItem(key,JSON.stringify({...state,draft:draft.value}));
+    $("storage").textContent="草稿会自动保存在这台设备的浏览器里。";
+  } catch {
+    $("storage").textContent="当前浏览器无法保存草稿，请在关闭网页前复制。";
+  }
+}
+
+function el(tag,text,classes) {
+  const node=document.createElement(tag);
+  if(text) node.textContent=text;
+  if(classes) node.className=classes;
+  return node;
+}
+
+function makeButton(label,classes,onClick) {
+  const node=el("button",label,classes);
+  node.type="button";
+  node.addEventListener("click",onClick);
+  return node;
+}
+
+function setPin(points,width,height) {
+  if(pin.hidden || !points.action) return;
+  const first=state.step===0;
+  const [x,y]=first?points.supply:points.action;
+  const margin=pin.offsetWidth/2+8;
+  pinPoint=[Math.max(margin,Math.min(width-margin,x)),Math.max(80,Math.min(height-65,y))];
+  dropPoint=points.drop;
+  drop.style.left=dropPoint[0]+"px";
+  drop.style.top=dropPoint[1]+"px";
+  if(!drag) placePin(pinPoint);
+  pin.style.visibility="visible";
+}
+
+function placePin([x,y]) {
+  pin.style.left=x+"px";
+  pin.style.top=y+"px";
+}
+
+function insideDrop(x,y) {
+  const rect=$("world").getBoundingClientRect();
+  const radius=Math.max(36,drop.offsetWidth*.72);
+  return dropPoint && Math.hypot(x-rect.left-dropPoint[0],y-rect.top-dropPoint[1]) < radius;
+}
+
+const world=new CraftWorld($("world"),setPin);
+
+function renderChoose() {
+  document.querySelectorAll("[data-activity]").forEach(node=>{
+    const selected=node.dataset.activity===state.activity;
+    node.setAttribute("aria-pressed",String(selected));
+    node.querySelector("em").textContent=selected?"已选":"选它";
+  });
+  const roles=$("roles");
+  const item=activities[state.activity];
+  roles.hidden=!item;
+  roles.replaceChildren();
+  if(!item) return;
+  const actions=el("div");
+  item.roles.forEach((role,index)=>actions.append(makeButton("我来"+role.name,"secondary",()=>start(index))));
+  roles.append(el("strong","你想负责哪一部分？"),el("p","另一部分交给你的朋友。"),actions);
+}
+
+function renderPlay() {
+  const item=activities[state.activity];
+  const role=item.roles[state.role];
+  const other=item.roles[1-state.role];
+  $("action-title").textContent=item.name;
+  $("division").textContent="你负责"+role.name+"，朋友负责"+other.name+"。";
+  const messages=[
+    ["轮到你啦", "把你要用的工具或材料拖到纸上。也可以点下面的按钮。"],
+    ["你的部分做好啦",role.done],
+    ["一起完成啦",role.help]
+  ];
+  const [title,message]=messages[state.step];
+  $("moment-title").textContent=title;
+  $("moment-text").textContent=message;
+  const action=$("do-action");
+  action.hidden=state.step===2;
+  action.textContent=state.step===0?role.action:"看看朋友怎么帮忙";
+  $("start-writing").hidden=state.step!==2;
+}
+
+function renderWriting() {
+  const item=activities[state.activity];
+  const role=item.roles[state.role];
+  const frame=$("memory");
+  const hint=el("small",item.clue+"  ·  "+role.helpWords);
+  hint.lang="en";
+  frame.replaceChildren(el("strong","刚才的手工给了我什么灵感？"),el("p",role.help+" 想想现实中，你和朋友有没有一起做过类似的事？"),hint);
+  refreshDraft();
+}
+
+function render() {
+  document.body.classList.toggle("in-writing",state.phase==="write");
+  for(const phase of ["choose","play","write"]) {
+    $(phase+"-panel").hidden=phase!==state.phase;
+    const marker=document.querySelector('[data-phase="'+phase+'"]');
+    if(phase===state.phase) marker.setAttribute("aria-current","step");
+    else marker.removeAttribute("aria-current");
+  }
+  const item=activities[state.activity];
+  $("stage-name").textContent=item?.name || "手工桌";
+  $("notebook-head").textContent={choose:"挑一件手工",play:"两个人分工",write:"我的写作本"}[state.phase];
+  $("notebook-tag").textContent={choose:"两人搭档",play:state.step===2?"已完成":"进行中",write:"至少 5 句"}[state.phase];
+  const first=state.phase==="play" && state.step===0;
+  $("stage-tip").textContent=state.phase==="write"?"桌上的作品可以随时回看。":first?"把工具或材料拖到虚线圈。":"拖动桌面，转一转";
+  $("again").hidden=state.phase!=="write";
+  if(state.phase==="choose") renderChoose();
+  if(state.phase==="play") renderPlay();
+  if(state.phase==="write") renderWriting();
+  pin.hidden=state.phase!=="play" || state.step===2;
+  drop.hidden=!first;
+  pin.classList.toggle("draggable",first);
+  if(!pin.hidden) pin.textContent=first?dragLabels[state.activity][state.role]:"请朋友帮忙";
+  world.enter(state.activity || "none",state.role,state.phase==="choose"?-1:state.step);
+  storeState();
+}
+
+function start(role) {
+  state.role=role;
+  state.step=0;
+  state.phase="play";
+  render();
+  $("action-title").focus({preventScroll:true});
+}
+
+function advance() {
+  if(state.phase!=="play" || state.step>=2) return;
+  state.step++;
+  render();
+  if(state.step===2) $("start-writing").focus({preventScroll:true});
+}
+
+function refreshDraft() {
+  $("draft-count").textContent=draft.value.trim()?draft.value.length+" 字符":"";
+  $("writing-feedback").textContent="";
+}
+
+function essayReady() {
+  const value=draft.value.trim();
+  if(!/[a-zA-Z]/.test(value)) {
+    $("writing-feedback").textContent="先用英语写下想介绍的朋友。卡住的话，可以打开逐句例子。";
+    draft.focus();
+    return false;
+  }
+  return true;
+}
+
+for(const [id,item] of Object.entries(activities)) {
+  const control=makeButton("","activity",()=>{
+    state.activity=id;
+    render();
+  });
+  control.dataset.activity=id;
+  const badge=el("i","","tool-icon "+id);
+  badge.setAttribute("aria-hidden","true");
+  const label=el("span");
+  label.append(el("strong",item.name),el("small",item.materials));
+  control.append(badge,label,el("em","选它"));
+  $("activities").append(control);
+}
+
+examples.forEach(([label,lines])=>{
+  const details=el("details");
+  details.setAttribute("name","writing-lines");
+  const items=el("ul");
+  items.lang="en";
+  lines.forEach(line=>items.append(el("li",line)));
+  details.append(el("summary",label),items);
+  $("sentence-bank").append(details);
+});
+
+$("turn-left").addEventListener("click",()=>world.rotate(-.35));
+$("turn-right").addEventListener("click",()=>world.rotate(.35));
+$("reset").addEventListener("click",()=>world.rotate(0));
+$("back-choose").addEventListener("click",()=>{
+  state.phase="choose";
+  state.step=0;
+  render();
+  $("activities").querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+});
+$("do-action").addEventListener("click",advance);
+pin.addEventListener("pointerdown",event=>{
+  if(state.step!==0 || !pinPoint || !event.isPrimary || event.button!==0) return;
+  didDrag=false;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,origin:pinPoint};
+  pin.setPointerCapture(event.pointerId);
+});
+pin.addEventListener("pointermove",event=>{
+  if(drag?.id!==event.pointerId) return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(Math.hypot(dx,dy)>8) didDrag=true;
+  if(!didDrag) return;
+  pin.classList.add("grabbing");
+  placePin([drag.origin[0]+dx,drag.origin[1]+dy]);
+  drop.classList.toggle("over",insideDrop(event.clientX,event.clientY));
+});
+function endDrag(event) {
+  if(drag?.id!==event.pointerId) return;
+  drag=null;
+  pin.classList.remove("grabbing");
+  drop.classList.remove("over");
+  if(pinPoint) placePin(pinPoint);
+  if(event.type==="pointerup" && didDrag && insideDrop(event.clientX,event.clientY)) advance();
+}
+pin.addEventListener("pointerup",endDrag);
+pin.addEventListener("pointercancel",endDrag);
+pin.addEventListener("lostpointercapture",endDrag);
+pin.addEventListener("click",event=>{
+  if(didDrag && event.detail>0) {
+    didDrag=false;
+    return;
+  }
+  advance();
+});
+$("start-writing").addEventListener("click",()=>{
+  state.phase="write";
+  $("prompt").open=true;
+  render();
+  $("write-title").focus();
+});
+$("again").addEventListener("click",()=>start(state.role));
+draft.addEventListener("input",()=>{
+  refreshDraft();
+  storeState();
+});
+$("preview").addEventListener("click",()=>{
+  if(!essayReady()) return;
+  $("essay-text").textContent=draft.value.trim();
+  $("essay-preview").showModal();
+});
+$("copy").addEventListener("click",async ()=>{
+  if(!essayReady()) return;
+  try {
+    await navigator.clipboard.writeText(draft.value.trim());
+    $("writing-feedback").textContent="作文已复制。";
+  } catch {
+    draft.focus();
+    draft.select();
+    $("writing-feedback").textContent="作文已选中，可以用系统菜单复制。";
+  }
+});
+render();
+
+</script>
+</body>
+</html>
