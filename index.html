@@ -1372,6 +1372,48 @@ body .direct-hero.personal h1,body .direct-hero.personal p{text-shadow:0 1px 5px
 }
 @media(max-width:560px){.reward-vault-foot{flex-wrap:wrap;gap:6px}.reward-vault-foot span{order:3;width:100%;text-align:center}.reward-vault-foot button{flex:auto}}
 #note-list .reward-admin-row>span{max-width:48%}
+</style><style>.ink{max-width:1110px;margin:auto;color:#25463f}
+.ink h1,.ink h2,.ink h3,.ink p{margin:0}
+.ink h1,.ink h2,.ink h3,.inkbar b{font-family:var(--song)}
+.ink h1{font-size:clamp(24px,3.1vw,37px);line-height:1.48;color:#26594c}
+.ink h2{font-size:22px}.ink h3{font-size:20px}
+.ink small,.inkdetail small{color:#6c6253;font-size:14px;line-height:1.6}
+.ink-entry,.inkhead,.inkcap,.inkrow,.inktitle,.inkbar,.inkcontinue,.inkstatus{display:flex;align-items:center;gap:12px}
+.ink-entry{width:100%;color:#854831;background:#fcf3e6;border:1px solid #e4c79e;border-radius:15px;margin:12px 0;padding:12px 16px;font-size:17px;text-align:left;cursor:pointer}
+.ink-entry span:last-child{margin-left:auto;font-size:14px}
+.ink-entry .art-inline{width:33px;height:33px}
+.inkhead{border:1px solid #d7d9bd;border-radius:23px;margin:18px 0;padding:24px 30px;position:relative;background:radial-gradient(ellipse at 100% 0,#d4e7dc,transparent 74%),#fffaf0;gap:26px;overflow:hidden}
+.inkhead.english{background:radial-gradient(ellipse at 100% 0,#f7dfd2,transparent 75%),#fffbf2}.inkhead.english h1{color:#8f422e}
+.inkhead>div{flex:auto}
+.ink .inkhero{width:112px;height:112px;flex:none;animation:inkarrive .46s ease-out}
+.inkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inkcard,.inkdetail,.inkbar{border-radius:19px;padding:20px;background:#fffdf8;border:1px solid #dfd9c4}
+.inktitle .inkmedal{width:60px;height:60px;flex:none}
+.inktitle{margin-bottom:14px}
+.inkcap,.inkbar,.inkrow{justify-content:space-between;margin:16px 0;flex-wrap:wrap}
+.inkbar{border-left:5px solid #b46b49;background:#fff9ed}.inkbar b{font-size:20px;display:block}
+.inksets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.inksets.english{grid-template-columns:repeat(2,1fr)}
+.inkset,.inkdraft{padding:11px 8px;font-size:16px;color:#25594b;border-radius:13px;background:#f4f8f1;border:1px solid #d5e3d8;cursor:pointer;line-height:1.45}
+.inkset.clear{background:#e1f4ea}.inkset:hover,.ink-entry:hover{border-color:#318275}
+.inkdraft{margin-top:10px;width:100%;font-size:15px;color:#94422d;background:#fff2e7;border-color:#f0dbcc}
+.inkprogress{background:#dfdfcd;display:block;overflow:hidden;height:6px;border-radius:5px;margin:8px 0 4px}
+.inkprogress i{display:block;background:#458375;height:100%}
+.inkcontinue,.inkstatus{flex-wrap:wrap;margin:12px 0}
+.inkstatus:empty,.inkcontinue:empty{display:none}
+.inkdetail{margin:12px 0;line-height:1.7;overflow-wrap:anywhere}
+.inkdetail summary{font-weight:700;cursor:pointer}.inkdetail p{white-space:pre-line;margin:8px 0}
+.inkfigure{display:block;width:min(100%,410px);height:auto;margin:10px auto;background:#fffdf5;border-radius:15px}
+#inktext{width:100%;padding:12px;font-size:17px;border-radius:12px;border:1px solid #d8c7a2;line-height:1.55}
+.inkrubric label{display:block;padding:5px;font-size:15px}.inkrubric input{accent-color:#296757}
+#inkdemo{margin:12px 0;padding:12px;border-radius:18px;background:#faf6ed}
+#inkcanvas svg{touch-action:none;cursor:grab}
+#inkflip{transform-origin:161px 79px;transition:transform .85s cubic-bezier(.3,0,.2,1)}#inkflip.flip{transform:rotate(180deg)}
+.inkhint{font-weight:650;color:#805227}
+@keyframes inkarrive{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:760px){.inkgrid{grid-template-columns:1fr}.inkcard,.inkbar,.inkdetail{padding:14px}.inkhead{padding:16px 12px;gap:12px}.ink .inkhero{width:72px;height:72px}.ink p{font-size:15px}.inktitle .inkmedal{width:46px;height:46px}.inkset small{font-size:12px}.ink-entry{padding:10px}.inkset{font-size:15px}.inksets{gap:6px}}
+@media(prefers-reduced-motion:reduce){#inkflip{transition:none}.ink .inkhero{animation:none}}
+.quiz-mode details[data-question^="InkM"] .material:has(.inkfigure){max-height:none;overflow:visible}
+.inkhead .inkhero{opacity:1}
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner">
@@ -1449,7 +1491,7 @@ function rewardSign(){
  render();toast('签到成功，获得 2 星星！')
  }
 }
-function rewardAnswer(q,s,status,answer,extra={}){
+function rewardAnswer(q,s,status,answer,extra={}){if(q.ink)Pens.mark(q,s,status);
  let prev=state.log[s.id],credited=rankCredited(s.id),newCorrect=status==='correct'&&!credited;
  let first=newCorrect&&!prev,stars=newCorrect?(first?2:1):0;
  let record={status,answer,at:new Date().toISOString(),attempts:(prev?.attempts||0)+1,rewarded:!!credited||newCorrect,firstTry:prev?prev.firstTry:first,...extra,rewardStars:0,rewardBonus:0};
@@ -1469,7 +1511,7 @@ function rewardAnswer(q,s,status,answer,extra={}){
    if(!credited){state.subjectStreaks[q.sub]=0;state.streak=0}
    let err=state.errors[s.id]||{count:0};state.errors[s.id]={...err,active:true,count:(err.count||0)+1,lastAnswer:answer,at:record.at}
  }
- if(screen==='quiz')trackLesson(q,s,status);
+ if(screen==='quiz'&&!q.ink)trackLesson(q,s,status);
  const earnedRank=status==='correct'&&RANK_STEP_SETS[q.sub]?.has(s.id)?grantCatRanks(q.sub):[];
  const newSpace=status==='correct'?syncSpaceBadges():[],newLegacy=status==='correct'?syncLegacyRewards():[];
  persist();
@@ -1924,7 +1966,7 @@ function legacyAlbum(){return fullLegacyAlbum()}
 function islandArt(i,cls='art-inline'){return '<span class="island-art '+cls+'" data-art="'+i+'" aria-hidden="true"></span>'}
 function topicArt(sub,i){return '<span class="topic-art" data-topic="'+(sub==='math'?i:i+15)+'" aria-hidden="true"></span>'}
 function nav(){let labels=[['home',5,'首页'],['errors',6,'错题'],['treasure',7,'宝箱'],['report',8,'学习报告']];NAV.innerHTML=labels.map(([id,ico,label])=>'<button data-action="'+id+'" class="'+(screen===id?'active':'')+'">'+islandArt(ico,'nav-art')+'<span>'+label+'</span></button>').join('')}
-function render(){stopTimer();soundOff();if(screen==="book")drawBook();document.body.classList.toggle('quiz-mode',screen==='quiz');document.body.classList.toggle('english-quiz',screen==='quiz'&&session?.sub==='english');document.body.classList.toggle('treasure-page',screen==='treasure');document.body.classList.toggle('report-page',screen==='report');nav();updateStats();if(screen==='closet')dressView();if(screen==='home')home();if(screen==='math'||screen==='english')levels(screen);if(screen==='quiz')quiz();if(screen==='summary')summary();if(screen==='errors')errors();if(screen==='treasure')treasure();if(screen==='report')report();if(screen==='teacher')teacher();if(screen==='match')renderMatch();if(screen==='rank')rankPage();if(screen==='reward-manager')rewardManager()}
+function render(){stopTimer();soundOff();if(screen==="book")drawBook();document.body.classList.toggle('quiz-mode',screen==='quiz');document.body.classList.toggle('english-quiz',screen==='quiz'&&session?.sub==='english');document.body.classList.toggle('treasure-page',screen==='treasure');document.body.classList.toggle('report-page',screen==='report');nav();updateStats();if(screen==='closet')dressView();if(screen==='home')home();if(screen==='ink')Pens.board();if(screen==='math'||screen==='english')levels(screen);if(screen==='quiz')quiz();if(screen==='summary')summary();if(screen==='errors')errors();if(screen==='treasure')treasure();if(screen==='report')report();if(screen==='teacher')teacher();if(screen==='match')renderMatch();if(screen==='rank')rankPage();if(screen==='reward-manager')rewardManager()}
 function go(s){if((screen==='reward-manager'||screen==='teacher')&&s!==screen)teacherUntil=0;if(s==='math'||s==='english'){openDirect(s);return}if(screen==='quiz'&&session&&!session.finished)saveResume();screen=s;filter='all';render();window.scrollTo({top:0,behavior:'auto'})}
 function sign(){rewardSign()}
 
@@ -2072,7 +2114,7 @@ function retryRound(){
  const ids=session.queue.filter(id=>['wrong','skipped'].includes(session.records[id]?.status));
  if(ids.length)bringRound(buildRound(session.sub,ids,'本关订正',{retry:true,after:session.opts.stop??session.opts.after}))
 }
-function reviewContext(q){if(q.id.startsWith('BM6-9p'))return fig('M6-9',false);
+function reviewContext(q){if(q.ink)return '<div class="review-text">'+esc(q.context)+Pens.inkGraph(q,false)+'</div>';if(q.id.startsWith('BM6-9p'))return fig('M6-9',false);
  return q.context||q.diagram?'<div class="review-text">'+esc(q.context)+(q.diagram?'<img class="diagram" alt="题目示意图" src="'+q.diagram+'">':'')+'</div>':''
 }
 function stopReport(sub){
@@ -2171,7 +2213,7 @@ function enterSubject(sub){
  const z=preferredStop(sub);
  if(z)openStop(sub,z.opts.stop);else openDirect(sub)
 }
-function startFromLink(){let t=location.hash.slice(1);if(t==='wishes'){go('treasure');requestAnimationFrame(showWishes);return}if(t==='closet')return openCloset();
+function startFromLink(){let t=location.hash.slice(1);if(t==='math-pen'||t==='english-pen')return Pens.open(t.split('-')[0]);if(t==='wishes'){go('treasure');requestAnimationFrame(showWishes);return}if(t==='closet')return openCloset();
  const extraIdx=newTripIds.indexOf(t);
  if(extraIdx>=0){openCloset();previewFae(extraIdx);return}
  const n=['snow','magic','coral','strawberry','airship'].indexOf(t);
@@ -2179,7 +2221,7 @@ function startFromLink(){let t=location.hash.slice(1);if(t==='wishes'){go('treas
  const match=location.hash.match(/^#(math|english)-([1-5])$/);
  if(match)openStop(match[1],Number(match[2])-1)
 }
-function homeSubject(sub){let p=rankProgress(sub),name=rankName(sub),eng=sub==='english',saved=directSaved(sub);let remaining=RANK_STEPS[sub].filter(unmastered).length;return '<section class="direct-subject '+(eng?'eng':'')+'"><div class="direct-subject-top"><div><span class="chip">'+p.total+' 道段位题</span><h2>'+name+'</h2><p>'+(eng?'Unit 1–6 · 词汇、语法与阅读':'全册 · 计算、应用与图形')+'</p></div>'+islandArt(eng?2:1,'direct-subject-art')+'</div><div class="direct-rank"><div class="direct-rank-top">'+catMedal(p.tier)+'<div><h3>'+CAT_RANKS[p.tier][0]+'</h3><p>已答对不同题 '+p.got+' / '+p.total+' 题</p></div><strong>'+p.pct+'%</strong></div><div class="cat-rank-track" role="progressbar" aria-label="'+name+'答对进度" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.pct+'%"></span></div><p class="direct-next">'+rankNextText(p)+(p.retained?'（原段位已保留）':'')+'</p><button class="direct-rank-link" data-action="rank-center" data-sub="'+sub+'">段位图鉴</button></div>'+dueButton(sub)+bkHome(sub)+'<button class="primary direct-start" data-action="subject" data-sub="'+sub+'">'+(preferredStop(sub)?'继续 · '+preferredStop(sub).label:saved?'继续'+name+'闯关':remaining?'开始'+name+'闯关':name+'巩固复习')+'</button>'+trailButton(sub)+'</section>'}
+function homeSubject(sub){let p=rankProgress(sub),name=rankName(sub),eng=sub==='english',saved=directSaved(sub);let remaining=RANK_STEPS[sub].filter(unmastered).length;return '<section class="direct-subject '+(eng?'eng':'')+'"><div class="direct-subject-top"><div><span class="chip">'+p.total+' 道段位题</span><h2>'+name+'</h2><p>'+(eng?'Unit 1–6 · 词汇、语法与阅读':'全册 · 计算、应用与图形')+'</p></div>'+islandArt(eng?2:1,'direct-subject-art')+'</div><div class="direct-rank"><div class="direct-rank-top">'+catMedal(p.tier)+'<div><h3>'+CAT_RANKS[p.tier][0]+'</h3><p>已答对不同题 '+p.got+' / '+p.total+' 题</p></div><strong>'+p.pct+'%</strong></div><div class="cat-rank-track" role="progressbar" aria-label="'+name+'答对进度" aria-valuenow="'+p.pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.pct+'%"></span></div><p class="direct-next">'+rankNextText(p)+(p.retained?'（原段位已保留）':'')+'</p><button class="direct-rank-link" data-action="rank-center" data-sub="'+sub+'">段位图鉴</button></div>'+dueButton(sub)+bkHome(sub)+Pens.entry(sub)+'<button class="primary direct-start" data-action="subject" data-sub="'+sub+'">'+(preferredStop(sub)?'继续 · '+preferredStop(sub).label:saved?'继续'+name+'闯关':remaining?'开始'+name+'闯关':name+'巩固复习')+'</button>'+trailButton(sub)+'</section>'}
 function home(){A.innerHTML=catBanner()+'<div class="direct-subject-grid">'+homeSubject('math')+homeSubject('english')+'</div>'}
 
 function levels(sub){subject=sub;let names=sub==='math'?M:E,icons=sub==='math'?MR:ER,desc=sub==='math'?md:ed;let ids=all(sub),s=stats(ids);A.innerHTML='<div class="section-title"><button class="back" data-action="home">‹ 首页</button><div><h2>'+(sub==='math'?'数学全册复习岛':'英语全册复习岛')+'</h2><p class="tiny">已掌握 '+s.correct+' / '+s.total+' 个答题步骤 · 自由选择关卡</p></div></div>'+
@@ -2187,16 +2229,16 @@ rankCard(sub)+termPanel(sub)+
 (sub==='english'?'<div class="panel flexline" style="background:#e1f3e9;margin-bottom:15px"><div><h3 class="art-heading"><span class="island-art art-title" data-art="13" aria-hidden="true"></span>单词消消乐</h3><p class="tiny">配对中文与英文，5对一轮</p></div><button class="primary" data-action="match-start">开始配对</button></div>':'')+
 '<div class="grid">'+names.map((name,c)=>{let ids=category(sub,c),p=progress(ids),s=stats(ids);let mark=mastery(ids)===100;return '<button class="level" data-action="level" data-sub="'+sub+'" data-i="'+c+'">'+topicArt(sub,c)+'<h3>'+esc(name)+'</h3><p>'+esc(desc[c])+'</p>'+bar(p)+'<div class="level-meta"><span>'+ids.length+' 道题</span><span>'+(mark?'✓ 全部掌握':s.done+'/'+s.total+' 步')+'</span></div></button>'}).join('')+'</div><div class="panel spaced flexline"><div><h3>全题库练习</h3><p class="tiny">每轮随机选取 8 组优质题，优先练未掌握的试卷改编题。</p></div><button class="secondary" data-action="all" data-sub="'+sub+'">随机练习</button></div>'}
 function start(ids,label,opts={}){ids=[...new Set(ids)].filter(x=>byId[x]);if(!ids.length){toast('暂无题目');return}let queue=[];ids.forEach(id=>byId[id].steps.forEach(s=>queue.push(s.id)));if(opts.errors)queue=queue.filter(x=>state.errors[x]?.active);if(opts.rankOnly)queue=queue.filter(x=>RANK_STEP_SETS[opts.sub].has(x)&&!rankCredited(x));if(!queue.length){toast('本组没有待回练错题');return}session={ids,queue,index:0,label,sub:opts.sub||byId[ids[0]].sub,opts,records:{},finished:false,draft:{},selected:null,submitted:false,showScratch:false};screen='quiz';saveResume();render();window.scrollTo(0,0)}
-function saveResume(){if(session&&!session.finished){let saved={...session,showScratch:false,savedTime:Date.now()};if(session.opts.book){state.bkRuns??={};state.bkRuns[session.opts.book+session.opts.kind]=saved}else if(Number.isInteger(session.opts?.stop)){state.islandStops??={};state.islandStops[routeKey(session.sub,session.opts.stop)]=saved}else if(session.opts?.direct){if(!state.directResume||typeof state.directResume!=='object')state.directResume={};state.directResume[session.sub]=saved;state.resume=null}else state.resume=saved;persist()}}
+function saveResume(){if(session&&!session.finished){let saved={...session,showScratch:false,savedTime:Date.now()};if(session.opts.ink){state.inkRuns??={};state.inkRuns[session.opts.ink]=saved}else if(session.opts.book){state.bkRuns??={};state.bkRuns[session.opts.book+session.opts.kind]=saved}else if(Number.isInteger(session.opts?.stop)){state.islandStops??={};state.islandStops[routeKey(session.sub,session.opts.stop)]=saved}else if(session.opts?.direct){if(!state.directResume||typeof state.directResume!=='object')state.directResume={};state.directResume[session.sub]=saved;state.resume=null}else state.resume=saved;persist()}}
 function resume(){if(!state.resume)return;session=state.resume;screen='quiz';render();window.scrollTo(0,0)}
 function current(){return stepMap[session.queue[session.index]]}
 function questionInput(s){let draft=session.draft||{};if(s.mode==='choice'){let opts=session.orders?.[s.id]||s.opts||[];return '<div class="options">'+opts.map((v,i)=>'<button class="opt '+(session.selected===v?'selected ':'')+(session.submitted&&equal(v,s.expected,'text')?'correct ':'')+(session.submitted&&session.selected===v&&!equal(v,s.expected,'text')?'wrong':'')+'" data-action="choose" data-opt="'+esc(v)+'" '+(session.submitted?'disabled':'')+' aria-pressed="'+(session.selected===v?'true':'false')+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(v)+'</span></button>').join('')+'</div>'}
 if(s.mode==='fields'){return '<div class="fields">'+s.fields.map((f,i)=>'<div class="field"><label for="f'+i+'">'+esc(f.label)+'</label><input id="f'+i+'" data-field="'+i+'" value="'+esc(draft[i]||'')+'" placeholder="'+(f.mode==='expr'?'例：2x+3':f.mode==='num'?'填写数值':'填写答案')+'" autocomplete="off" '+(session.submitted?'readonly':'')+'></div>').join('')+'</div>'}
 let wide=s.mode==='review'||s.mode==='sentence';return '<div class="field"><label for="answer">'+(s.mode==='num'?'填写数值'+(s.unit?'（'+esc(s.unit)+'）':''):s.mode==='review'?'写出完整答案（教师复核）':s.mode==='sentence'?'写出改正后的完整句子':'填写答案')+'</label>'+(wide?'<textarea id="answer" data-field="0" placeholder="请先独立完成…" '+(session.submitted?'readonly':'')+'>'+esc(draft[0]||'')+'</textarea>':'<input id="answer" data-field="0" value="'+esc(draft[0]||'')+'" placeholder="'+(s.mode==='num'?'如 12.5':'在这里输入答案')+'" autocomplete="off" '+(session.submitted?'readonly':'')+'>')+'</div>'}
 function quiz(){soundOff();if(!session){go('home');return}stopTimer();let {q,s}=current();let previousMaterial=A.querySelector('.quiz-context');let sameMaterial=previousMaterial && materials(byId[previousMaterial.dataset.question])===materials(q);let materialOpen=!sameMaterial||previousMaterial.open||!!(session.submitted&&clue(q,s));let materialScroll=sameMaterial?(previousMaterial.querySelector('.material')?.scrollTop||0):0;let stepNo=q.steps.findIndex(x=>x.id===s.id)+1;let timed=session.opts.timed&&!session.submitted;let context=q.context||q.diagram||q.id.startsWith('BM6-9p');let mode=s.mode==='review'?'主观作答':s.mode==='choice'?'选择题':s.mode==='fields'?'多空填答':'填答题';let r=session.records[s.id],last=stepNo===q.steps.length;let isMath=q.sub==='math';let source=esc(q.source);
-A.innerHTML='<div class="quiz-head">'+(session.opts.book?bkBack(session.opts.book,'返回'):'<button class="back" data-action="exitquiz">‹ 首页</button>')+trailProgress()+'<strong>'+(session.index+1)+' / '+session.queue.length+'</strong>'+(!timed&&!session.opts.book?trailButton(q.sub):'')+(timed?'<span id="clock" class="timer">⏳ 15s</span>':'')+'</div><div class="flexline quiz-meta" style="margin-bottom:12px"><div><span class="pill">'+esc(session.label)+(Number.isInteger(session.opts.stop)?' · 第 '+(session.opts.stop+1)+' 关':'')+'</span> <span class="tiny">'+source+(q.difficulty?' · '+esc(q.difficulty):'')+'</span></div><span class="pill">'+mode+(q.steps.length>1?' · 第'+stepNo+'/'+q.steps.length+'步':'')+'</span></div><div class="quiz-stage '+(context?'split':'')+'">'+(context?'<div><details class="quiz-context" data-question="'+esc(q.id)+'" '+(materialOpen?'open':'')+'><summary>'+(isMath?'题目条件 / 图示':'阅读材料')+' · 点击展开或收起</summary><div class="material '+(isMath?'':'eng')+'">'+(q.title?'<strong>'+esc(q.title)+'</strong><br>':'')+materialText(q,s)+(q.id.startsWith('BM6-9p')?fig('M6-9',session.submitted):'')+(q.diagram?'<img class="diagram" src="'+q.diagram+'" alt="该题原资料的几何示意图">':'')+'</div></details>'+(isMath?'<div class="scratch"><div class="flexline"><strong class="art-heading"><span class="island-art art-inline" data-art="15" aria-hidden="true"></span>草稿区</strong><button class="back" data-action="scratch">'+(session.showScratch?'收起':'展开')+'</button></div><div id="scratchbox" '+(session.showScratch?'':'hidden')+'><canvas id="draw" width="800" height="300"></canvas><div class="flexline"><button class="plain" data-action="clearcanvas">清空画布</button><span class="tiny">可以画线段图或列式</span></div><textarea id="working" placeholder="记录列式与计算过程">'+esc(session.working||'')+'</textarea></div></div>':'')+'</div>':'')+'<div class="question-area">'+(!context&&q.title?'<h3>'+esc(q.title)+'</h3>':'')+'<div class="question-heading">'+esc(s.prompt)+'</div>'+voiceTest(q)+(['checks','mock','unit','transfer'].includes(session.opts.kind)?'':studyHelp(q,s))+questionInput(s)+
+A.innerHTML='<div class="quiz-head">'+(session.opts.ink?'<button class="back" data-action="ink" data-do="open" data-id="'+session.sub+'">‹ 笔试</button>':session.opts.book?bkBack(session.opts.book,'返回'):'<button class="back" data-action="exitquiz">‹ 首页</button>')+trailProgress()+'<strong>'+(session.index+1)+' / '+session.queue.length+'</strong>'+(!timed&&!session.opts.book&&!session.opts.ink?trailButton(q.sub):'')+(timed?'<span id="clock" class="timer">⏳ 15s</span>':'')+'</div><div class="flexline quiz-meta" style="margin-bottom:12px"><div><span class="pill">'+esc(session.label)+(Number.isInteger(session.opts.stop)?' · 第 '+(session.opts.stop+1)+' 关':'')+'</span> <span class="tiny">'+source+(q.difficulty?' · '+esc(q.difficulty):'')+'</span></div><span class="pill">'+mode+(q.steps.length>1?' · 第'+stepNo+'/'+q.steps.length+'步':'')+'</span></div><div class="quiz-stage '+(context?'split':'')+'">'+(context?'<div><details class="quiz-context" data-question="'+esc(q.id)+'" '+(materialOpen?'open':'')+'><summary>'+(isMath?'题目条件 / 图示':'阅读材料')+' · 点击展开或收起</summary><div class="material '+(isMath?'':'eng')+'">'+(q.title?'<strong>'+esc(q.title)+'</strong><br>':'')+materialText(q,s)+(q.ink?Pens.inkGraph(q,false):'')+(q.id.startsWith('BM6-9p')?fig('M6-9',session.submitted):'')+(q.diagram?'<img class="diagram" src="'+q.diagram+'" alt="该题原资料的几何示意图">':'')+'</div></details>'+(isMath?'<div class="scratch"><div class="flexline"><strong class="art-heading"><span class="island-art art-inline" data-art="15" aria-hidden="true"></span>草稿区</strong><button class="back" data-action="scratch">'+(session.showScratch?'收起':'展开')+'</button></div><div id="scratchbox" '+(session.showScratch?'':'hidden')+'><canvas id="draw" width="800" height="300"></canvas><div class="flexline"><button class="plain" data-action="clearcanvas">清空画布</button><span class="tiny">可以画线段图或列式</span></div><textarea id="working" placeholder="记录列式与计算过程">'+esc(session.working||'')+'</textarea></div></div>':'')+'</div>':'')+'<div class="question-area">'+(!context&&q.title?'<h3>'+esc(q.title)+'</h3>':'')+'<div class="question-heading">'+esc(s.prompt)+'</div>'+voiceTest(q)+(q.ink||['checks','mock','unit','transfer'].includes(session.opts.kind)?'':studyHelp(q,s))+questionInput(s)+
 (session.submitted?feedback(q,s,r,last):'')+
-'<div class="quiz-actions">'+(!session.submitted?'<button class="plain" data-action="skip">暂时跳过</button><button class="primary" data-action="submit">提交答案</button>':'<button class="primary" data-action="next">'+(session.index===session.queue.length-1?'查看成绩':'下一题')+'</button>')+'</div><div class="source">'+(isMath?'读题 → 找条件 → 画图 → 列式 → 计算 → 检查':'先独立作答，再查看解析')+'</div></div></div>';
+'<div class="quiz-actions">'+(!session.submitted?'<button class="plain" data-action="skip">暂时跳过</button><button class="primary" data-action="submit">'+(session.opts.mockInk?(session.index===session.queue.length-1?'交卷':'下一题'):'提交答案')+'</button>':'<button class="primary" data-action="next">'+(session.index===session.queue.length-1?'查看成绩':'下一题')+'</button>')+'</div><div class="source">'+(isMath?'读题 → 找条件 → 画图 → 列式 → 计算 → 检查':'先独立作答，再查看解析')+'</div></div></div>';
 if(materialScroll){let material=A.querySelector('.quiz-context .material');if(material)material.scrollTop=materialScroll}if(session.showScratch)setupCanvas();if(timed)startClock();afterDraw();
 }
 function feedback(q,s,r,last){if(!r)return '';let cls=r.status==='correct'?'correct':r.status==='pending'?'pending':'wrong';let label=r.status==='correct'?'✓ 回答正确！':r.status==='pending'?'已保存 · 等待老师复核':r.status==='skipped'?'已跳过，稍后回练':'再想一想，这一步需要订正';let info=r.status==='pending'?'<p>你的答案已经保存到学习报告，开放性答案由老师判断。</p>':'<p>参考答案：'+esc(s.answer)+'</p>';
@@ -2204,7 +2246,7 @@ if(q.sub==='english'&&r.status!=='pending'){if(clue(q,s))info+='<blockquote clas
 if(q.sub==='math'&&s.explain&&r.status!=='pending')info+='<p>'+esc(s.explain)+'</p>'+(q.id.startsWith('GX')?guideDiagram(q.id):'');
 if(q.sub==='math'&&r.status!=='pending'&&q.warning&&r.status!=='correct')info+='<p>易错提醒：'+esc(q.warning)+'</p>';
 if(q.sub==='math'&&(last||(!s.explain&&r.status!=='correct'))&&q.explain&&q.explain!==s.explain&&r.status!=='pending')info+='<details><summary>查看本题详细解析</summary><div class="solution">'+esc(q.explain)+'</div></details>';
-if(r.fields)info+='<p>'+r.fields.map(f=>esc(f.label)+'：'+(f.correct?'✓':'×')).join('　')+'</p>';
+if(q.ink)info+=Pens.advice(q,r);if(r.fields)info+='<p>'+r.fields.map(f=>esc(f.label)+'：'+(f.correct?'✓':'×')).join('　')+'</p>';
 if(r.status==='wrong'||r.status==='skipped')info+='<label class="tiny" for="reason">错因（可选）</label><select id="reason" data-reason="'+esc(s.id)+'" style="width:100%;padding:8px;border-radius:8px"><option value="">选择错因</option>'+((q.sub==='math'?['审题','数量关系','图形理解','计算','单位','粗心']:['单词','词组','语法','阅读理解','拼写','粗心']).map(x=>'<option '+(state.errors[s.id]?.reason===x?'selected':'')+'>'+x+'</option>').join(''))+'</select>';
 return '<div class="feedback '+cls+'"><div class="reward-answer-head">'+trinket(cls==='correct'?4:5,'cheer')+'<strong>'+label+'</strong>'+rewardFeedback(r)+'</div>'+info+'</div>'}
 function startClock(){let end=session.endAt||Date.now()+15000;session.endAt=end;function tick(){let el=$('#clock');if(!el){stopTimer();return}let left=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=left?'⏳ '+left+'s':'⏳ 加油！不限时';el.classList.toggle('low',left<6);if(left===0)stopTimer()}tick();ticker=setInterval(tick,250)}
@@ -2217,7 +2259,7 @@ function equal(got,want,type,alts=[],unit=''){let g=norm(got),w=norm(want);if(ty
 if(type==='expr'){try{let varset=[...new Set(String(want).match(/[a-z]/gi)||[])];let all=[...new Set(String(got).match(/[a-z]/gi)||[])];if(all.some(x=>!varset.includes(x)))return false;for(let k=0;k<6;k++){let vars=Object.fromEntries(varset.map((v,i)=>[v,1.31+k*.79+i*.42+k*i*.17]));let a=evalExpr(got,vars),b=evalExpr(want,vars);if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(b)))return false}return true}catch(_){return false}}
 return false}
 function logAttempt(q,s,status,answer,extra={}){return rewardAnswer(q,s,status,answer,extra)}
-function submit(skip=false){if(session.submitted)return;let{q,s}=current(),answer='',status='wrong',extra={};let d=session.draft||{};
+function submit(skip=false){if(session.submitted)return;if(session.opts.mockInk)return Pens.collectMock(skip);let{q,s}=current(),answer='',status='wrong',extra={};let d=session.draft||{};
 if(skip){status='skipped';answer='（未作答）'}
 else if(s.mode==='choice'){answer=session.selected||'';if(!answer){toast('请先选一个答案');return}status=equal(answer,s.expected,'text')?'correct':'wrong'}
 else if(s.mode==='fields'){let vals=s.fields.map((f,i)=>String(d[i]||'').trim());if(vals.some(v=>!v)){toast('请填写每一个空');return}let results=s.fields.map((f,i)=>({label:f.label,correct:equal(vals[i],f.answer,f.mode,[],f.label.match(/（([^）]+)）$/)?.[1]||''),given:vals[i],expected:f.answer}));extra.fields=results;answer=results.map(x=>x.label+'：'+x.given).join('；');status=results.every(r=>r.correct)?'correct':'wrong'}
@@ -2225,8 +2267,8 @@ else {answer=String(d[0]||'').trim();if(!answer){toast('请先填写答案');ret
 if(q.sub==='math'&&session.working)extra.working=session.working;if(q.sub==='math'&&session.sketch)extra.sketch=session.sketch;
 let record=logAttempt(q,s,status,answer,extra);session.records[s.id]=record;session.submitted=true;session.endAt=null;saveResume();stopTimer();quiz();if(window.matchMedia('(max-width:760px)').matches)requestAnimationFrame(()=>{let f=A.querySelector('.feedback'),a=A.querySelector('.question-area>.quiz-actions');if(!f||!a)return;let r=f.getBoundingClientRect(),top=56,bottom=a.getBoundingClientRect().top-10;if(r.top<top||r.bottom>bottom){let delta=r.height>bottom-top?r.top-top:r.top<top?r.top-top:r.bottom-bottom;window.scrollBy(0,delta)}})}
 function next(){if(!session.submitted||session.finished)return;let old=current().q.id;session.index++;session.helpOpen=false;session.draft={};session.selected=null;session.submitted=false;if(!current()||current().q.id!==old){session.working='';session.sketch=null;}session.endAt=null;session.showScratch=false;if(session.index>=session.queue.length){finish();return}saveResume();quiz();window.scrollTo(0,0)}
-function finish(){session.finished=true;state.resume=null;const opts=session.opts;if(opts.book)bookEnd();if(Number.isInteger(opts.stop)&&state.islandStops)delete state.islandStops[routeKey(session.sub,opts.stop)];if(opts.direct&&state.directResume)delete state.directResume[session.sub];persist();screen='summary';render();window.scrollTo(0,0)}
-function summary(){if(session.opts.book)return bookFinish();if(session.opts.short)return routeSummary();let r=Object.values(session.records),c=r.filter(x=>x.status==='correct').length,p=r.filter(x=>x.status==='pending').length,w=r.length-c-p;A.innerHTML='<div class="panel" style="text-align:center;padding:28px 20px"><div class="summary-art-wrap">'+islandArt(w===0?11:12,'art-celebration')+'</div><h2>'+esc(session.label)+'完成</h2><p class="muted">已完成 '+r.length+' 个作答步骤，继续保持！</p><div class="summary-grid"><div class="metric"><strong>'+c+'</strong><span>正确</span></div><div class="metric"><strong>'+w+'</strong><span>待回练</span></div><div class="metric"><strong>'+p+'</strong><span>教师待复核</span></div></div><div class="flexline"><button class="secondary" data-action="home">回到首页</button><button class="primary" data-action="direct" data-sub="'+session.sub+'">继续'+rankName(session.sub)+'答题</button></div></div><div class="spaced">'+rankCard(session.sub)+'</div><div class="heading"><h2>最近答题记录</h2><p>完整记录可在学习报告查看</p></div>'+session.queue.filter(id=>session.records[id]).slice(-24).map(id=>{let {q,s}=stepMap[id],z=session.records[id];return '<div class="resultrow"><div><strong>'+esc(q.id+' '+s.prompt.slice(0,52))+'</strong><p>'+esc(z?.answer||'未作答')+'</p></div><span class="pill '+(z?.status==='correct'?'ok':z?.status==='pending'?'':'bad')+'">'+(z?.status==='correct'?'正确':z?.status==='pending'?'待阅':'待重做')+'</span></div>'}).join('')}
+function finish(){session.finished=true;const opts=session.opts;if(opts.ink)delete state.inkRuns[opts.ink];else state.resume=null;if(opts.book)bookEnd();if(Number.isInteger(opts.stop)&&state.islandStops)delete state.islandStops[routeKey(session.sub,opts.stop)];if(opts.direct&&state.directResume)delete state.directResume[session.sub];persist();screen='summary';render();window.scrollTo(0,0)}
+function summary(){if(session.opts.ink)return Pens.recap();if(session.opts.book)return bookFinish();if(session.opts.short)return routeSummary();let r=Object.values(session.records),c=r.filter(x=>x.status==='correct').length,p=r.filter(x=>x.status==='pending').length,w=r.length-c-p;A.innerHTML='<div class="panel" style="text-align:center;padding:28px 20px"><div class="summary-art-wrap">'+islandArt(w===0?11:12,'art-celebration')+'</div><h2>'+esc(session.label)+'完成</h2><p class="muted">已完成 '+r.length+' 个作答步骤，继续保持！</p><div class="summary-grid"><div class="metric"><strong>'+c+'</strong><span>正确</span></div><div class="metric"><strong>'+w+'</strong><span>待回练</span></div><div class="metric"><strong>'+p+'</strong><span>教师待复核</span></div></div><div class="flexline"><button class="secondary" data-action="home">回到首页</button><button class="primary" data-action="direct" data-sub="'+session.sub+'">继续'+rankName(session.sub)+'答题</button></div></div><div class="spaced">'+rankCard(session.sub)+'</div><div class="heading"><h2>最近答题记录</h2><p>完整记录可在学习报告查看</p></div>'+session.queue.filter(id=>session.records[id]).slice(-24).map(id=>{let {q,s}=stepMap[id],z=session.records[id];return '<div class="resultrow"><div><strong>'+esc(q.id+' '+s.prompt.slice(0,52))+'</strong><p>'+esc(z?.answer||'未作答')+'</p></div><span class="pill '+(z?.status==='correct'?'ok':z?.status==='pending'?'':'bad')+'">'+(z?.status==='correct'?'正确':z?.status==='pending'?'待阅':'待重做')+'</span></div>'}).join('')}
 function activeErrors(){return Object.entries(state.errors).filter(([id,r])=>r.active&&stepMap[id])}
 function errorEntries(){return Object.entries(state.errors).filter(([id])=>stepMap[id]).sort((a,b)=>Number(b[1].active)-Number(a[1].active)||String(b[1].at).localeCompare(String(a[1].at)))}
 function filters(names){return '<div class="filter">'+names.map(([id,n])=>'<button data-action="filter" data-value="'+id+'" class="'+(filter===id?'active':'')+'">'+n+'</button>').join('')+'</div>'}
@@ -2274,7 +2316,7 @@ function redeemSpaceBadge(id,token){buySpaceBadge(id,token)}
 
 function treasure(){A.innerHTML='<button class="wardrobe-link" data-action="wardrobe">'+trinket(1)+'<span><b>小猫衣橱</b><small>服饰 · 风景 · 玩伴 · 胸针 · 翅膀 · 环绕</small></span><strong>免费试穿 ›</strong></button>'+rewardTop()+realRewardShop()+rankOverview()+'<div class="heading"><h2>原版星星称号</h2><p>累计星星称号不会因消费而降低</p></div><div class="badges">'+ranks.map((r,i)=>'<div class="badge-card">'+art(r[0],i,state.earned<r[2],['round','shield','gem'][i%3])+'<strong>'+r[1]+'</strong><span class="tiny">'+r[2]+' 累计星</span></div>').join('')+'</div><div class="heading"><h2>原版徽章收藏册</h2><p>七个系列 · 43 枚可收藏徽章</p></div>'+legacyAlbum()+spaceAlbum()}
 function report(){let pending=Object.entries(state.log).filter(([id,r])=>r.status==='pending'&&stepMap[id]);let records=Object.entries(state.log).filter(([id])=>stepMap[id]);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(8,'art-title')+'<div><h2>学习报告</h2><p class="muted">按题去重，跳过记为首答未对。缺少首答记录的旧题不计入首答率。</p></div></div><button class="secondary" data-action="teacher">老师复核 '+pending.length+'</button></div><div class="summary-grid">'+['math','english'].map(rateBlock).join('')+'<div class="metric"><strong>'+state.bestStreak+'</strong><span>最佳连胜</span></div></div>'+
-['math','english'].map(sub=>{let ss=stats(all(sub)),names=sub==='math'?M:E;return '<div class="panel spaced report-panel '+(sub==='english'?'eng':'')+'"><div class="flexline"><h3 class="art-heading">'+islandArt(sub==='math'?3:4,'art-title')+rankName(sub)+'</h3><span class="tiny">'+ss.correct+'正确 · '+ss.wrong+'待重做 · '+ss.pending+'待复核</span></div>'+bookReport(sub)+stopReport(sub)+names.map((n,i)=>{let s=stats(category(sub,i));return '<div style="margin-top:11px"><div class="flexline"><span>'+esc(n)+'</span><span class="tiny">'+s.correct+'/'+s.total+'掌握 · '+s.pending+'待复核</span></div>'+bar(pct(s.correct,s.total))+'</div>'}).join('')+'</div>'}).join('')+
+['math','english'].map(sub=>{let ss=stats(all(sub)),names=sub==='math'?M:E;return '<div class="panel spaced report-panel '+(sub==='english'?'eng':'')+'"><div class="flexline"><h3 class="art-heading">'+islandArt(sub==='math'?3:4,'art-title')+rankName(sub)+'</h3><span class="tiny">'+ss.correct+'正确 · '+ss.wrong+'待重做 · '+ss.pending+'待复核</span></div>'+Pens.report(sub)+bookReport(sub)+stopReport(sub)+names.map((n,i)=>{let s=stats(category(sub,i));return '<div style="margin-top:11px"><div class="flexline"><span>'+esc(n)+'</span><span class="tiny">'+s.correct+'/'+s.total+'掌握 · '+s.pending+'待复核</span></div>'+bar(pct(s.correct,s.total))+'</div>'}).join('')+'</div>'}).join('')+
 '<div class="panel spaced"><h3>导出或导入学习记录</h3><p class="tagline">进度仅保存在当前浏览器；换设备前导出 JSON，老师可导入进行复核；已有奖励只接收同一进度的较新备份。CSV 可在 Excel 中整理题目和学生作答。</p><div class="quiz-actions"><button class="secondary" data-action="export-all">导出答题 CSV</button><button class="secondary" data-action="export-json">导出记录 JSON</button><button class="plain" data-action="import">导入记录</button></div></div><div class="heading"><h2>最近作答</h2></div><div class="results">'+(records.length?records.sort((a,b)=>b[1].at.localeCompare(a[1].at)).slice(0,15).map(([id,r])=>'<div class="resultrow"><div><strong>'+esc(stepMap[id].q.id+' '+stepMap[id].s.prompt.slice(0,53))+'</strong><p>'+esc(r.answer)+'</p></div><span class="pill '+(r.status==='correct'?'ok':r.status==='pending'?'':'bad')+'">'+(r.status==='correct'?'正确':r.status==='pending'?'待阅':'错题')+'</span></div>').join(''):'<div class="empty">尚未开始作答。</div>')+'</div>'}
 function teacher(){let rows=Object.entries(state.log).filter(([id,r])=>r.status==='pending'&&stepMap[id]);A.innerHTML='<div class="section-title"><button class="back" data-action="report">‹ 报告</button><h2>老师复核</h2></div><div class="teacher-note">本页保留旧版尚未复核的开放题记录；新版选择题自动判分。共 '+rows.length+' 步待复核。</div>'+(rows.length?rows.map(([id,r])=>{let {q,s}=stepMap[id];return '<div class="panel review-card"><span class="pill">'+esc(q.source)+'</span><div class="solution">'+esc(q.context)+'</div><h3>'+esc(s.prompt)+'</h3><div class="solution"><strong>学生作答</strong><br>'+esc(r.answer)+'</div>'+(r.working?'<div class="solution"><strong>草稿</strong><br>'+esc(r.working)+'</div>':'')+(r.sketch&&/^data:image\/png;base64,/.test(r.sketch)?'<img class="diagram" alt="学生草稿" src="'+esc(r.sketch)+'">':'')+'<div class="solution"><strong>参考答案</strong><br>'+esc(s.originalAnswer||s.answer)+'<br>'+esc(q.explain)+'</div><div class="quiz-actions"><button class="danger" data-action="mark" data-id="'+esc(id)+'" data-value="wrong">需要订正</button><button class="primary" data-action="mark" data-id="'+esc(id)+'" data-value="correct">判定正确</button></div></div>'}).join(''):'<div class="empty"><span class="big">✓</span>目前没有待复核题。</div>')}
 function mark(id,status){if(!teacherAccess('teacher')||!stepMap[id])return;let {q,s}=stepMap[id],r=state.log[id];if(!r||r.status!=='pending')return;let extra={working:r.working,sketch:r.sketch};let z=logAttempt(q,s,status,r.answer,extra);z.attempts=r.attempts;persist();toast(status==='correct'?'已判定正确':'已加入错题回练');render()}
@@ -2300,7 +2342,7 @@ document.addEventListener('input',ev=>{if(screen!=='quiz'||!session)return;let e
 document.addEventListener('change',ev=>{if(ev.target.dataset.reason){let r=state.errors[ev.target.dataset.reason];if(r){r.reason=ev.target.value;persist()}}})
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&screen==='quiz'&&ev.target.tagName==='INPUT'){ev.preventDefault();if(!session.submitted)submit();else next()}})
 document.addEventListener('click',ev=>{let el=ev.target.closest('[data-action]');if(!el||el.disabled)return;let ac=el.dataset.action;if(ac==='reward-reload'){location.reload();return}if(!rewardCheck())return;if(['book','book-run','listen','bk-match','bk-mask','bk-paper'].includes(ac))return bkAction(ac,el);switch(ac){
-case'wardrobe':openCloset();break;
+case'ink':Pens.action(el);break;case'wardrobe':openCloset();break;
 case'prev-tour':previewFae((look[3]-8+7)%8);break;
 case'match-scene':previewFae(look[3]-8);break;
 case'new-tour':previewFae(look[3]<8?2:(look[3]-7)%8);break;
@@ -2813,7 +2855,7 @@ function bookRun(id,kind){
  if(l){
   if(kind==='transfer'&&!passed(l)&&!due(l))return toast('请先完成本节练习，按提示复测');
   label=l.title+' · '+({practice:'熟练运用',checks:'独立挑战',transfer:'举一反三',retry:'错题重练'}[kind]);
-  queue=kind==='retry'?missed(l):kind==='transfer'?stepsOf([l.transfer]):stepsOf(l[kind]);
+  queue=kind==='retry'?missed(l):kind==='transfer'?stepsOf(Pens.transfer(l)):stepsOf(l[kind]);
  }else if(kind==='words'){
   label=u.name+' · 单词挑战';
   queue=shuffle(stepsOf(bkWords(u))).sort((a,b)=>Number(unmastered(b))-Number(unmastered(a))).slice(0,10)
@@ -2870,7 +2912,7 @@ function bookShelf(sub){
  let text=running?running.label:pages[now.unit].name+' · '+now.title;
  return '<div class="bk-nav"><button class="back" data-action="home">‹ 首页</button><div>'+bkBtn('math','数学',eng?'plain':'primary')+bkBtn('english','英语',eng?'primary':'plain')+'</div></div>'+
  '<header class="bk-hero">'+islandArt(eng?2:1,'bk-mascot')+'<div><small>五年级上册　/　'+rankName(sub)+'</small><h1>课本同步复习</h1><p>已掌握 '+n+' / '+ls.length+' 小节'+(retry.length?'　·　待复习 '+retry.length+' 节':'')+'</p>'+bars(n,ls.length)+'</div><div class="bk-marker"><small>'+(running?'上次做到第 '+(running.index+1)+' 题':n===ls.length?'全册已掌握':due(now)?'今天复测':missed(now).length?'先订正这一节':last===now?'上次学到':last?'接下来学':'从这里开始')+'</small><h3>'+esc(text)+'</h3>'+(running?runButton(running.opts.book,running.opts.kind,'继续'):bkBtn(now.id,n===ls.length?'回顾课本 ›':last===now?'继续这一节 ›':'翻开课本 ›','primary'))+'</div></header>'+
- reviewBanners(sub)+'<div class="bk-section"><h2>课本目录</h2><span>按课本顺序 · 可自由选关</span></div>'+
+ reviewBanners(sub)+Pens.entry(sub)+'<div class="bk-section"><h2>课本目录</h2><span>按课本顺序 · 可自由选关</span></div>'+
  '<div class="bk-grid">'+units.map(u=>{
  const a=countGreen(u.items),b=u.items.length,r=u.items.filter(l=>bkStat(l).retry).length;
  return bkBtn(u.id,'<div class="bk-line">'+unitArt(u)+'<div><small>'+u.name+'　·　P'+u.page+'</small><h3>'+esc(u.title)+'</h3>'+(eng?'<span>'+['健康饮食','绿色生活','友谊与相处','目标与成长','未来生活','节日与庆祝'][+u.id[1]-1]+'</span>':'')+'</div></div>'+bars(a,b)+'<div class="bk-foot"><span>'+a+' / '+b+' 小节'+(r?'　'+r+' 待复测':'')+'</span><b>'+(a===b?'已过关':'进入')+' ›</b></div>','bk-unit')
@@ -3263,7 +3305,7 @@ function bookLesson(l,u){
  '<div class="bk-task teach-cta"><div><b>熟练运用</b><p>跟着例题练一遍 · '+stepsOf(l.practice).length+' 题'+(s.trained?' · 已完成':'')+'</p></div>'+runButton(l.id,'practice','开始练习','secondary')+'</div>'+
  '<div class="bk-task"><div><b>独立挑战</b><p>独立完成 '+stepsOf(l.checks).length+' 题，错过的知识点隔天复测</p></div>'+runButton(l.id,'checks',passed(l)?'再挑战':'去挑战')+'</div>'+
  (ids.length?'<div class="bk-task retry"><div><b>再试一次</b><p>'+ids.length+' 题待订正，改对后隔天换题复测</p></div>'+runButton(l.id,'retry','只练错题','plain')+'</div>':'')+
- checkCard(l)+(task?'<div class="bk-paper"><b>纸笔任务 · 老师单独检查</b><p>'+task+'</p><button class="plain" data-action="bk-paper" data-id="'+l.id+'">'+(s.written?'已写好，待老师检查 ✓':'我写好了')+'</button></div>':'')+
+ checkCard(l)+Pens.lesson(l)+(task?'<div class="bk-paper"><b>纸笔任务 · 老师单独检查</b><p>'+task+'</p><button class="plain" data-action="bk-paper" data-id="'+l.id+'">'+(s.written?'已写好，待老师检查 ✓':'我写好了')+'</button></div>':'')+
  (eng&&+u.id[1]>3?'<p class="tiny">按教材主题编写的练习 · 课文请对照手里的书</p>':'')+
  '</article><aside class="bk-side"><h3>本单元小节</h3><div class="bk-list">'+bookRows(u,l)+'</div></aside></div>'
 }
@@ -3328,6 +3370,508 @@ function toolEvents(){
   A.querySelector('#bk-explain').textContent=i?'to make 说明目的，用易拉罐来做新玩具。':'can 后面直接用动词原形 use。后面的 cans 是名词，表示易拉罐。'
  })
 }
+
+const Pens=(()=>{
+const groups=[],pool={},rounds={},num=x=>+x.toFixed(5),nums=a=>a.map(x=>typeof x==='number'?String(num(x)):x),m='math',e='english';
+let group,edition;
+function make(sub,name,desc,art){
+ group={id:(sub===m?'M':'E')+(groups.filter(x=>x.sub===sub).length+1),name,sub,desc,art,sets:[]};groups.push(group)
+}
+function begin(i){edition=i;group.sets[i]=[]}
+function put(skill,ctx,prompt,answers,why,detail='',graph='',hit='',level=0){
+ const arr=group.sets[edition],index=arr.length,id='Ink'+group.id+'_'+edition+'_'+index,k=id+'.a',sub=group.sub;
+ const opts=nums(answers),answer=opts[0],s={id:k,mode:'choice',opts:shuffle(opts),answer,expected:answer,explain:why,prompt};
+ const q={id,sub,cat:sub===m?[8,8,7,11,12,3,5,10,13,14][groups.indexOf(group)]:[3,3,3,3,3,2,8,8,5,5,5,5,7,7,6,6][index],steps:[s],title:'',context:ctx,source:'期末笔试 · 自编变式',difficulty:['基础','基础','进阶','综合','挑战'][(level||index+1)-1],answer,explain:why,ink:{index,skill,group:group.id,edition,graph,detail}};
+ arr.push(k);pool[k]=q;byId[id]=q;stepMap[k]={q,s};if(hit)evidence[id]=hit
+}
+const svg=(name,body,h=145)=>'<svg class="inkfigure" viewBox="0 0 340 '+h+'" role="img" aria-label="'+name+'"><g fill="#d9eee3" stroke="#397569" stroke-width="2" stroke-linejoin="round">'+body+'</g></svg>';
+const T=(x,y,t)=>'<text x="'+x+'" y="'+y+'" stroke="none" fill="#364942" font-size="14" text-anchor="middle">'+t+'</text>';
+function segments(a,b){return svg('分段线段图，长度为示意','<path d="M20 42H192" stroke-width="6"/><path d="M192 42H320" stroke="#c57342" stroke-width="6"/><path d="M20 34v16 M192 31v22 M320 34v16"/>'+T(106,24,a)+T(256,24,b)+T(170,72,'按题意分段理解'),83)}
+function pair(a,b,c){return svg('两条线段比较数量','<path d="M70 30h145M70 70h145" stroke-width="6"/><path d="M215 70h84" stroke="#c57342" stroke-width="6"/><path d="M70 21v18M215 21v18M70 61v18M215 61v18M299 61v18"/>'+T(34,35,a)+T(34,75,b)+T(144,21,c)+T(260,58,'多的部分'),90)}
+function series(fn){for(let i=0;i<3;i++){begin(i);fn(i)}}
+make(m,'长安小掌柜','分段收费 · 正算与倒推',7)
+series(i=>{
+ const [thing,unit,h,p,v,inc]=[['用水','吨',20,1.8,2.6,4],['用电','度',80,0.5,0.8,12],['用气','立方米',15,2.4,3.2,6]][i];
+ const f=num(h*p),total=h+inc,c=num(f+inc*v),ctx='小满家本月的'+thing+'收费单规定，前 '+h+' '+unit+'每'+unit+' '+p+' 元，超过 '+h+' '+unit+'的部分每'+unit+' '+v+' 元。超出部分不足 1 '+unit+'按 1 '+unit+'计。';
+ const g=segments('前 '+h+' '+unit+' × '+p+' 元','超出量 × '+v+' 元');
+ put('分界点',ctx,'恰好用了 '+h+' '+unit+'，需要付多少元？',[f,h*v,f+v],'“超过”才进入第二档。刚好到分界点，全部按第一档算，'+h+' × '+p+' ＝ '+f+'（元）。','把全部用量按高价算，或者多收一个单位，都越过了分界点。',g)
+ put('进一计费',ctx,'实际用了 '+num(h+.1)+' '+unit+'，应付多少元？',[f+v,f+.1*v,f],'先减去 '+h+'，多出 0.1 '+unit+' 要按 1 '+unit+' 收。'+f+' ＋ '+v+' ＝ '+num(f+v)+'（元）。','0.1 不能舍去，也不能直接乘第二档单价。',g)
+ put('小老师找错',ctx,'本月用了 '+total+' '+unit+'。同桌写成 '+total+' × '+v+'，怎样改才对？',[h+' × '+p+' ＋ '+inc+' × '+v,h+' × '+p+' ＋ '+total+' × '+v,total+' × '+p+' ＋ '+inc+' × '+v],'把总量切成两段，'+total+' − '+h+' ＝ '+inc+'。各算各的单价，再相加得 '+c+' 元。','另两种算法都有一部分被重复收费。',g)
+ put('逆推总量',ctx,'奶奶只记得这月交了 '+c+' 元。这个月最多用了多少'+unit+'？',[total,inc,total-1],'先扣第一档 '+f+' 元。余下 '+num(c-f)+' 元能付 '+inc+' 个超额单位。再加回 '+h+'，最多 '+total+' '+unit+'。代回两段费用正好是 '+c+' 元。','只写 '+inc+'，回答的是超出量。',g)
+ const b=num(c+v*.5)
+ put('预算与检验',ctx,'下月最多花 '+b+' 元。最多能用多少'+unit+'？',[total,total+.5,total+1],'先扣 '+f+' 元。余款能付 '+inc+' 个完整的超额单位。用 '+total+' '+unit+' 收 '+c+' 元，再多一点就要 '+num(c+v)+' 元，超过预算。','预算只能买得起完整的计费单位。',g)
+})
+make(m,'驿站小管家','比较方案 · 多段计费',10)
+series(i=>{
+ const [f,p,n,other]=[[15,5,3,22],[12,4,4,18],[10,3,5,17]][i],w=num(n+.4),bill=f+n*p;
+ let ctx='小猫寄出一盒书。市内首重 1 千克收 '+f+' 元，续重每千克 '+p+' 元。市外首重 1 千克收 '+other+' 元，续重每千克 '+(p+3)+' 元。两地续重不足 1 千克都按 1 千克计。'
+ put('续重进一',ctx,'寄 '+w+' 千克到市外，续重按几千克计费？',[n,n+1,n-1],'首重只扣一次。'+w+' − 1 ＝ '+num(w-1)+'，向上取整到 '+n+' 千克。','先扣首重，再对剩下的重量进一。')
+ put('选对价目行',ctx,'寄 '+w+' 千克到市外，应付多少元？',[other+n*(p+3),bill,other+(n+1)*(p+3)],'选择市外这一行。续重按 '+n+' 千克计，'+other+' ＋ '+n+' × '+(p+3)+' ＝ '+(other+n*(p+3))+'（元）。','不能混用市内价，也不要把首重再算一遍。')
+ put('首重加回',ctx,'现在改寄市内，预算 '+bill+' 元，最多能寄多少千克？',[n+1,n,n+2],'先减市内首重费。余款 '+(bill-f)+' 元可付 '+n+' 千克续重。总重最多是 1 ＋ '+n+' ＝ '+(n+1)+' 千克。','把最大重量代回，费用正好等于预算。',segments('首重 1 千克','续重按整千克付费'))
+ let price=[8,9,10][i],d=[6.5,7.1,8.7][i],k=Math.ceil(d),fee=num(price+3*1.8+(k-5)*.9);
+ ctx='书展散场后回家，全程 '+d+' 千米。甲车起步 2 千米内 '+price+' 元，超过 2 千米至 5 千米的部分每千米 1.8 元，超过 5 千米的部分每千米 0.9 元。全程不足整千米的尾数按 1 千米计。乙车走全程一口价 20 元。';
+ put('三段收费',ctx,'坐甲车要付多少元？',[fee,price+(k-2)*1.8,fee-.9],'先把全程按 '+k+' 千米计。中间一段始终是 5 − 2 ＝ 3 千米。'+price+' ＋ 3 × 1.8 ＋ '+(k-5)+' × 0.9 ＝ '+fee+'（元）。','中间一段从第 2 千米结束处开始算。',segments('起步＋中段至 5 千米','其余 × 0.9 元'))
+ put('两种方案',ctx,'哪种方式更省钱，省多少？',['甲车省 '+num(20-fee)+' 元','乙车省 '+num(20-fee)+' 元','甲车省 '+num(20-fee+.9)+' 元'],'先统一比较全程费用。甲车 '+price+' ＋ 3 × 1.8 ＋ '+(k-5)+' × 0.9 ＝ '+fee+' 元，比 20 元少 '+num(20-fee)+' 元。','要把最后不足 1 千米的部分也算进去。')
+})
+make(m,'神探破案馆','读长题 · 画线段图列式',15)
+series(i=>{
+ const [a,b,x,t,v,d]=[['水彩笔','素描本',4,2.6,90,3],['跳绳','排球',6,1.5,75,4],['笔袋','画板',8,3.2,80,5]][i];
+ let c='美术社和体育社一起采购用品。一件'+a+'的价钱是 a 元，一件'+b+'比一件'+a+'的 2 倍还多 '+x+' 元。学校准备了 200 元，先各买一件。';
+ put('找一份量',c,'题意中的“1 份”是哪一个量？',[a+'的单价',b+'的单价','200 元预算'],'顺着“比谁的 2 倍多”往前找，先确定 '+a+'的单价 a。预算和倍数关系无关。')
+ put('倍数与差',c,'哪一个式子表示一件'+b+'的价钱？',['2a＋'+x,'2(a＋'+x+')','2a－'+x],'先画两份 a，再往后接 '+x+'。多出的只有一段，不能也乘 2。','看清“还多”和“还少”。',segments('a ＋ a','多 '+x+' 元'))
+ put('合并与代入',c,'若 a ＝ 25，付完两件商品后还剩多少元？',[200-75-x,200-50-x,75+x],'两件共 a ＋ 2a ＋ '+x+' ＝ 3a ＋ '+x+'，代入得 '+(75+x)+' 元。再从预算中减去总价，剩 '+(125-x)+' 元。','只减较贵的一件，就漏掉了第一件。')
+ c='两辆车同时从同一个车站沿同一条路向东行驶。客车每小时行 '+v+' 千米，货车每小时行 x 千米，货车较慢。行驶 '+t+' 小时后，客车刚好到站。'
+ put('同向求差',c,'货车离终点还有多少千米？',[t+'('+v+'－x)',t+'('+v+'＋x)',v+'－'+t+'x'],'同一段时间内，快车比慢车多走的路程就是相差的距离。先求速度差，再乘共同时间。','两车同向，要减去货车已经走的路程。',pair('货车','客车',t+'x'))
+ put('相向求和','甲、乙两地相距 m 千米。两辆车同时从两地相向出发，每小时分别行 a 和 b 千米。中途没有停留，'+d+' 小时后还没相遇。','此时两车还相距多少千米？',['m－'+d+'(a＋b)','m－'+d+'(a－b)',d+'(a＋b)'],'两车都在缩短间距。已走的总路程为 '+d+'(a＋b)，用全长减去它才是剩下的路程。','分清已走和剩余。',segments('两车已经走的合计','剩余距离'))
+})
+make(m,'算盘小铺','小数乘法 · 估算与简算',9)
+series(i=>{
+ const a=[1.25,2.5,.75][i],b=[2.4,1.6,3.6][i],v=[19.96,9.85,12.37][i],d=[4.4,3.6,7.8][i],p=[4.26,3.47,5.28][i];
+ put('积的小数点','每米丝带 '+a+' 元，买了 '+b+' 米。','应付多少元？',[a*b,a*b*10,a*b/10],'先按整数乘，再从右边数出两个因数一共有的 '+(i===1?2:3)+' 位小数。'+a+' × '+b+' ＝ '+num(a*b)+'。','先估一估积的大致范围，再核对小数点。')
+ put('积的大小','一条彩绳长 '+a+' 米，取全长的 0.8 做中国结。','取出的长度和原长相比怎样？',['比原来短','和原来一样长','比原来长'],'0.8 在 0 和 1 之间。'+a+' × 0.8 ＝ '+num(a*.8)+'，只取了原长的八成。')
+ put('提取相同因数','小满想用最少的步骤算出 '+v+' × '+num(d+1)+' − '+d+' × '+v+'。','得数是多少？',[v,v*10,1],'两项都有 '+v+'。提出来后，括号里是 '+num(d+1)+' − '+d+' ＝ 1，所以得 '+v+'。','括号里算出 1 后还要乘外面的因数。')
+ put('估大与实付','文具每件 '+p+' 元，买 6 件。小满把单价估到 '+Math.ceil(p)+' 元，发现估计的总价超过手里的 '+Math.ceil(p*6)+' 元。','这些钱够吗？',['够，实际付 '+num(p*6)+' 元','不够，估出来就超了','刚好，一分不剩'],'估大后超过预算，还要精算。'+p+' × 6 ＝ '+num(p*6)+' 元，小于 '+Math.ceil(p*6)+' 元。','估大能判断“肯定够”的条件是估计值也没有超过预算。')
+ const n=[117,126,148][i],u=[.5283,.5783,.6187][i];
+ put('末步取近似值','电表显示本月用电 '+n+' 度，每度 '+u+' 元。月底结账时将总价四舍五入到分。','应交多少元？',[+(n*u).toFixed(2),+(n*(+u.toFixed(2))).toFixed(2),Math.floor(n*u*100)/100===+(n*u).toFixed(2)?+(n*u).toFixed(2)+.01:Math.floor(n*u*100)/100],'保留单价的全部小数位。'+n+' × '+u+' ＝ '+num(n*u)+'，看千分位后写成 '+(n*u).toFixed(2)+' 元。','先把单价取近似值，误差会被放大。')
+})
+make(m,'巧算茶楼','小数除法 · 取整与验算',3)
+series(i=>{
+ const n=[15.8,18.4,12.8][i],d=[.91,.72,.37][i],a=[12.3,21.7,32.9][i],L=[9.6,8.3,6.9][i],b=[.7,.6,.8][i],k=Math.floor(L/b),unit=['351','627','819'][i],pos=[99,100,101][i],r=pos%3;
+ put('商不变','小猫要算 '+n+' ÷ '+d+'，想把除数变成整数。','哪一个式子和原式的商相同？',[Math.round(n*100)+' ÷ '+Math.round(d*100),num(n*10)+' ÷ '+Math.round(d*100),n+' ÷ '+Math.round(d*100)],'除数扩大到原来的 100 倍，被除数也要扩大到原来的 100 倍。')
+ put('保留一位小数','计算 '+n+' ÷ '+d+'，按四舍五入法保留一位小数。','正确的近似数是？',[+(n/d).toFixed(1),+(n/d).toFixed(1)+.1,+(n/d).toFixed(1)-.1],'商约为 '+(n/d).toFixed(4)+'，要看百分位上的 '+Math.floor(n/d*100)%10+'，最后写成 '+(n/d).toFixed(1)+'。')
+ put('连除简算','小猫把 '+a+' ÷ 1.25 ÷ 8 改成了 '+a+' ÷ (1.25 ÷ 8)。','括号里该怎样改，才能简算？',['1.25 × 8','8 ÷ 1.25','1.25 ＋ 8'],'连续除以两个数相当于除以它们的积。1.25 × 8 ＝ 10，原式等于 '+num(a/10)+'。','括号内也写除法会改变运算结果。')
+ put('去尾与进一','有 '+L+' 米彩绳，每 '+b+' 米剪成一段，不能拼接。另有 '+L+' 升果汁，每瓶最多装 '+b+' 升。','最多剪几段，至少用几个瓶子装完？',[k+' 段，'+(k+1)+' 瓶',k+' 段，'+k+' 瓶',(k+1)+' 段，'+(k+1)+' 瓶'],'商的整数部分是 '+k+'，还余 '+num(L-k*b)+'。短绳不能成段，剩下的果汁却还需要一个瓶子。','先看问的是“最多做几个”还是“至少几个能装完”。')
+ put('循环节定位','小数 0.'+unit+unit+'… 的循环节是 '+unit+'。','小数点后第 '+pos+' 位是几？',[unit[(pos-1)%3],unit[pos%3],unit[(pos+1)%3]],'每 3 位为一组。'+pos+' ÷ 3 ＝ '+Math.floor(pos/3)+(r?' 余 '+r+'，取下一组第 '+r+' 位。':'，刚好分完，取上一组最后一位。'))
+})
+function trap(a,b,h,shade=false){
+ const end=50+240*a/b,ht=240*h/b,top=140-ht;
+ return svg('梯形与外接长方形','<path fill="#fff2dc" d="M50 '+top+'H290V140H50Z" stroke-dasharray="5 4"/><path d="M50 140V'+top+'H'+end+'L290 140Z"/><path fill="none" d="M50 129h11v11"/>'+T((50+end)/2,top-7,a)+T(170,159,b)+T(31,(140+top)/2,h)+(shade?T(258,top+18,'阴影'):''),169)
+}
+make(m,'巧匠营造局','梯形 · 反求高与靠墙围地',1)
+series(i=>{
+ const a=[4,5,6][i],b=[11,12,14][i],h=[5,4,6][i],s=(a+b)*h/2,ctx='院子是一块长方形，长 '+b+' 米。沿一条斜线划分成绿色梯形菜地和浅黄色三角形花圃。梯形上下底分别为 '+a+' 米和 '+b+' 米。',fig=trap(a,b,h);
+ put('梯形的两底',ctx,'图中的数表示米。梯形的两底之和是多少米？',[a+b,b+h===a+b?b:b+h,a+h],'相互平行的两条边是底。左边垂直线段是高，两底和为 '+a+' ＋ '+b+' ＝ '+(a+b)+'。','',fig)
+ put('梯形面积',ctx,'绿色菜地的面积是多少平方米？',[s,s*2,b*h],'把两个完全相同的梯形拼成一个平行四边形，底是 '+(a+b)+' 米。一个梯形的面积为 ('+a+' ＋ '+b+') × '+h+' ÷ 2 ＝ '+s+'。','少除以 2 会算成两个梯形的面积。',fig)
+ const unknown=trap(a,b,h).replace('>'+h+'</text></g>','>?</text></g>');
+ put('反求高',ctx+'菜地面积是 '+s+' 平方米。','院子的宽是多少米？',[h,h/2,h*2],'先把面积乘 2，还原拼成的平行四边形。'+s+' × 2 ÷ ('+a+' ＋ '+b+') ＝ '+h+' 米。','把高代回面积公式检查。',unknown)
+ put('共用高',ctx+'菜地面积是 '+s+' 平方米。','整个院子共有多少平方米？',[b*h,s,(b-a)*h/2],'梯形和长方形共用同一条高。用 '+s+' × 2 ÷ '+(a+b)+' ＝ '+h+' 求出宽，再算 '+b+' × '+h+' ＝ '+b*h+'。','要求整块长方形，不能只算出花圃。',unknown)
+ put('围栏与面积','直角梯形的一条斜腰全部靠墙，另外三条边用 '+(a+b+h)+' 米篱笆恰好围完，没有留门。与两底垂直的那条腰长 '+h+' 米。','围出的面积是多少平方米？',[s,(a+b+h)*h/2,s*2],'靠墙这一边不用篱笆。先减掉垂直的腰，剩下 '+(a+b)+' 米正好是两底和。再乘 '+h+' 除以 2 得 '+s+' 平方米。','这里给的篱笆长度包含高，不能直接当两底之和。',trap(a,b,h).replace('>'+a+'</text>','>?</text>').replace('>'+b+'</text>','>?</text>').replace('L290 140Z"/>','L290 140Z"/><path stroke="#b55a35" stroke-width="5" d="M'+(50+240*a/b)+' '+(140-240*h/b)+'L290 140"/>'))
+})
+make(m,'花园寻影','阴影面积 · 剪拼和单位',14)
+series(i=>{
+ const b=[12,15,18][i],a=b/3,h=[5,6,8][i],t=(b-a)*h/2,f=trap(a,b,h,true),ctx='长方形花园长 '+b+' 米、宽 '+h+' 米，绿色部分是梯形，右上角浅黄色部分是三角形。'
+ put('找隐藏的底',ctx,'右上角三角形的水平边长几米？',[b-a,a,b],'从整条长边减去绿色部分的上底。'+b+' − '+a+' ＝ '+(b-a)+' 米。','',f)
+ put('阴影面积',ctx,'浅黄色阴影的面积是多少平方米？',[t,t*2,b*h],'水平边 '+(b-a)+' 米，与它垂直的边为 '+h+' 米。面积是 '+(b-a)+' × '+h+' ÷ 2 ＝ '+t+' 平方米。','另一个办法是用整块面积减去绿色面积。',f)
+ put('平移补形','一块长 '+b+' 米、宽 '+h+' 米的长方形草地中间有一条斜的小路。小路是平行四边形，上下底都是 '+(i+1)+' 米，底边与长方形长边在同一直线上，高和草地的宽相等。','去掉小路，草地还剩多少平方米？',[(b-i-1)*h,b*h-(i+1),(b-i-1)*h/2],'把小路两侧拼拢，剩下的面积是 ('+b+' − '+(i+1)+') × '+h+' ＝ '+((b-i-1)*h)+' 平方米。','去掉的是一块面积，不能只减一个长度。',svg('斜穿草地的小路','<rect x="35" y="16" width="270" height="100"/><path fill="#ffebc7" d="M165 16h'+(270*(i+1)/b)+'l-55 100h-'+(270*(i+1)/b)+'Z"/>'+T(170,136,b+' 米')))
+ put('等高比底','同一条河堤旁，两块三角形苗圃等高，底分别长 '+a+' 米和 '+b+' 米。小块面积是 '+(a*h/2)+' 平方米。','大块面积是多少平方米？',[b*h/2,b*h,a*h/2+b-a],'等高的三角形，底变成原来的 3 倍，面积也变成原来的 3 倍。'+(a*h/2)+' × 3 ＝ '+b*h/2+'。','面积和底成倍变化，不能直接加底的差。')
+ let n=num(1.2+i*.3)
+ put('面积单位与产量','农场有 '+num(n)+' 公顷地，留下 '+(i+2)*500+' 平方米做道路，其余种菜。每平方米收菜 2.5 千克。','一共可以收菜多少千克？',[(n*10000-(i+2)*500)*2.5,n*25000,n*25000-(i+2)*500],'先统一单位，'+num(n)+' 公顷是 '+num(n*10000)+' 平方米。减道路后剩 '+num(n*10000-(i+2)*500)+' 平方米，最后乘每平方米的产量。','先求实际种植面积，再求产量。')
+})
+function blocks(grid){
+ let body='';grid.forEach((row,j)=>row.forEach((v,i)=>{
+ const x=92+52*i,y=17+j*48;
+ body+='<rect x="'+x+'" y="'+y+'" width="50" height="46" fill="'+(v?'#cde8df':'#f9f4e9')+'"/>'+T(x+25,y+28,v)
+ }));return svg('俯视层数，靠下为前方',body+T(169,136,'↑ 从这里看正面')+T(48,68,'左面 →'))
+}
+make(m,'玲珑积木阁','三视图 · 层数与遮挡',11)
+series(i=>{
+ const grid=[[[1,2,0],[3,1,1]],[[2,0,4],[1,1,2]],[[0,3,2],[1,4,1]]][i],g=blocks(grid),ctx='这是小正方体的俯视层数图。每格的数表示这里叠了几层，0 表示没有积木。',front=grid[0].map((x,k)=>Math.max(x,grid[1][k])),n=grid.flat().reduce((x,y)=>x+y),side=grid.reduce((sum,row)=>sum+Math.max(...row),0),min=front.reduce((sum,val)=>sum+val,3),F=front.join('、');
+ put('俯视图',ctx,'从正上方能看到几个小正方形？',[5,6,n],'只数有积木的位置，多层也只占 1 格。6 个位置中有 1 格为 0。','',g)
+ put('数总块数',ctx,'搭这个造型一共用几块？',[n,5,6],'把所有位置的层数加起来。'+grid.flat().join(' ＋ ')+' ＝ '+n+'。','正上方有遮挡，不能只数看得见的顶面。',g)
+ put('正面轮廓',ctx,'从正面看，从左到右每列最高几层？',[F,grid[0].join('、'),grid[1].join('、')],'前后重叠的两摞取较高的一摞，三列分别为 '+F+' 层。','看正面要沿着视线比较前后两排。',g)
+ put('左面轮廓',ctx,'从左面看，两排的轮廓一共能看见几个小正方形？',[side,side+1,n],'后排最高 '+Math.max(...grid[0])+' 层，前排最高 '+Math.max(...grid[1])+' 层，两排合计 '+side+' 格。','每排取最大值，再相加。',g)
+ put('反推最少块数','另一组积木从上面看是完整的 2 行 3 列，每格至少一块。正面看到的三列高度从左到右是 '+F+'。','最少需要几块积木？',[min,6,2*(min-3)],'底层每格先摆一块，用 6 块。每列只需一摞达到规定高度，在它上面补 '+front.map(x=>x-1).join('、')+' 块，一共 '+min+' 块。','同一列不必前后两摞都达到最高层。')
+})
+make(m,'方格织锦','平移 · 旋转与对称',4)
+series(i=>{
+ const n=i+2,t=i+1,ctx='图上每个小方格的边长是 1。红点 A 在 O 点的右边 '+n+' 格、上方 '+t+' 格处。',f=svg('方格图中的 O 和 A','<defs><pattern id="inkGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke-width="1" stroke="#9dbbb1"/></pattern></defs><rect x="64" y="0" width="192" height="160" fill="url(#inkGrid)" stroke="none"/><path d="M160 0V160" stroke-dasharray="4 3"/><circle cx="160" cy="80" r="3"/><circle cx="'+(160+n*16)+'" cy="'+(80-t*16)+'" r="4" fill="#bf5040"/>'+T(146,94,'O')+T(174+n*16,84-t*16,'A'),165)
+ put('数平移格数',ctx,'A 向左移 '+(n+1)+' 格后，落在 O 的哪一侧？',['左上方','右上方','左下方'],'先向左 '+n+' 格到虚线，再往左 1 格。高度没变。','',f)
+ put('轴对称',ctx,'以竖直虚线为对称轴，A 和它的对称点相距几格？',[2*n,n,n+t],'A 到轴有 '+n+' 格，对称点在另一侧也相距 '+n+' 格。合起来 '+2*n+' 格。','',f)
+ put('顺时针 90°',ctx,'A 绕 O 顺时针转 90° 后在哪里？',['向右 '+t+' 格、向下 '+n+' 格','向左 '+t+' 格、向上 '+n+' 格','向右 '+n+' 格、向下 '+t+' 格'],'原来向右的 '+n+' 格变为向下，原来向上的 '+t+' 格变为向右。先画两段直角路线检查。','',f)
+ put('半周旋转',ctx,'绕 O 转 180° 后，A 点相对于 O 在哪里？',['向左 '+n+' 格、向下 '+t+' 格','向左 '+n+' 格、向上 '+t+' 格','向左 '+t+' 格、向下 '+n+' 格'],'转半周后，O 是两个对应点连线的中点。左右、上下都要反过来，格数不变。','',f)
+ put('连续变换',ctx,'A 先向下平移 '+t+' 格，再绕 O 逆时针旋转 90°，最后在哪里？',['O 正上方 '+n+' 格','O 正下方 '+n+' 格','O 正上方 '+t+' 格'],'先平移到 O 的正右方，距离 '+n+' 格。再把向右转到向上，距离保持不变。','第二步转动的是平移后的点。',f)
+})
+make(m,'奇巧灯会','可能性 · 排列规律与植树',8)
+series(i=>{
+ const a=i+2,b=a*2,n=i+5,ctx='灯会摸球游戏中有 '+a+' 个红球、'+b+' 个白球。球除颜色外完全相同，每次摸一个，放回后摇匀。';
+ put('可能性大小',ctx,'下次摸球，哪种说法对？',['白球更可能被摸到','一定摸到白球','两种颜色机会一样'],'白球数量更多，机会更大。袋里还有红球，所以不能说一定。')
+ put('放回后再摸',ctx,'连续 3 次摸到红球，下一次呢？',['白球仍更可能出现','下一次一定摸到白球','红球出现的机会变大了'],'每次都放回，袋内两色球的个数没变。之前的结果不能决定下一次。')
+ put('比赛公平',ctx,'只允许加红球，至少再加几个能让两种颜色机会相同？',[b-a,b,a+b],'同一个袋子里两色球数量相等才公平。'+b+' − '+a+' ＝ '+(b-a)+'。')
+ put('共用一边','用小棒横着拼 '+n+' 个相同的正方形，排成一行，相邻两个正方形共用一条边。','需要多少根小棒？',[3*n+1,4*n,3*n],'第一个用 4 根，后面每个添 3 根。4 ＋ 3 × '+(n-1)+' ＝ '+(3*n+1)+'。也可以用 3n＋1 验算。')
+ put('两端不摆','河边一段长 '+(n*8)+' 米的直路，每隔 8 米摆一盏灯，两端都不摆。','实际摆几盏灯？',[n-1,n,n+1],'全长除以间距得到 '+n+' 段。两端都不摆，只有中间的分界点有灯，因此少 1。','画一条线段，先试试分 3 段时中间只有 2 个点。')
+})
+const lines=String.raw`#餐盘上的秘密|饮食建议|为同桌设计一份午餐，写出饮品、两样食物和一条健康建议。|有饮品和两样食物|用 should 提出建议|核对可数和不可数名词
+Lunch at the Garden Club
+Mia usually eats noodles for lunch. Today she takes two sandwiches and an apple to the garden club. Tom brings a bottle of milk, but Mia chooses water. She puts one sandwich back in her bag because she wants to share it with her sister after school. Before lunch, the children wash their hands and sit under a tree.
+Mia has ___ apple in her bag.|an/a/two|apple 以元音音素开头，一个苹果用 an apple。two 后还要用复数。
+We need three ___ for lunch.|tomatoes/tomato/tomatos|three 后接复数，tomato 的复数要加 es。
+There is too ___ sugar in the drink.|much/many/a|sugar 在这里表示糖这种物质，用 much。many 修饰可数名词复数。
+Tom ___ milk every morning.|drinks/drink/drinking|every morning 表示习惯。Tom 是第三人称单数，动词用 drinks。
+You should ___ more water.|drink/to drink/drinks|should 后接动词原形。不能加 to，也不随主语变化。
+I have some rice ___ lunch.|for/of/to|表示某一餐吃什么，可以用 have ... for lunch。
+Would you like some milk? — ___ I have water.|No, thanks./Here you are./It is a bottle.|别人邀请你喝牛奶，后面说已有水，用 No, thanks. 婉拒。
+___ — Two, please. One for my sister and one for me.|How many apples would you like?/How much milk do you want?/Whose apples are these?|Two 告诉我们问的是可数物品的数量。问物主用 Whose。
+What does Mia usually have for lunch?|Noodles./Sandwiches./An apple.|usually 问平时的习惯，别把今天的午餐当成每天的。|Mia usually eats noodles for lunch.
+What does Mia choose to drink today?|Water./Milk./Juice.|but 前说的是 Tom，后面说的才是 Mia。|but Mia chooses water
+Why does Mia save a sandwich?|To share it with her sister./To feed a bird./To give it to Tom.|because 后说明留下一份的理由。|because she wants to share it with her sister after school
+What do the children do before lunch?|They wash their hands./They go home./They buy some food.|Before lunch 是时间线索。|Before lunch, the children wash their hands
+哪一组内容最适合写进这份午餐推荐？|米饭、鱼、水和少吃糖的建议/早餐的时间和地点/上周日的两场球赛|逐项核对午餐、两样食物、饮品和建议。
+Which sentence gives advice?|You should eat more vegetables./I like vegetables./There are two carrots.|should 表示建议。另两句分别讲喜好和数量。
+改错 “You should to eat slowly.”|You should eat slowly./You should eating slowly./You should eats slowly.|去掉多余的 to，后面保留原形 eat。
+哪句话能同时说明饮品和选择理由？|I choose water because I am thirsty./I choose water./I am thirsty.|because 把选择和理由连成一句，单说一半没有完成要求。
+#纸盒的新家|环保行动|给班级写一张绿色周末倡议卡。写两项行动，说明一件旧物的新用途，并给出理由。|写出两项行动|用 use … to … 说明用途|检查 can 和 should 后的动词
+The Box by the Window
+On Friday, Ben wants to throw away a shoe box. His friend May has a better idea. They cut a small door in the box and put a soft towel inside. It becomes a bed for a toy cat. On Saturday, Ben uses an old cup to hold pencils. He takes the cup to school on Monday, but the box stays at home.
+We can ___ old boxes again.|use/to use/uses|can 后接原形。不要把表示目的的 to 放在 can 后。
+We use a cup ___ our pencils.|to hold/holds/held|第一个动词是 use，后面的 to hold 说明用途。
+There are two ___ by the door.|boxes/boxs/box|box 以 x 结尾，复数加 es。
+May ___ paper at school every day.|recycles/recycle/recycling|May 是一个人的名字，一般现在时用 recycles。
+This bag belongs to Ben. It is ___ bag.|Ben’s/Bens/Ben|表示 Ben 的物品，在名字后加 ’s。
+The paper is on the floor. Please pick ___ up.|it/they/its|pick it up 表示把它捡起来。代词 it 放在 pick 和 up 中间。
+What can we do with this old bottle? — ___|We can use it to water flowers./Yes, it is./It is Monday.|What can we do 问能做什么，需要回答一个具体用途。
+___ — Because we can use them again.|Why do you keep these bags?/Where are the bags?/How many bags do you have?|由 Because 倒推，应该问原因。
+What does Ben want to do at first?|Throw away the box./Make a bag./Buy a toy cat.|at first 指改变主意前的打算。|Ben wants to throw away a shoe box
+What goes inside the box to make it soft?|A towel./A pencil./A shoe.|找放进盒子里的物品。|put a soft towel inside
+What does the box become?|A bed for a toy cat./A house for a bird./A pencil holder.|不要把杯子的新用途安到鞋盒上。|It becomes a bed for a toy cat.
+Which thing goes to school, and when?|The cup on Monday./The box on Monday./The cup on Saturday.|Saturday 是改造杯子的时间，带去学校是在 Monday。|He takes the cup to school on Monday
+倡议卡中还缺哪项？已写“节约用水、关灯、这样能保护环境”。|旧物的新用途/自己的年龄/最喜欢的学科|对照任务，行动和理由都有了，还缺一个再利用的实例。
+哪句完整说明了旧物的新用途？|We can use old bags to carry books./We have old bags./My bag is green.|use 后写物品，to 后写用来做什么。
+改错 “We should to save paper.”|We should save paper./We should saves paper./We should saving paper.|should 后直接接 save。不要和 use paper to make ... 混淆。
+哪句适合作为邀请同学一起行动的结尾？|Let’s start this weekend!/My birthday is in May./It was sunny yesterday.|Let’s 加动词原形，能邀请同学一起行动，时间也合适。
+#友谊信箱|朋友与建议|给新朋友写一张便条。写一次小分歧，提出一条建议，并解释理由。|交代分歧|用 should 或 can 提建议|用 because 说清原因
+Two Colours, One Kite
+Lily and Sam want to make a kite for the school fair. Lily likes red, but Sam wants a blue kite. At first, they stop talking. Then Sam draws two small kites on paper. Lily says, “We only have time to make one. Why not use both colours?” Sam smiles. He cuts the paper and Lily draws a red sun on a blue sky. They finish the kite together before lunch.
+My friend ___ her books with me every week.|shares/share/sharing|My friend 指一个人。every week 表示经常发生，用 shares。
+Sam and I ___ good friends.|are/am/is|两个人相当于 we，要用 are。
+We should ___ to each other.|listen/listens/to listen|should 后用 listen，后面的 to 属于 listen to。
+This is the kite of my friend Sam. It is ___.|Sam’s/Sams/Sam|用 Sam’s 表示萨姆的风筝，后面重复的 kite 可以省略。
+I help him ___ he cannot carry the big box alone.|because/but/or|后半句解释我帮他的原因。but 表转折，or 表选择。
+Please share the paper ___ your partner.|with/at/from|share something with somebody 表示与某人分享某物。
+I’m sorry I broke your pencil. — ___ I have another one.|That’s OK./You’re welcome./Happy birthday!|第一句在道歉，That’s OK. 可以表示没关系。You’re welcome. 用来回应感谢。
+___ — We can take turns.|We both want to use the same pen. What can we do?/What colour is the pen?/Where is my pen?|take turns 是轮流使用，解决的是两个人都想用笔的问题。
+Why do they stop talking at first?|They want different colours./They have no paper./They do not like kites.|but 提示两个人的想法不同。|Lily likes red, but Sam wants a blue kite.
+How many kites do they actually make?|One./Two./Three.|两只小风筝是画在纸上的草图。|We only have time to make one.
+What does Sam do after he smiles?|He cuts the paper./He draws the red sun./He eats lunch.|He 指 Sam。分清谁剪纸、谁画太阳。|He cuts the paper and Lily draws a red sun
+What is the best lesson from the story?|We can listen and use both ideas./We should always work alone./We must use only one colour.|结局是同一只风筝上出现两个人喜欢的颜色。|Lily draws a red sun on a blue sky.
+朋友想踢球，你想画画。哪句先交代了分歧？|You want to play football, but I want to draw./We are both ten./It is sunny today.|but 前后分别写两个人的想法，读者就明白了分歧。
+哪条建议同时照顾到上题中的两个人？|We can draw first and play football later./You must go home./I will draw alone all day.|first 和 later 排出先后，两件事都可以做。
+改错 “My friend help me every day.”|My friend helps me every day./My friend helping me every day./My friend can helps me every day.|主语是第三人称单数。用 helps，若加 can 则用 help。
+给“We should take turns”选一个合适的理由。|because we both need the pen/because the pen is blue/because I like apples|解释为什么需要轮流，而不是单纯描述物品。
+#心愿树下|计划与行动|写下自己的一个学习目标、两项具体行动和这样做的理由。至少一项行动写清频率或时长。|目标与两项行动齐全|写清时间或频率|核对 will 和 be going to
+Two Reading Plans
+Lily and Lucy both want to read better. Lily will read an English story for twenty minutes before breakfast every day. On Fridays, she will tell it to her brother. Lucy is going to learn five new words after dinner. She will read each word three times. On Sundays, the girls will meet at the library because they want to share their favourite books.
+I am going to ___ a diary.|keep/keeps/keeping|be going to 后接动词原形 keep。
+Lily ___ going to run tomorrow.|is/am/are|主语只有 Lily 一个人，用 is going to。
+My sister and I ___ going to read together.|are/is/am|两个人相当于 we，be 动词用 are。
+He will ___ five new words tonight.|learn/learns/to learn|will 后面用原形 learn，不受 he 影响。
+I want ___ a better reader.|to be/be/am|want to be 表示想要成为。和 will be 对照记忆。
+I’m good ___ drawing, but I’m afraid of swimming.|at/in/for|be good at 表示擅长。be afraid of 表示害怕。
+How often will you practise? — ___|Every evening./For ten minutes./At the library.|How often 问频率。For ten minutes 回答时长，At the library 回答地点。
+___ — For fifteen minutes.|How long will you read?/When will you read?/What will you read?|for 加一段时间，问句用 How long。
+What will Lily do before breakfast?|Read for twenty minutes./Learn five words./Tell a story to her brother.|先圈 Lily，再找 before breakfast。讲故事只在周五。|Lily will read an English story for twenty minutes before breakfast every day.
+Which plan belongs to Lucy?|Learn five words after dinner./Read twenty books every day./Learn three words before breakfast.|先对应人物。five 是单词数，three 是朗读次数。|Lucy is going to learn five new words after dinner.
+How many times will Lucy read each word?|Three times./Five times./Twenty times.|each word 问每个词要读几遍。|She will read each word three times.
+Why will the girls go to the library?|To share their favourite books./To meet Lily’s brother./To have breakfast.|Why 问原因，用 because 后面的信息回答。|because they want to share their favourite books
+哪句话表达了一个目标？|I want to be a better runner./I have two pens./Today is Friday.|先说想达到什么结果，再写怎样做。
+哪句话把行动和频率都写清楚了？|I will run in the park three times a week./I like running./I will try.|three times a week 表示每周三次，可以检查是否完成。
+改错 “I will to read every day.”|I will read every day./I will reading every day./I will reads every day.|will 后不加 to，直接接动词原形。
+计划已写每天读故事。哪句能补充另一项行动和理由？|I will keep a diary because I want to write better./I will read a story every day./I have a blue bag.|第一项行动是读故事，第二项可以写日记。because 补出理由。
+#云端未来城|未来生活|给未来的自己写一段话，介绍两项未来生活的变化，说明其中一项带来的好处。|两项变化不同|说明一项好处|检查 will 和 won’t 的用法
+A School in 2050
+In 2050, our school will have a garden on the roof. A small robot will check the soil every morning. It will water the vegetables only when the soil is dry. Children will still plant seeds by hand. On rainy days, they will use a camera to watch the garden from the classroom. They won’t need to go outside to see the plants.
+Schools ___ have more gardens in the future.|will/are/going|表示未来可以用 will have。另一种说法需要完整的 are going to。
+The robot won’t ___ tired.|get/gets/to get|won’t 是 will not 的缩写，后面用动词原形。
+There will ___ a garden on the roof.|be/is/have|表示将有某物，用 There will be。不能把 be 换为 have。
+Every child will have two ___.|cameras/camera/camera’s|two 后要用名词复数。camera’s 表示所属或缩写。
+We will use a robot ___ the plants.|to water/waters/watered|use ... to water ... 表示用某物来浇水。
+We can find information ___ the Internet.|on/at/under|固定搭配 on the Internet。
+Will everyone live on the moon? — No, ___.|they won’t/they don’t/they aren’t|Will 提问，用 will 或 won’t 简答。everyone 可用 they 指代。
+___ — It will check the soil.|What will the robot do?/Where is the robot?/Is it a robot?|回答说的是未来的动作，问句要有 What 和 will。
+Where will the garden be?|On the roof./In the classroom./Under the school.|from the classroom 表示孩子观察的地点。|our school will have a garden on the roof
+When will the robot water the vegetables?|Only when the soil is dry./Every morning without checking./Only on rainy days.|每天做的是检查，是否浇水取决于土壤是否干燥。|only when the soil is dry
+Who will plant the seeds?|The children./The robot./The camera.|still 表示这件事仍由孩子来做。|Children will still plant seeds by hand.
+How will the children see the plants on rainy days?|With a camera./By going outside./By asking a robot to draw them.|won’t need to go outside 提示可以留在室内观察。|they will use a camera to watch the garden from the classroom
+哪一组包含两项不同的未来变化？|机器人打扫教室、校车使用太阳能/机器人扫地、机器人清扫地面/昨天上课、今天放学|不要把同一件事换个说法重复两次。
+哪句能说明太阳能校车带来的好处？|It will help keep the air clean./The bus is yellow./I have a bike.|介绍变化后，再说明它怎样帮助我们。
+改错 “My robot will helps me.”|My robot will help me./My robot will to help me./My robot will helping me.|即使主语是单数，will 后也用原形 help。
+哪句话准确表达“我们将不必带很多书”？|We won’t need to carry many books./We won’t carry any bags./We don’t like books.|won’t need to 表示将不必。many books 指很多书，和书包不同。
+#月下寄书|传统节日邮件|给朋友写一封中秋节邮件，介绍家人通常做的两件事，写出自己的感受和原因。|有称呼和署名|写两件习俗活动|感受有理由，注意一般现在时
+A Letter from Lin
+Dear Anna,\nThe Mid-Autumn Festival is my favourite festival. My grandparents usually come to our home in the afternoon. Dad makes tea and Mum cuts the mooncakes into small pieces. After dinner, we sit in the garden and look at the moon. This year it is cloudy, so we tell stories inside instead. I still feel happy because all my family are together.\nLove,\nLin
+My sister usually ___ dinner with us.|has/have/having|My sister 是第三人称单数，表示日常习惯用 has。
+We eat two ___ after dinner.|mooncakes/mooncake/mooncake’s|two 后接复数，不能把所有格当成复数。
+This is ___ favourite festival. She likes it very much.|her/she/hers|名词前要用形容词性物主代词 her。hers 后面不再接名词。
+Mum ___ the cake into small pieces every year.|cuts/cut/cutting|Mum 是第三人称单数，every year 提示经常发生。
+The children ___ happy today.|are/is/am|children 已经是复数，be 动词用 are。
+We look ___ the moon after dinner.|at/for/to|look at 是看，look for 是寻找。这里要表达赏月。
+Happy New Year! — ___|Happy New Year!/Here you are./I am ten.|节日祝福可以用相同的祝福回应。
+___ — We usually eat mooncakes.|What do you usually eat at this festival?/How old are you?/Where is your school?|答语说的是吃的东西，先找 What，再核对 usually eat。
+Who writes this letter?|Lin./Anna./Lin’s dad.|开头 Dear 后是收信人，结尾署名是写信人。|Love,\nLin
+Who cuts the mooncakes?|Mum./Dad./Grandpa.|Dad 泡茶，Mum 切月饼。|Mum cuts the mooncakes into small pieces
+Why do they stay inside this year?|It is cloudy./They are at school./They have no garden.|usually 说平常，今年有变化，要找 This year。|This year it is cloudy
+Why is Lin still happy?|The family are together./The moon is bright./Anna brings a cake.|still 表示尽管没能赏月，仍然很开心。|because all my family are together
+写邮件给 Anna，哪句适合放在开头？|Dear Anna,/Love, Lin/Goodbye, Anna.|开头写收信人的名字，落款才写自己的名字。
+哪一句写了两项中秋活动？|We eat mooncakes and look at the moon./I love the festival./The moon is round.|and 连接两个并列动作。另两句没有交代两件活动。
+改错 “My father make tea every year.”|My father makes tea every year./My father making tea every year./My father make teas every year.|一般现在时要看主语。父亲一个人，用 makes。
+哪句把感受和原因说完整了？|I am happy because we can be together./I am happy./We can be together.|because 前是感受，后面是产生这种感受的原因。
+`.trim().split('#').slice(1)
+const tags=[
+ '冠词 复数 数量 三单 情态动词 搭配',
+ '情态动词 用途 复数 三单 所有格 搭配',
+ '三单 主谓一致 情态动词 所有格 原因 搭配',
+ '将来时 主谓一致 主谓一致 情态动词 不定式 搭配',
+ '将来时 情态动词 将来时 复数 用途 搭配',
+ '三单 复数 物主代词 三单 主谓一致 搭配'
+]
+lines.forEach((raw,ui)=>{
+ const [head,title,story,...rows]=raw.trim().split(/\n/).map(v=>v.replace(/\\n/g,'\n'));
+ const [name,theme,task,...rubric]=head.split('|')
+ make(e,name,theme,[3,1,2,15,11,4][ui]);Object.assign(group,{title,story,task,rubric})
+ ;[0,6,8,12].forEach((start,i)=>{
+  begin(i);rows.slice(start,[6,8,12,16][i]).forEach((line,j)=>{
+   const [prompt,opts,why,hit]=line.split('|'),idx=start+j;
+   const skill=idx<6?tags[ui].split(' ')[idx]:idx<8?'情景交际':idx<12?[['定位信息','辨别细节','理解原因或主旨','定位信息'],['定位信息','辨别细节','定位信息','人物与动作'],['理解原因或主旨','辨别细节','人物与动作','理解原因或主旨'],['定位信息','人物与动作','辨别细节','理解原因或主旨'],['定位信息','辨别细节','人物与动作','定位信息'],['定位信息','人物与动作','理解原因或主旨','理解原因或主旨']][ui][j]:['审题','组织句子','病句修改','补全表达'][j];
+   put(skill,i===2?title+'\n\n'+story:i===3?'本单元习作 · '+task:'',prompt,opts.split('/'),why,'','',hit,[1,2,3,4][i]+(j===3?1:0));
+   pool[group.sets[i][j]].cat=[idx===5?2:3,8,5,j===2?6:7][i]
+  })
+ })
+})
+const extras=`冠词|It takes me ___ hour to finish the poster.|an/a/two|hour 的 h 不发音，开头是元音音素，用 an。
+冠词|Leo wears ___ uniform at school.|a/an/three|uniform 以辅音音素 /j/ 开头，一个用 a，不能只看字母 u。
+数量|There are too ___ plastic bags in the river.|many/much/a|bags 是可数名词复数，too many 表示数量太多。
+数量|How ___ water do you need to make the soup?|much/many/a|water 在这里是不可数名词，询问多少用 How much。
+物主代词|We love ___ new classroom.|our/us/we|名词 classroom 前面要用 our，表示我们的。
+物主代词|This pen is not yours. It is ___.|mine/my/me|空格后没有名词，用 mine 代替 my pen。me 是宾格。
+所有格|The two girls share one room. It is the ___ room.|girls’/girl’s/girls|两名女孩用复数 girls。复数已经以 s 结尾，后面加撇号表示所属。
+所有格|These toys belong to the children. They are the ___ toys.|children’s/childrens’/children|children 已经是复数，词尾没有 s，所有格仍加 ’s。
+不定式|I want ___ the mooncakes with my friends.|to share/shares/sharing|want to do something 表示想做某事。
+不定式|My brother hopes ___ a doctor one day.|to be/being/is|hope 后可以用 to 加动词原形，表示希望做某事。
+用途|We use old paper ___ cards.|to make/makes/made|先写利用的材料，再用 to make 表示目的。
+用途|The students use a map ___ the museum.|to find/finds/found|use ... to find ... 表示借助某物找到目标。
+原因|I take my umbrella ___ it is raining.|because/but/or|下雨是带伞的原因，用 because。
+原因|___ are you happy? — Because my friend is here.|Why/When/How often|Because 引出原因，用 Why 提问。
+情态动词|You shouldn’t ___ so many sweets.|eat/eats/to eat|shouldn’t 后仍用原形 eat。否定形式不改变这一点。
+情态动词|Can your brother ___ a bike?|ride/rides/to ride|Can 已经放在句首，主语后面的动作仍用原形。
+将来时|It ___ going to rain this afternoon.|is/are/am|天气用 it 作主语，搭配 is going to。
+将来时|___ there be a library in the new school? — Yes, there will.|Will/Are/Does|There will be 的一般疑问句要把 Will 提到句首。
+搭配|Tina is afraid ___ snakes.|of/at/with|be afraid of 表示害怕，后面可以接名词。
+搭配|I will get ready ___ the school fair.|for/to/with|get ready for 后面跟活动，get ready to 后面才接动词。
+搭配|Please don’t throw the boxes ___. We can use them again.|away/up/on|throw away 表示扔掉，第二句说还可以再用，所以前面是否定祈使句。
+主谓一致|There ___ three empty bottles on the desk.|are/is/am|空格后的 three empty bottles 是复数，用 are。
+三单|Tim often ___ his homework before dinner.|does/do/doing|often 表示习惯。Tim 一个人，do 变为 does。
+复数|One child has a kite. Two ___ have balls.|children/childs/childrens|child 的复数是 children，不再加 s。
+`.trim().split('\n')
+make(e,'翰林纠错馆','词形与搭配',7)
+for(let n=0;n<4;n++){
+ begin(n);for(let j=0;j<6;j++){
+ const [skill,q,choices,note]=extras[n+4*j].split('|')
+ put(skill,'',q,choices.split('/'),note,'','','',Math.min(4,j+1));pool[group.sets[n][j]].cat=skill==='搭配'?2:3
+ }
+}
+const units=sub=>groups.filter(g=>g.sub===sub),find=id=>groups.find(g=>g.id===id),ids=sub=>units(sub).flatMap(g=>g.sets.flat()),key=k=>pool[k].ink,log=k=>state.log[k],err=k=>state.errors[k]?.active;
+const active=sub=>ids(sub).filter(err), waiting=sub=>ids(sub).filter(k=>state.inkWait?.[k]&&!err(k)),dueInk=sub=>waiting(sub).filter(k=>state.inkWait[k]<todayISO());
+const groupNames=['词组语法','情景对话','任务阅读','作文纠错'],which=(g,i)=>g.id==='E7'?'易错 '+(i+1):g.sub===m?['甲卷','乙卷','丙卷'][i]:groupNames[i];
+const btn=(t,ac,id='',c='plain')=>'<button class="'+c+'" data-action="ink" data-do="'+ac+'" data-id="'+esc(id)+'">'+t+'</button>';
+let sub=m;
+function open(s){sub=s===e?e:m;go('ink')}
+function entry(s){return btn(islandArt(s===m?3:4,'art-inline')+'<b>期末笔试</b><span>'+(s===m?'10 个专题':'6 个单元')+'　›</span>','open',s,'ink-entry')}
+function progressLine(list){
+ let done=list.filter(log).length,ok=list.filter(k=>log(k)?.status==='correct').length;
+ return '<span class="inkprogress"><i style="width:'+100*ok/list.length+'%"></i></span><small>'+(done?'答对 '+ok+' / '+list.length:'共 '+list.length+' 题')+'</small>'
+}
+function statusLine(s){
+ let bad=active(s),due=dueInk(s),wait=waiting(s).length-due.length
+ return '<div class="inkstatus">'+(bad.length?btn('订正 '+bad.length+' 题','retry',s,'secondary'):'')+(due.length?btn('换题复测 '+due.length+' 项','due',s,'primary'):'')+(wait?'<small>明天复测 '+wait+' 项</small>':'')+'</div>'
+}
+function saved(s){
+ return Object.values(state.inkRuns||{}).filter(z=>z?.sub===s&&!z.finished&&z.queue?.[z.index]&&z.queue.every(k=>pool[k]?.sub===s)).sort((x,y)=>y.savedTime-x.savedTime)
+}
+function board(){
+ const math=sub===m,list=ids(sub),done=list.filter(log),runs=saved(sub),hero=math?'数游长安':'小猫书院',score=state.inkScore?.[sub];
+ A.innerHTML='<div class="ink"><div class="flexline"><button class="back" data-action="home">‹ 首页</button><div>'+[m,e].map(s=>btn(rankName(s),'open',s,s===sub?'primary':'plain')).join(' ')+'</div></div>'+
+ '<section class="inkhead '+sub+'">'+islandArt(math?1:2,'inkhero')+'<div><small>五年级上册　·　期末笔试</small><h1>'+hero+'</h1><p>'+(math?'每卷 5 题，从读条件到独立解题。':'读故事，找证据，再写出自己的想法。')+'</p>'+progressLine(list)+'</div></section>'+
+ statusLine(sub)+(runs.length?'<div class="inkcontinue">'+runs.map(z=>btn('继续 · '+esc(z.label)+'　'+(z.index+1)+'/'+z.queue.length,'resume',z.opts.ink,'secondary')).join('')+'</div>':'')+
+ '<div class="inkbar"><div><b>殿试 · 笔试模拟</b><small>'+(math?'20 题 · 100 分':'14 题 · 70 分')+' · 交卷后看解析'+(score?'　上次 '+score.score+' 分':'')+'</small></div>'+btn('进入模拟','mock',sub,'secondary')+'</div>'+
+ '<div class="inkcap"><h2>'+(math?'数学专题':'单元练习')+'</h2>'+(math?btn('图形实验台','lab','','plain'):btn('语法易错题','mix',e,'plain'))+'</div>'+
+ '<div class="inkcontinue">'+['基础','进阶','综合','挑战'].map((level,i)=>btn(level+' · 5 题','level',sub+'-'+i,'plain')).join('')+'</div>'+
+ '<div class="inkgrid">'+units(sub).map((g,i)=>{
+ const all=g.sets.flat(),complete=all.every(k=>log(k)?.status==='correct');
+ return '<section class="inkcard"><div class="inktitle">'+islandArt(g.art,'inkmedal')+'<div><small>'+(math?'第 '+(i+1)+' 关':g.id==='E7'?'全册专项':'Unit '+(i+1))+'　·　'+g.desc+'</small><h3>'+g.name+(complete?'　✓':'')+'</h3></div></div>'+
+ '<div class="inksets '+sub+'">'+g.sets.map((ks,j)=>btn('<b>'+which(g,j)+'</b>'+progressLine(ks),'set',g.id+'-'+j,'inkset'+(ks.every(k=>log(k)?.status==='correct')?' clear':''))).join('')+'</div>'+
+ (!math&&g.task?btn('小猫写作工坊　·　'+(state.inkDraft?.[g.id]?.ready?'已完成，查看习作':state.inkDraft?.[g.id]?'继续习作':'独立写一写')+' ›','draft',g.id,'inkdraft'):'')+'</section>'
+ }).join('')+'</div><p class="tiny">笔试练习同样可以获得星星，单独记录进度。错题订正后，隔天换题再试。</p></div>'
+}
+function run(s,queue,label,id,extra={}){
+ const z=saved(s).find(x=>x.opts.ink===id)
+ if(z)return bringRound(z)
+ if(!queue.length)return toast('这组已经完成了')
+ const obj=buildRound(s,queue,label,{ink:id,...extra})
+ obj.orders=Object.fromEntries(queue.map(k=>[k,shuffle(stepMap[k].s.opts)]));bringRound(obj)
+}
+function set(id){
+ const [k,j]=id.split('-'),g=find(k);if(!g)return;
+ run(g.sub,g.sets[+j],g.name+' · '+which(g,+j),id)
+}
+
+function variants(k){
+ const t=key(k),s=pool[k].sub,g=find(t.group);
+ if(s===m)return g.sets.map(r=>r[t.index]).filter(id=>id!==k);
+ let candidates=ids(e).filter(x=>x!==k&&key(x).skill===t.skill)
+ if(candidates.length>2&&t.skill==='情态动词'){const verb=x=>pool[x].steps[0].prompt.toLowerCase().match(/can|should|will|won’t/)?.[0];let same=candidates.filter(x=>verb(x)===verb(k));if(same.length)return same}
+ return candidates
+}
+function retest(s){
+ const map={};for(const k of dueInk(s)){
+ const options=shuffle(variants(k)).filter(x=>!err(x)&&!map[x]&&!state.inkWait?.[x]).sort((a,b)=>(log(a)?.attempts||0)-(log(b)?.attempts||0));
+ let x=options[0];if(!x)x=k;
+ map[x]=k;if(Object.keys(map).length===8)break
+ }
+ run(s,Object.keys(map),'隔日复测','due'+s,{pairs:map})
+}
+function mark(q,s,status){
+ if(!q.ink)return
+ state.inkWait??={};const k=s.id,old=session?.opts?.pairs?.[k]
+ if(status!=='correct'){delete state.inkWait[k];if(old&&old!==k)state.inkWait[old]=todayISO();return}
+ if(state.errors[k]?.active)state.inkWait[k]=todayISO()
+ if(old&&state.inkWait[old]<todayISO()&&!err(old)){delete state.inkWait[old];state.inkPassed??={};state.inkPassed[old]=todayISO()}
+}
+function mock(s,start=false){
+ const prev=saved(s).find(x=>x.opts.mockInk)
+ if(prev)return bringRound(prev)
+ if(!start)return showDialog('<h2>殿试 · '+rankName(s)+'笔试模拟</h2><p>'+(s===m?'基础判断 5 题、计算 6 题、图形 4 题、应用 5 题。共 100 分。':'词汇语法 6 题、对话 2 题、阅读 4 题、写作辨析 2 题。共 70 分。')+'</p><p>每题 5 分，按选择题计分。点下一题后不能回改。交卷前可以退出续做，交卷后统一看解析。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button>'+btn('开始答题','test',s,'primary')+'</div>')
+ const queue=[],take=(a,n)=>{const candidates=shuffle(a).filter(x=>!queue.includes(x)).sort((a,b)=>Number(!!log(a))-Number(!!log(b)));while(n-->0&&candidates.length){const pos=candidates.findIndex(x=>!queue.some(y=>key(x).skill===key(y).skill));queue.push(candidates.splice(Math.max(0,pos),1)[0])}}
+ if(s===m){
+ const collect=(gs,idx)=>gs.flatMap(i=>find('M'+i).sets.flatMap(row=>idx.map(j=>row[j])))
+ take(collect([3,8,9,10],[0,1,2]),5);take(collect([4],[0,1,2,4]),3);take(collect([5],[0,1,2,3,4]),3)
+ for(const i of [6,7,8,9])take(collect([i],[2,3,4]),1);
+ for(const i of [3,6,2,1,2])take(collect([i],[3,4]),1)
+ }else{
+ const u=units(e).slice(0,6);for(const g of u)take(g.sets[0],1);
+ take(u.flatMap(g=>g.sets[1]),2)
+ const g=shuffle(u).sort((a,b)=>a.sets[2].filter(log).length-b.sets[2].filter(log).length)[0];queue.push(...g.sets[2]);
+ take(u.flatMap(g=>g.sets[3]),2)
+ }
+ run(s,queue,'殿试 · '+rankName(s)+'笔试','mock'+s,{mockInk:true})
+}
+function collectMock(skip){
+ const z=session,{s}=current(),a=skip?'':z.selected
+ if(!a&&!skip)return toast('请先选择答案。')
+ z.paper??={};z.paper[s.id]={answer:a||'（未作答）',skip,work:z.working||''};
+ if(z.index<z.queue.length-1){z.submitted=true;next();return}
+ for(const k of z.queue){
+ const {q,s}=stepMap[k],x=z.paper[k]
+ z.records[k]=logAttempt(q,s,x.skip?'skipped':equal(x.answer,s.expected,'text')?'correct':'wrong',x.answer,x.work?{working:x.work}:{})
+ }
+ state.inkScore??={};state.inkScore[z.sub]={score:Object.values(z.records).filter(r=>r.status==='correct').length*5,day:todayISO()}
+ finish()
+}
+function recap(){
+ const z=session,qs=z.queue,bad=qs.filter(k=>z.records[k]?.status!=='correct'),ok=qs.length-bad.length,exam=z.opts.mockInk,g=find(key(qs[0]).group);
+ 
+ A.innerHTML='<div class="ink"><section class="inkhead '+z.sub+'">'+islandArt(bad.length?12:11,'inkhero')+'<div><small>'+esc(z.label)+'</small><h1>'+(exam?ok*5+' / '+qs.length*5+' 分':'答对 '+ok+' / '+qs.length+' 题')+'</h1><p>'+(bad.length?'先订正，再隔天换题试试。':z.opts.pairs?'完成这次复测啦！':'这一组全对，收下一朵小红花！')+'</p></div></section><div class="inkcontinue">'+btn('返回笔试','open',z.sub,'secondary')+(bad.length?btn('订正这 '+bad.length+' 题','again','','primary'):z.sub===e&&g.task&&!exam&&z.opts.ink.endsWith('-3')?btn('开始独立写作','draft',g.id,'primary'):!exam&&z.sub===m&&!z.opts.pairs&&/^M\d+-[01]$/.test(z.opts.ink)?btn('换一卷','set',g.id+'-'+(key(qs[0]).edition+1),'primary'):'')+'</div><h2>逐题解析</h2>'+qs.map((k,i)=>{
+ let {q,s}=stepMap[k],r=z.records[k],right=r?.status==='correct';
+ return '<details class="inkdetail" '+(right?'':'open')+'><summary>'+(i+1)+'　'+key(k).skill+'　'+(right?'✓ 正确':'待订正')+'</summary><p>'+esc(q.context)+'</p>'+inkGraph(q,true)+'<b>'+esc(s.prompt)+'</b><p>你的答案　'+esc(r?.answer)+'</p><p>正确答案　'+esc(s.answer)+'</p><p>'+esc(s.explain)+'</p>'+(r?.working?'<p>我的列式　'+esc(r.working)+'</p>':'')+'</details>'
+ }).join('')+'</div>'
+}
+function inkGraph(q,reveal){
+ if(!q.ink?.graph)return ''
+ return reveal===q.ink.graph.includes('线段')?q.ink.graph:''
+}
+function advice(q,r){
+ const t=q.ink;
+ return '<p class="inkhint">'+esc(t.skill)+(r.status==='correct'||!t.detail?'':'　·　'+esc(t.detail))+'</p>'+inkGraph(q,true)
+}
+function writing(id){
+ const g=find(id),old=state.inkDraft?.[id]||{},txt=old.txt||''
+ showDialog('<h2>小猫写作工坊 · '+g.desc+'</h2><p>'+g.task+'</p><p class="tiny">请独立写 4～6 句。可以写在纸上，或在下面打字。只保存在本浏览器。</p><textarea id="inktext" rows="6" maxlength="1400" aria-label="作文草稿" placeholder="在这里写下你的作文…">'+esc(txt)+'</textarea><div class="inkrubric">'+g.rubric.concat('逐个检查拼写、大写和句末标点').map((v,i)=>'<label><input type="checkbox" '+(old.checks?.[i]?'checked':'')+'> '+v+'</label>').join('')+'<label><input id="inkpaper" type="checkbox" '+(old.paper?'checked':'')+'> 我写在纸上了</label></div><div class="quiz-actions">'+btn('保存草稿','save',id)+btn('写好了，给老师看','ready',id,'primary')+'</div>')
+}
+function save(id,ready){
+ const txt=$('#inktext').value.trim(),paper=$('#inkpaper').checked,checks=Array.from(document.querySelectorAll('.inkrubric input:not(#inkpaper)'),n=>n.checked)
+ if(ready&&!txt&&!paper)return toast('先写下句子，或勾选写在纸上。')
+ if(ready&&!checks.every(Boolean))return toast('对照四个提示，再检查一下吧。')
+ if(rewardCommit(()=>{state.inkDraft??={};state.inkDraft[id]={txt,paper,checks,ready};return true})){closeDialog();if(screen==='summary')open(e);else render();toast(ready?'已保存，上课时给老师看吧。':'已保存草稿')}
+}
+function report(s){
+ const rows=units(s).map(g=>{
+ const a=g.sets.flat(),done=a.filter(log),errors=a.filter(err),first=done.filter(k=>log(k).firstTry),d=state.inkDraft?.[g.id];
+ return '<div class="inkrow"><b>'+g.name+'</b><small>'+(done.length?'首答 '+first.length+'/'+done.length+' · 待订正 '+errors.length:'未练习')+'</small></div>'+(errors.length?'<small>再看看　'+Array.from(new Set(errors.map(k=>key(k).skill))).join('、')+'</small>':'')+(d?btn((d.ready?'查看习作':'查看草稿')+(d.paper?' · 纸上完成':''),'draft',g.id,'plain'):'')
+ }).join('')
+ return '<details class="inkdetail"><summary>期末笔试 · '+ids(s).filter(log).length+' / '+ids(s).length+' 已练</summary>'+rows+'<p>隔日复测通过 '+ids(s).filter(k=>state.inkPassed?.[k]&&!err(k)&&!state.inkWait?.[k]).length+' 项</p>'+statusLine(s)+btn('进入笔试','open',s,'secondary')+'</details>'
+}
+function lesson(l){
+ const map={M1:8,M2:4,M3:5,M4:9,M5:3,M6:6,M7:10,M8:3},n=l.unit[0]==='E'?l.unit:'M'+({'M2-7':2,'M2-8':1,'M2-9':2,'M3-5':1,'M6-14':7,'M6-15':7,'M6-2':7,'M8-4':10}[l.id]||map[l.unit]),g=find(n);
+ if(!g)return ''
+ const j=g.sub===m?[0,1,2].sort((a,b)=>g.sets[a].filter(log).length-g.sets[b].filter(log).length)[0]:l.col==='Hit it big'?3:l.col==='Speed up'?2:l.col==='Start up'?1:0;
+ return '<div class="bk-task"><div><b>期末笔试 · '+g.name+'</b><p>'+g.desc+'　'+which(g,j)+'</p></div>'+btn('去练习','set',g.id+'-'+j,'secondary')+'</div>'
+}
+function lab(tab='0'){
+ const modes=['等底等高','梯形剪拼','积木视角','方格变换','补线求阴影'];
+ showDialog('<h2>图形实验台</h2><div class="inkcontinue">'+modes.map((name,i)=>btn(name,'lab',i,i===+tab?'primary':'plain')).join('')+'</div><div id="inkdemo"></div><button class="plain" data-action="close">收好工具</button>')
+ const el=$('#inkdemo')
+ if(+tab===0){
+ el.innerHTML='<p>把顶点左右移动，观察什么变了，什么没有变。</p><div id="inkcanvas"></div><input type="range" aria-label="左右移动顶点" min="0" max="10" value="3" style="width:100%">'
+ const range=el.querySelector('input'),canvas=$('#inkcanvas');
+ range.oninput=()=>{let x=50+24*range.value;canvas.innerHTML=svg('同底同高三角形','<path d="M50 132H290L'+x+' 36Z"/><path d="M26 36H314 M'+x+' 36V132" stroke="#b6643d" stroke-dasharray="4 4"/><circle cx="'+x+'" cy="36" r="8" fill="#e8a25d"/>'+T(170,22,'高始终是 4 厘米')+T(170,154,'底 10 厘米'),162)+'<p>面积一直是 10 × 4 ÷ 2 ＝ 20 平方厘米。</p>'
+ canvas.querySelector('svg').onpointerdown=ev=>{const box=ev.currentTarget.getBoundingClientRect();const move=v=>{range.value=Math.round(((v.clientX-box.left)/box.width*340-50)/24);range.oninput()};move(ev);window.addEventListener('pointermove',move);const off=()=>window.removeEventListener('pointermove',move);window.addEventListener('pointerup',off,{once:true});window.addEventListener('pointercancel',off,{once:true})}
+ };range.oninput()
+ }else if(+tab===1){
+ el.innerHTML='<p>再拿一个一样的梯形，转半圈，看看两条底怎么接起来。</p>'+svg('把两个全等梯形拼成平行四边形','<path d="M45 109H189L133 49H73Z"/><path id="inkflip" d="M45 109H189L133 49H73Z" fill="#ffc884" opacity=".78"/>'+T(104,40,'上底 5')+T(112,129,'下底 12')+T(34,78,'高 5'),160)+'<button class="secondary">旋转拼合</button><p id="inkresult"></p>'
+ el.querySelector('button').onclick=ev=>{const on=$('#inkflip').classList.toggle('flip');ev.currentTarget.textContent=on?'重新叠放':'旋转拼合';$('#inkresult').textContent=on?'大底长 12 ＋ 5 ＝ 17。一个梯形的面积是 17 × 5 ÷ 2 ＝ 42.5。':''}
+ }else if(+tab===2){
+ const grid=[[1,2,0],[3,1,1]];
+ const redraw=(idx=0)=>{
+ const stack=[[3,2,1],[2,3],[1,2],[1,2,3]][idx]
+ let cubes='';stack.forEach((h,i)=>{for(let j=0;j<h;j++)cubes+='<rect x="'+(170-stack.length*22+44*i)+'" y="'+(104-43*j)+'" width="43" height="42" fill="'+(j?'#a0d4c5':'#f0d5a5')+'"/>'})
+ el.innerHTML=blocks(grid)+svg('从选定方向看到的积木',cubes,152)+'<div class="inkcontinue">'+['正面','左面','右面','背面'].map((v,i)=>'<button class="'+(i===idx?'primary':'plain')+'">'+v+'</button>').join('')+'</div><p>上图是俯视层数。换到'+['正面','左面','右面','背面'][idx]+'，沿视线取最高层，从左到右是 '+stack.join('、')+'。</p>'
+ el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>redraw(i))
+ };redraw()
+ }else{
+ if(+tab===4){
+ const picture='<path d="M30 24H310V150H30Z" fill="#fff7e6"/><path d="M30 24L150 150L310 24Z" fill="#9bccb7"/>'+T(170,18,'14 厘米')+T(165,79,'阴影')+T(290,105,'6 厘米')
+ el.innerHTML='<p>绿色三角形嵌在长方形里。以上边为底，想求面积，该从下方顶点补哪条线？</p><div id="inkassist">'+svg('长方形中的三角形',picture,162)+'</div><div class="inkcontinue"><button class="secondary">向正上方画垂线</button><button class="plain">连到左上角</button></div><p id="inkwhy"></p>'
+ el.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+ $('#inkassist').innerHTML=svg('试画辅助线',picture+'<path d="M150 150'+(i?'L30 24':'V24')+'" stroke="#ae4930" stroke-width="3" stroke-dasharray="5 4"/>'+(i?'':'<path d="M150 35h11V24" fill="none"/>'),162)
+ $('#inkwhy').textContent=i?'这条线是斜边。高必须和底垂直，再试试。':'垂线和长方形的宽一样长。14 × 6 ÷ 2 ＝ 42 平方厘米。再检查，它恰好占长方形的一半。'
+ });return
+ }
+ let x=2,y=1;const draw=()=>{
+ const g=pool[find('M9').sets[0][0]].ink.graph.replace('inkGrid','inkLabGrid').replace('url(#inkGrid)','url(#inkLabGrid)').replace('</g>','<circle cx="'+(160+x*16)+'" cy="'+(80-y*16)+'" r="7" fill="none" stroke="#3050ab" stroke-width="3"/></g>')
+ el.innerHTML='<p>红点 A 不动。看看蓝圈能走到哪一格。</p>'+g+'<div class="inkcontinue">'+['向右移 1 格','绕 O 顺时针转 90°','沿虚线对称','重置'].map(t=>'<button class="secondary">'+t+'</button>').join('')+'</div><p>蓝圈相对 O 的位置　'+(x<0?'左':'右')+Math.abs(x)+' 格，'+(y<0?'下':'上')+Math.abs(y)+' 格。</p>';
+ el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===0&&x>=4)return toast('到边缘啦，先换个方向。');[x,y]=[[x+1,y],[y,-x],[-x,y],[2,1]][i];draw()})
+ };draw()
+ }
+}
+function action(el){
+ const id=el.dataset.id
+ switch(el.dataset.do){
+ case 'open':open(id);break
+ case 'level':{
+ const [s,i]=id.split('-'),d=['基础','进阶','综合','挑战'][i];
+ const a=shuffle(ids(s).filter(k=>pool[k].difficulty===d)).sort((a,b)=>Number(!!log(a))-Number(!!log(b)));
+ const pick=[];for(const k of a){if(!pick.some(v=>key(v).skill===key(k).skill))pick.push(k)}
+ run(s,[...new Set([...pick,...a])].slice(0,5),rankName(s)+' · '+d,'level'+id);break
+ }
+ case 'set':set(id);break
+ case 'mock':mock(id);break
+ case 'test':mock(id,true);break
+ case 'mix':run(e,shuffle(units(e).flatMap(g=>g.task?g.sets[0]:g.sets.flat())).sort((a,b)=>Number(!!log(a))-Number(!!log(b))).slice(0,8),'翰林纠错馆 · 语法','mix');break
+ case 'resume':{const z=saved(sub).find(z=>z.opts.ink===id);if(z)bringRound(z);break}
+ case 'again':{const s=session.sub,wrong=session.queue.filter(k=>session.records[k]?.status!=='correct');run(s,wrong,'错题订正','again'+s+wrong.join('-'));break}
+ case 'retry':run(id,active(id).slice(0,8),'笔试订正','retry'+id);break
+ case 'due':retest(id);break
+ case 'lab':lab(id||'0');break
+ case 'draft':writing(id);break
+ case 'ready':case 'save':save(id,el.dataset.do==='ready');break
+ }
+}
+function transfer(l){
+ const unique=[l.transfer,...l.checks,...l.practice].filter(x=>byId[x].sound==null&&byId[x].steps.every(t=>t.mode==='choice')).slice(0,5);
+ const score=x=>Math.max(...byId[x].steps.map(t=>+(new Date(log(t.id)?.at||0))));
+ if(!score(l.transfer))return [l.transfer]
+ return [unique.sort((a,b)=>score(a)-score(b))[0]]
+}
+return {entry,open,board,action,mark,recap,inkGraph,advice,report,lesson,transfer,collectMock,pool,groups,variants}
+})();
 
 rewardBoot();updateStats();render();
 startFromLink();window.addEventListener('hashchange',startFromLink);
