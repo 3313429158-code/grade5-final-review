@@ -1326,6 +1326,52 @@ body .direct-hero.personal h1,body .direct-hero.personal p{text-shadow:0 1px 5px
  .atelier .trip-nav i{height:25px}
 }
 @media(prefers-reduced-motion:reduce){.cat-view .back-wings,.motes svg{animation:none!important}}
+</style><style>#wish-shop{scroll-margin-top:84px;margin:22px 0 26px;color:#284641}
+#wish-shop :is(h2,h3,p),.wish-library p,.wish-admin h3{margin:0}
+#wish-shop>.tiny,.wish-library p{margin:8px 0 12px;line-height:1.65}
+.wish-title,.wish-title>div,.wish-buttons,.wish-tier,.goal-ribbon,.w-main{display:flex;align-items:center;gap:10px}
+.wish-title,.wish-buttons{justify-content:space-between;flex-wrap:wrap}
+.wish-title h2{font:700 25px/1.5 var(--song);color:#255249}
+.wish-title button,.wish-buttons button,.goal-ribbon button,.wish-prices button,.idea-list button{font-size:14px;font-weight:650;line-height:1.45;padding:8px 13px;min-height:38px;border-radius:11px;background:#fff9ec;color:#724720;border:1px solid #d9c398;cursor:pointer}
+.wish-title button:first-child,.wish-buttons button.wish-claim,.goal-ribbon button{background:#21665b;border-color:#21665b;color:white}
+.goal-ribbon{padding:17px 20px;border-radius:18px;background:linear-gradient(108deg,#fcf1d9,#fffaf1 43%,#e4f2e9);border:1px solid #e0cb9f;gap:16px;flex-wrap:wrap}
+.goal-ribbon div{flex:1;min-width:150px}.goal-ribbon b{display:block;font:700 19px/1.5 var(--song);overflow-wrap:anywhere}
+.goal-ribbon small,.wish-tier span,.w-main small{color:#846340;font-size:13px}.goal-ribbon span{font-size:14px}
+.wish-track{margin:6px 0;height:8px;background:#e1e3d3;border-radius:10px;overflow:hidden}.wish-track i{height:100%;display:block;background:linear-gradient(90deg,#6daa8f,#2a6b5c);border-radius:10px}
+.wish-icon{width:56px;height:56px;flex:none}.goal-ribbon .wish-icon{width:80px;height:80px}
+.wish-grid,.idea-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wish-tier{margin:18px 0 8px}.wish-tier h3{font:700 20px/1.5 var(--song)}.wish-tier:after{content:"";height:1px;background:#e3d2af;flex:1}
+.wish-card{border:1px solid #e2d4b9;background:#fffdf8;border-radius:17px;box-shadow:0 3px 9px #69471007;display:flex;flex-direction:column;padding:17px;gap:10px;overflow-wrap:anywhere}
+.wish-card.chosen{border-color:#639789;background:#f3faf5}
+.wish-card p{color:#526664;font-size:14px;line-height:1.6;flex:1}
+.w-main h3{font-size:17px;line-height:1.45}.w-main b{color:#2d735e;font-size:14px}
+.wish-buttons{padding-top:10px;border-top:1px dashed #e0d3bb}
+.wish-buttons small{font-size:14px;color:#8a4b27}
+.wish-buttons [aria-pressed=true]{background:white;border-color:#7da49a;color:#23665c}
+.wish-buttons button:disabled,.idea-list button:disabled{cursor:default;background:#f4f1e9;color:#736d60;border-color:#e4ddcf}
+.wish-admin,.wish-library{margin:14px 0}
+.wish-library summary{font-weight:700;cursor:pointer;color:#285a4d}
+.idea-list{grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:8px}
+.idea-list button{display:flex;align-items:center;text-align:left;gap:8px}
+.idea-list small{display:block;font-size:12px;margin-top:3px}.idea-list .wish-icon{width:40px;height:40px}
+.wish-prices{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:5px}
+.wish-prices button{padding:5px;min-height:34px}
+.reward-admin-row,.dialog,.reward-history-row,.wish-admin{overflow-wrap:anywhere}
+.reward-admin-row>div:first-child{min-width:0;flex:1}.reward-admin-actions{flex:none}
+.dialog>div:has(#rewardCost){padding:20px}.dialog .field:has(#rewardLimit) select{background:#fffcf6;border:1px solid #cabd9e;padding:8px;width:100%;border-radius:10px}
+#worth{margin:3px 0}.dialog>div:has(#rewardCost) .field{margin:9px 0}
+@media(max-width:680px){
+ .wish-grid{grid-template-columns:1fr;gap:9px}.wish-title h2{font-size:21px}.wish-title,.wish-title>div{gap:6px}
+ .wish-title button,.wish-buttons button,.goal-ribbon button{padding:7px 10px;font-size:13px}
+ .goal-ribbon{padding:12px;gap:10px}.goal-ribbon .wish-icon{width:54px;height:54px}.goal-ribbon b{font-size:17px}.goal-ribbon button{margin-left:auto}.wish-card{gap:7px;padding:13px}
+ .w-main h3{font-size:16px}.wish-icon{width:48px;height:48px}
+ .wish-prices{grid-template-columns:repeat(4,1fr)}
+ .reward-admin-row>div:first-child{flex-basis:150px}.reward-admin-actions{max-width:100%}
+ .dialog>div:has(#rewardCost){padding:13px}.dialog>div:has(#rewardCost) .field{margin:5px 0}
+ .dialog>div:has(#rewardCost) h2{margin:0;font-size:20px}
+}
+@media(max-width:560px){.reward-vault-foot{flex-wrap:wrap;gap:6px}.reward-vault-foot span{order:3;width:100%;text-align:center}.reward-vault-foot button{flex:auto}}
+#note-list .reward-admin-row>span{max-width:48%}
 </style></head>
 <body>
 <header class="topbar"><div class="top-inner">
@@ -1515,27 +1561,27 @@ function exchangeReward(token){
  const n=Number($('#gemAmount')?.value),d=rewardDialog;
  if(!Number.isSafeInteger(n)||n<1||n>Math.floor(state.points/STAR_RATE)){toast('请输入有效的兑换数量');return}
  if(!d||!takeRewardDialog('exchange','diamonds',token))return;
- if(rewardCommit(()=>walletChange('exchange:'+token,'exchange','星星兑换 '+n+' 颗钻石',-n*STAR_RATE,n))){closeDialog();render();toast('兑换成功，获得 '+n+' 钻石！')}
+ if(rewardCommit(()=>walletChange('exchange:'+token,'exchange','星星兑换 '+n+' 颗钻石',-n*STAR_RATE,n))){closeDialog();render();if(d.fromWish)showWishes();toast('兑换成功，获得 '+n+' 钻石！')}
 }
 function addRedemption(rewardIdValue,name,cost,kind,status,id=rewardId()){
  state.redemptions.push({id,rewardId:rewardIdValue,name,cost,kind,status,at:new Date().toISOString()});return true
 }
 function pendingRequest(id){return state.redemptions.some(x=>x.kind==='real'&&x.status==='pending'&&x.rewardId===id)}
 function askRealReward(id){
- const r=state.rewardList.find(x=>x.id===id&&!x.archived);if(!r||pendingRequest(id)||state.gems<r.cost)return;
+ const r=state.rewardList.find(x=>x.id===id&&!x.archived);if(!r||holdReason(r)||state.gems<r.cost)return;
  const t=prepRewardDialog('real',id,r.cost);
- showDialog('<h2>申请兑换小奖励</h2><p>'+esc(r.name)+' · '+r.cost+' 钻石</p><p class="muted">提交后暂扣钻石，等老师确认领取；若老师取消申请，钻石会原数退回。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="real-confirm" data-id="'+esc(id)+'" data-token="'+t+'">提交申请</button></div>')
+ showDialog('<h2>申请兑换小奖励</h2><p>'+esc(r.name)+' · '+r.cost+' 钻石</p><p>'+esc(wishHint(r))+'</p><p>'+wishLimits[r.limit||'any']+' · 提交后剩 '+(state.gems-r.cost)+' 钻石</p><p class="muted">提交后暂扣 '+r.cost+' 钻石，请在这台设备上给老师看。老师取消后会原数退回。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="real-confirm" data-id="'+esc(id)+'" data-token="'+t+'">提交申请</button></div>')
 }
 function requestRealReward(id,token){
- const d=takeRewardDialog('real',id,token),r=state.rewardList.find(x=>x.id===id&&!x.archived);if(!d||!r||r.cost!==d.cost||pendingRequest(id))return;
- if(rewardCommit(()=>walletChange('request:'+token,'request','申请 '+r.name,0,-r.cost)&&addRedemption(r.id,r.name,r.cost,'real','pending',token))){closeDialog();render();toast('已提交，等待老师确认领取')}
+ const d=takeRewardDialog('real',id,token),r=state.rewardList.find(x=>x.id===id&&!x.archived);if(!d||!r||r.cost!==d.cost||holdReason(r))return;
+ if(rewardCommit(()=>walletChange('request:'+token,'request','申请 '+r.name,0,-r.cost)&&addRedemption(r.id,r.name,r.cost,'real','pending',token))){closeDialog();render();showWishes();toast('已提交，下次上课请给老师看')}
 }
 function settleRealReward(id,approve){
  if(!teacherAccess())return;
  const r=state.redemptions.find(x=>x.id===id&&x.kind==='real'&&x.status==='pending');if(!r)return;
  if(rewardCommit(()=>{
  if(!approve&&!walletChange('refund:'+r.id,'refund','退回 '+r.name,0,r.cost))return false;
- r.status=approve?'claimed':'rejected';r.settledAt=new Date().toISOString();return true
+ if(approve&&state.wishGoal===r.rewardId)state.wishGoal='';r.status=approve?'claimed':'rejected';r.settledAt=new Date().toISOString();return true
  })){closeDialog();render();toast(approve?'已确认领取':'已取消，钻石已退回')}
 }
 function teacherStore(){try{return JSON.parse(localStorage.getItem(KEY+':teacher-v2')||'null')}catch(_){return null}}
@@ -1568,23 +1614,142 @@ async function unlockRewardTeacher(){
 function rewardManager(){
  if(teacherUntil<=Date.now()){screen='treasure';render();openTeacherGate();return}
  const pending=state.redemptions.filter(x=>x.kind==='real'&&x.status==='pending');
- A.innerHTML='<div class="section-title"><button class="back" data-action="teacher-lock">‹ 宝箱</button><h2>老师奖励管理</h2></div><div class="panel"><div class="flexline"><h3>待领取审核 '+pending.length+'</h3><span class="tiny">确认实际发放后再标记领取</span></div>'+ (pending.length?pending.map(x=>'<div class="reward-admin-row"><div><strong>'+esc(x.name)+'</strong><p class="tiny">'+x.cost+' 钻石 · '+rewardTime(x.at)+'</p></div><div class="reward-admin-actions"><button class="secondary" data-action="real-settle" data-id="'+esc(x.id)+'" data-value="reject">取消并退回</button><button class="primary" data-action="real-settle" data-id="'+esc(x.id)+'" data-value="claim">确认已领取</button></div></div>').join(''):'<p class="tiny spaced">目前没有待领取申请。</p>')+'</div><div class="heading"><h2>小奖励菜单</h2><button class="primary" data-action="reward-edit">+ 添加奖励</button></div><div class="panel">'+state.rewardList.map(r=>'<div class="reward-admin-row"><div><strong>'+esc(r.name)+'</strong><p class="tiny">'+r.cost+' 钻石'+(r.archived?' · 已下架':'')+'</p></div><div class="reward-admin-actions"><button class="secondary" data-action="reward-edit" data-id="'+esc(r.id)+'">编辑</button><button class="plain" data-action="reward-archive" data-id="'+esc(r.id)+'">'+(r.archived?'重新上架':'下架')+'</button></div></div>').join('')+'</div><p class="tiny spaced">调整价格不影响已提交的领取申请。新增普通小奖励可从 8 钻石起设置，具体由老师决定。</p>'+redemptionPanel(true)
+ A.innerHTML='<div class="section-title"><button class="back" data-action="teacher-lock">‹ 宝箱</button><h2>老师奖励管理</h2></div><div class="panel"><div class="flexline"><h3>待领取审核 '+pending.length+'</h3><span class="tiny">确认实际发放后再标记领取</span></div>'+ (pending.length?pending.map(x=>'<div class="reward-admin-row"><div><strong>'+esc(x.name)+'</strong><p class="tiny">'+x.cost+' 钻石 · '+rewardTime(x.at)+'</p></div><div class="reward-admin-actions"><button class="secondary" data-action="real-settle" data-id="'+esc(x.id)+'" data-value="reject">取消并退回</button><button class="primary" data-action="real-settle" data-id="'+esc(x.id)+'" data-value="claim">确认已领取</button></div></div>').join(''):'<p class="tiny spaced">目前没有待领取申请。</p>')+'</div>'+wishAdmin()+'<div class="heading"><h2>小奖励菜单</h2><button class="primary" data-action="reward-edit">+ 添加奖励</button></div><div class="panel">'+state.rewardList.map(r=>'<div class="reward-admin-row"><div><strong>'+esc(r.name)+'</strong><p class="tiny">'+r.cost+' 钻石 · '+wishLimits[r.limit||'any']+(r.archived?' · 已下架':'')+'</p></div><div class="reward-admin-actions"><button class="secondary" data-action="reward-edit" data-id="'+esc(r.id)+'">编辑</button><button class="plain" data-action="reward-archive" data-id="'+esc(r.id)+'">'+(r.archived?'重新上架':'下架')+'</button></div></div>').join('')+'</div><p class="tiny spaced">调整价格不影响已提交的申请。建议小游戏 1～2 钻、互动活动 3～6 钻、特别心愿 7 钻以上。</p>'+redemptionPanel(true)
 }
-function editReward(id){
- if(!teacherAccess())return;
- const r=state.rewardList.find(x=>x.id===id);
- showDialog('<h2>'+ (r?'编辑':'添加')+'小奖励</h2><div class="field spaced"><label for="rewardName">奖励名称</label><input id="rewardName" maxlength="40" value="'+esc(r?.name||'')+'" placeholder="例如：选择一次亲子活动"></div><div class="field spaced"><label for="rewardCost">所需钻石</label><input id="rewardCost" type="number" min="1" max="100" value="'+(r?.cost||8)+'"></div><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="reward-save" data-id="'+esc(r?.id||'')+'">保存奖励</button></div>')
+// Menu definitions are separate from wallet events. Editing a price never changes an existing application.
+const wishIdeas=[
+ ['闯关点单券',1,'在两种复习游戏中，选一个作为下次开场。','day',12],
+ ['你画我猜',2,'和老师轮流画、轮流猜，玩 3 分钟。','week',9],
+ ['今天我当小老师',3,'出 3 道题考老师，听老师讲思路，再由你来判分。','week',7],
+ ['给小猫编新身份',4,'选一个新职业，和老师一起设计小猫的名字、服装和口头禅。','week',15],
+ ['双人手绘时间',6,'课后和老师用纸笔合画一只想象中的小动物，画 10 分钟。','week',13],
+ ['小猫冒险故事会',10,'一起用 15 分钟编一篇小猫冒险故事，由你决定故事的结局。','week',14],
+ ['挑一张贴纸',3,'从老师准备的贴纸里挑一张。','week',9],
+ ['手作书签',5,'选喜欢的颜色和图案，一起做一枚书签。','week',0],
+ ['神秘文具袋',12,'从老师事先准备的小文具中抽一件。','once',10],
+ ['绘本心愿券',20,'先和大人商量好预算，再选一本喜欢的绘本。','once',7],
+ ['英语配音小剧场',4,'挑一个学过的对话，和老师各演一个角色。','week',4],
+ ['十分钟桌游',6,'课后一起玩十分钟，游戏由你从现有桌游中选。','week',3],
+ ['折纸小工坊',5,'选小猫、兔子或小船，和老师一起折一个。','week',12],
+ ['周末亲子活动',15,'和家长约定一次散步、骑车或逛公园的时间。','once',5]
+];
+const wishLimits={any:'不限次数',day:'每天一次',week:'每周一次',once:'仅限一次'};
+function ideaItem(i){
+ const [name,cost,detail,limit,art]=wishIdeas[i];return {id:'wish-menu-'+i,name,cost,detail,limit,art}
 }
-function saveEditedReward(id){
+function untouchedMenu(list){
+ return list.length===2&&list.every((x,i)=>x.id==='r'+(i+1)&&x.name===['自选一个小奖励','兑换一次特别活动'][i]&&x.cost===[3,8][i]&&!x.archived&&!x.detail&&!x.limit)
+}
+function initWishMenu(v){
+ if(v.wishMenuVersion===1)return false;
+ if(untouchedMenu(v.rewardList))v.rewardList.push(...Array.from({length:6},(_,i)=>ideaItem(i)));
+ v.wishMenuVersion=1;v.wishNotes=[];return true
+}
+function blankWishMenu(){
+ const first=state.rewardList.slice(0,2);
+ return !(state.wishNotes?.length||state.wishGoal||state.menuEdited)&&untouchedMenu(first)&&
+ (state.rewardList.length===2||JSON.stringify(state.rewardList.slice(2))===JSON.stringify(Array.from({length:6},(_,i)=>ideaItem(i))))
+}
+function validWishData(v){
+ if(v.wishMenuVersion!=null&&v.wishMenuVersion!==1)return false;
+ if(v.wishGoal!=null&&typeof v.wishGoal!=='string')return false;
+ if(v.rewardList.some(r=>r.limit!=null&&!Object.hasOwn(wishLimits,r.limit)||r.detail!=null&&(typeof r.detail!=='string'||r.detail.length>100)))return false;
+ if(v.wishNotes==null)return !v.wishMenuVersion;
+ return Array.isArray(v.wishNotes)&&v.wishNotes.every(x=>isRecord(x)&&typeof x.id==='string'&&typeof x.name==='string'&&x.name.trim()&&x.name.length<=40&&typeof x.at==='string'&&['waiting','listed','declined'].includes(x.status)&&(!x.reply||typeof x.reply==='string'&&x.reply.length<=80))&&new Set(v.wishNotes.map(x=>x.id)).size===v.wishNotes.length
+}
+const wishes=()=>state.wishNotes||[];
+const waitingWishes=()=>wishes().filter(x=>x.status==='waiting');
+function wishPeriod(at,weekly){
+ const t=new Date(at).getTime();if(!Number.isFinite(t))return null;
+ const day=Math.floor((t+28800000)/86400000);return weekly?Math.floor((day+3)/7):day
+}
+function holdReason(r){
+ if(pendingRequest(r.id))return '待老师确认';
+ if(!r.limit||r.limit==='any')return '';
+ const week=r.limit==='week';
+ if(!state.redemptions.some(x=>x.rewardId===r.id&&x.kind==='real'&&x.status==='claimed'&&(r.limit==='once'||wishPeriod(x.settledAt||x.at,week)===wishPeriod(Date.now(),week))))return '';
+ return r.limit==='once'?'已领取':week?'本周已领取':'今天已领取'
+}
+function wishHint(r){
+ return r.detail||((r.id==='r1'&&r.name==='自选一个小奖励')?'先和老师商量好具体内容，再申请。':(r.id==='r2'&&r.name==='兑换一次特别活动')?'和老师约定活动内容和时间。':'和老师商量好领取时间。')
+}
+const wishArt=r=>spriteAtlas(Number.isInteger(r.art)&&r.art>=0&&r.art<16?r.art:6,'new-pet wish-icon');
+const availableStars=()=>state.points+state.gems*STAR_RATE;
+const leftToEarn=r=>Math.max(0,r.cost*STAR_RATE-availableStars());
+function goalLine(r){
+ const need=leftToEarn(r),short=r.cost-state.gems;
+ if(holdReason(r))return holdReason(r);
+ if(short<=0)return '钻石够啦，可以申请了';
+ if(!need)return '星星够啦，再换 '+short+' 钻就能申请';
+ return '还差 '+need+' 颗星，约 '+Math.ceil(need/2)+' 道新题首答正确'
+}
+function setWishGoal(id){
+ const r=state.rewardList.find(x=>x.id===id&&!x.archived);if(!r||holdReason(r)&&state.wishGoal!==id)return;
+ if(rewardCommit(()=>{state.wishGoal=state.wishGoal===id?'':id;return true})){render();showWishes();toast(state.wishGoal?'已选为攒钻目标，钻石不会被冻结。':'已取消目标')}
+}
+function askForWish(){
+ if(waitingWishes().length>=3)return toast('已经写了 3 个心愿，先请老师看一看吧。');
+ showDialog('<h2>写下我的心愿</h2><p>想和老师一起做什么？也可以写想要的小礼物。</p><div class="field spaced"><label for="myWish">我的心愿</label><input id="myWish" maxlength="40" placeholder="例如，和老师一起折一只小狐狸"></div><p class="tiny">许愿不扣钻石。老师会在这台设备上查看，商量好后再定价上架。请不要填写电话和地址。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="wish-send">放进心愿盒</button></div>')
+}
+function sendWish(){
+ const name=$('#myWish')?.value.trim();if(!name||name.length>40)return toast('请写下 1～40 个字的心愿。');
+ if(waitingWishes().length>=3)return toast('请先等老师看看之前的心愿。');
+ if(waitingWishes().some(w=>w.name===name)||state.rewardList.some(r=>!r.archived&&r.name===name))return toast('这个心愿已经在心愿盒或奖励菜单里了。');
+ if(rewardCommit(()=>{state.wishNotes.push({id:rewardId(),name,status:'waiting',at:new Date().toISOString()});return true})){closeDialog();render();$('#note-list').open=true;$('#note-list').scrollIntoView({block:'center'});toast('心愿已保存，下次上课给老师看吧。')}
+}
+function wishInbox(){
+ let list=wishes().slice().reverse();if(!list.length)return '';
+ return '<details id="note-list" class="panel reward-ledger"><summary>我的许愿单 <span>'+waitingWishes().length+' 条等老师看</span></summary>'+list.map(x=>{
+ const item=state.rewardList.find(r=>r.id===x.itemId);
+ const stat=x.status==='waiting'?'等老师看':x.status==='declined'?'暂未上架':!item||item.archived?'已下架':esc(item.name)+' · '+item.cost+' 钻';
+ return '<div class="reward-admin-row"><div><strong>'+esc(x.name)+'</strong><p class="tiny">'+rewardTime(x.at)+(x.reply?' · 老师回复「'+esc(x.reply)+'」':'')+'</p></div><span>'+stat+'</span></div>'}).join('')+'</details>'
+}
+function declineWish(id,save=false){
  if(!teacherAccess())return;
- const n=$('#rewardName')?.value.trim(),cost=Number($('#rewardCost')?.value);
- if(!n||n.length>40||!Number.isSafeInteger(cost)||cost<1||cost>100){toast('请输入名称和 1–100 的整数钻石');return}
+ const w=waitingWishes().find(x=>x.id===id);if(!w)return;
+ if(!save)return showDialog('<h2>回复梦梦</h2><p>'+esc(w.name)+'</p><div class="field"><label for="wishReply">暂时不安排的原因或替代建议</label><input id="wishReply" maxlength="80" placeholder="可以和梦梦商量另一个小心愿"></div><div class="quiz-actions"><button class="plain" data-action="close">返回</button><button class="primary" data-action="wish-decline-save" data-id="'+esc(id)+'">暂不上架</button></div>');
+ const reply=$('#wishReply')?.value.trim()||'';
+ if(rewardCommit(()=>{w.reply=reply;w.status='declined';return true})){closeDialog();render()}
+}
+function wishAdmin(){
+ return '<div class="panel wish-admin"><div class="flexline"><h3>梦梦的心愿 · '+waitingWishes().length+'</h3><span class="tiny">许愿不扣钻，定价后由她申请</span></div>'+ (waitingWishes().map(x=>'<div class="reward-admin-row"><div><strong>'+esc(x.name)+'</strong><p class="tiny">'+rewardTime(x.at)+'</p></div><div class="reward-admin-actions"><button class="plain" data-action="wish-decline" data-id="'+esc(x.id)+'">暂不安排</button><button class="secondary" data-action="wish-accept" data-id="'+esc(x.id)+'">定价上架</button></div></div>').join('')||'<p class="tiny">还没有待处理的心愿。</p>')+'</div>'+
+ '<details class="panel wish-library"><summary>奖励备选库 · '+wishIdeas.length+' 个点子</summary><p>选择后可修改名称、价格和频次，保存才会上架。实物和亲子活动请先与家长商量。</p><div class="idea-list">'+wishIdeas.map(([name,cost],i)=>{
+ const same=state.rewardList.find(r=>r.name===name);
+ return '<button data-action="wish-template" data-i="'+i+'" '+(same?'disabled':'')+'>'+wishArt(ideaItem(i))+'<span>'+name+'<small>'+(same?same.archived?'已下架，可在下方恢复':'已在菜单':cost+' 钻 · 选用')+'</small></span></button>'
+ }).join('')+'</div></details>'
+}
+function editReward(id,idea=-1,note=''){
+ if(!teacherAccess())return;
+ const old=state.rewardList.find(x=>x.id===id),w=waitingWishes().find(x=>x.id===note);
+ if(note&&!w||id&&!old)return;
+ const r=old||(wishIdeas[idea]?ideaItem(idea):{name:w?.name||'',cost:3,limit:w?'once':'week'});
+ const options=Object.entries(wishLimits).map(([k,n])=>'<option value="'+k+'" '+((r.limit||'any')===k?'selected':'')+'>'+n+'</option>').join('');
+ showDialog('<h2>'+(old?'编辑奖励':w?'给心愿定价':'添加小奖励')+'</h2><div class="field"><label for="rewardName">奖励名称</label><input id="rewardName" maxlength="40" value="'+esc(r.name)+'" placeholder="例如，手作书签"></div><div class="field"><label for="rewardDetail">怎样领取或使用</label><input id="rewardDetail" maxlength="100" value="'+esc(r.detail||'')+'" placeholder="写明时长、数量或约定，选填"></div><div class="field"><label for="rewardCost">所需钻石 · 1～100</label><input id="rewardCost" type="number" inputmode="numeric" min="1" max="100" value="'+r.cost+'"><div class="wish-prices">'+[1,2,3,5,8,10,15,20].map(n=>'<button data-action="wish-price" data-i="'+n+'">'+n+'</button>').join('')+'</div><p class="tiny" id="worth"></p></div><div class="field"><label for="rewardLimit">领取频次</label><select id="rewardLimit">'+options+'</select></div><p class="tiny">按实际领取日计算，每周一重新开始。取消申请不占次数。</p><div class="quiz-actions"><button class="plain" data-action="close">取消</button><button class="primary" data-action="reward-save" data-note="'+esc(note)+'" data-i="'+idea+'" data-id="'+esc(old?.id||'')+'">'+(old?'保存修改':'保存并上架')+'</button></div>');
+ $('#rewardCost').oninput=pricePreview;pricePreview()
+}
+function pricePreview(){
+ const n=Number($('#rewardCost').value);
+ $('#worth').textContent=n>=1&&n<=100&&Number.isInteger(n)?n+' 钻相当于 '+(n*STAR_RATE)+' 颗星，约 '+Math.ceil(n*STAR_RATE/2)+' 道新题首答正确，不计其他奖励。':'请输入 1～100 的整数'
+}
+function saveEditedReward(id,el){
+ if(!teacherAccess())return;
+ const n=$('#rewardName')?.value.trim(),cost=Number($('#rewardCost')?.value),detail=$('#rewardDetail')?.value.trim()||'',limit=$('#rewardLimit')?.value;
+ const note=el.dataset.note,w=waitingWishes().find(x=>x.id===note),idea=+el.dataset.i;
+ if(!n||n.length>40||detail.length>100||!Number.isSafeInteger(cost)||cost<1||cost>100||!Object.hasOwn(wishLimits,limit)){toast('请输入名称和 1～100 的整数钻石');return}
+ if(note&&!w||id&&!state.rewardList.some(r=>r.id===id))return;
  if(state.rewardList.some(x=>x.id!==id&&!x.archived&&x.name===n)){toast('同名奖励已经存在');return}
- if(rewardCommit(()=>{let r=state.rewardList.find(x=>x.id===id);if(r){r.name=n;r.cost=cost}else state.rewardList.push({id:'r-'+rewardId(),name:n,cost});return true})){closeDialog();render();toast('已保存')}
+ if(rewardCommit(()=>{
+ let r=state.rewardList.find(x=>x.id===id);
+ if(!r){r={id:'r-'+rewardId(),art:wishIdeas[idea]?.[4]??6};state.rewardList.push(r)}
+ Object.assign(r,{name:n,cost,detail,limit});state.menuEdited=true;
+ if(w){w.status='listed';w.itemId=r.id}
+ return true
+ })){closeDialog();render();toast('已保存')}
 }
 function archiveReward(id){
  if(!teacherAccess())return;let r=state.rewardList.find(x=>x.id===id);if(!r)return;
- if(rewardCommit(()=>{r.archived=!r.archived;return true})){render();toast(r.archived?'已下架':'已重新上架')}
+ if(r.archived&&state.rewardList.some(x=>x.id!==id&&!x.archived&&x.name===r.name))return toast('同名奖励已上架，请先修改名称。');
+ if(rewardCommit(()=>{r.archived=!r.archived;state.menuEdited=true;if(r.archived&&state.wishGoal===id)state.wishGoal='';return true})){render();toast(r.archived?'已下架':'已重新上架')}
 }
 function askSettle(id,approve){
  if(!teacherAccess())return;
@@ -1603,11 +1768,41 @@ function rewardLedger(){
 function rewardTop(){
  let d=todayStudy(),collected=LEGACY_BADGES.badges.filter(b=>legacyOwned(b.id)).length+SPACE_BADGES.filter(spaceOwned).length,pending=state.redemptions.filter(x=>x.kind==='real'&&x.status==='pending').length;
  const tasks=[['数学新题',d.math.length,10,3,'math'],['英语新题',d.english.length,10,3,'english'],['错题修复',d.corrections.length,3,2,'fix']];
- return '<section class="reward-vault"><div class="reward-vault-head"><div class="art-heading">'+islandArt(7,'art-title')+'<h2>我的百宝阁</h2></div><button class="secondary" data-action="sign" '+(signedToday()||!eligibleSign()?'disabled':'')+'>'+ (signedToday()?'今日已签到':eligibleSign()?'领取签到星星 +2':'新题答对后签到')+'</button></div><div class="reward-balance-grid"><div class="reward-balance stars">'+islandArt(9,'art-inline')+'<strong>'+state.points+'</strong><span>可用星星</span></div><div class="reward-balance gems">'+islandArt(10,'art-inline')+'<strong>'+state.gems+'</strong><span>可用钻石</span></div><div class="reward-balance collection">'+islandArt(7,'art-inline')+'<strong>'+collected+' / 43</strong><span>徽章收藏</span></div></div><div class="reward-vault-foot"><span>累计获得 '+state.earned+' 星星'+(pending?' · '+pending+' 项待领取':'')+'</span><button class="primary" data-action="gem-exchange" '+(state.points<STAR_RATE?'disabled':'')+'>20 星星换 1 钻石</button></div></section><div class="heading"><h2>今日学习挑战</h2><p>完成自动领取，每日各限一次</p></div><section class="reward-task-grid">'+tasks.map(([name,n,goal,stars,type])=>'<article class="reward-task '+type+'"><div class="reward-task-head"><strong>'+name+'</strong><span class="reward-task-prize">'+(n>=goal?'已达成':'+'+stars+' 星星')+'</span></div><div class="reward-task-value">'+Math.min(n,goal)+' <span>/ '+goal+' 题</span></div><div class="reward-mini-track"><i style="width:'+Math.min(n/goal*100,100)+'%"></i></div></article>').join('')+'</section><details class="reward-rules"><summary>怎样获得奖励？</summary><div><p>新题一次答对 +2 星星；错题或跳过后首次订正 +1；已经答对的题反复练习不再得星。错题不倒扣星星，数学、英语连胜分别记录。</p><p>段位按答对过的不同题累计，重复作答、消费星星或钻石不会改变已获得的段位。徽章只能收藏一次。</p></div></details>'
+ return '<section class="reward-vault"><div class="reward-vault-head"><div class="art-heading">'+islandArt(7,'art-title')+'<h2>我的百宝阁</h2></div><button class="secondary" data-action="sign" '+(signedToday()||!eligibleSign()?'disabled':'')+'>'+ (signedToday()?'今日已签到':eligibleSign()?'领取签到星星 +2':'新题答对后签到')+'</button></div><div class="reward-balance-grid"><div class="reward-balance stars">'+islandArt(9,'art-inline')+'<strong>'+state.points+'</strong><span>可用星星</span></div><div class="reward-balance gems">'+islandArt(10,'art-inline')+'<strong>'+state.gems+'</strong><span>可用钻石</span></div><div class="reward-balance collection">'+islandArt(7,'art-inline')+'<strong>'+collected+' / 43</strong><span>徽章收藏</span></div></div><div class="reward-vault-foot"><button class="secondary" data-action="wish-jump">心愿小铺 ↓</button><span>累计获得 '+state.earned+' 星星'+(pending?' · '+pending+' 项待领取':'')+'</span><button class="primary" data-action="gem-exchange" '+(state.points<STAR_RATE?'disabled':'')+'>20 星星换 1 钻石</button></div></section><div class="heading"><h2>今日学习挑战</h2><p>完成自动领取，每日各限一次</p></div><section class="reward-task-grid">'+tasks.map(([name,n,goal,stars,type])=>'<article class="reward-task '+type+'"><div class="reward-task-head"><strong>'+name+'</strong><span class="reward-task-prize">'+(n>=goal?'已达成':'+'+stars+' 星星')+'</span></div><div class="reward-task-value">'+Math.min(n,goal)+' <span>/ '+goal+' 题</span></div><div class="reward-mini-track"><i style="width:'+Math.min(n/goal*100,100)+'%"></i></div></article>').join('')+'</section><details class="reward-rules"><summary>怎样获得奖励？</summary><div><p>新题一次答对得 2 颗星，错题或跳过后首次订正得 1 颗星。已经答对的题反复练习不再得星。错题不倒扣星星，数学、英语连胜分别记录。</p><p>比如今天数学 10 道新题全部首答正确，得 20 颗星，加挑战 3 颗、签到 2 颗，共 25 颗。可换 1 钻，还剩 5 颗星。目标按现有钻石和星星合计，花掉后会跟着变。</p><p>段位按答对过的不同题累计，重复作答、消费星星或钻石不会改变已获得的段位。徽章只能收藏一次。</p></div></details>'
+}
+function showWishes(){
+ const block=$('#wish-shop');if(block)block.scrollIntoView({block:'start'})
+}
+function wishAction(r){
+ const held=holdReason(r),short=r.cost-state.gems;
+ if(held)return '<button disabled>'+held+'</button>';
+ if(short>0&&leftToEarn(r)===0)return '<button data-action="wish-exchange" data-id="'+esc(r.id)+'">先换 '+short+' 钻</button>';
+ if(short>0)return '<small>还差 '+leftToEarn(r)+' 星</small>';
+ return '<button class="wish-claim" data-action="real-request" data-id="'+esc(r.id)+'">申请兑换</button>'
 }
 function realRewardShop(){
- const active=state.rewardList.filter(x=>!x.archived);
- return '<div class="heading"><h2>兑换小奖励</h2><button class="secondary" data-action="reward-manage">老师管理</button></div><p class="tiny reward-shop-intro">申请后暂扣钻石，老师确认实际领取；取消会原数退回。</p><div class="results">'+ (active.length?active.map(r=>'<article class="reward reward-shop-item"><div><h3>'+esc(r.name)+'</h3><p>'+islandArt(10,'art-inline')+' '+r.cost+' 钻石</p></div><button class="secondary" data-action="real-request" data-id="'+esc(r.id)+'" '+(pendingRequest(r.id)||state.gems<r.cost?'disabled':'')+'>'+ (pendingRequest(r.id)?'待领取':'申请兑换')+'</button></article>').join(''):'<div class="empty">老师暂未设置小奖励。</div>')+'</div>'+redemptionPanel()+rewardLedger()
+ const active=state.rewardList.filter(x=>!x.archived).sort((a,b)=>a.cost-b.cost);
+ const focus=active.find(x=>x.id===state.wishGoal),ready=active.filter(x=>!holdReason(x)&&!leftToEarn(x));
+ const next=focus||ready[0]||active.find(x=>!holdReason(x));
+ const balance=availableStars();
+ const head=next?'<div class="goal-ribbon">'+wishArt(next)+'<div><small>'+(focus?'我的攒钻目标':ready.length?'现在就能换':'先选一个小目标')+'</small><b>'+esc(next.name)+' · '+next.cost+' 钻</b><div class="wish-track"><i style="width:'+Math.min(100,balance*100/(next.cost*STAR_RATE))+'%"></i></div><span>'+goalLine(next)+'</span></div>'+(!holdReason(next)&&!leftToEarn(next)?wishAction(next):'')+'</div>':'';
+ const sections=[['随手可换',1,2],['攒一攒',3,6],['特别心愿',7,100]];
+ return '<section id="wish-shop"><div class="wish-title"><h2>心愿小铺</h2><div><button data-action="wish-write">＋ 我想许愿</button><button data-action="reward-manage">老师管理</button></div></div>'+
+ '<p class="tiny">有 '+state.gems+' 钻和 '+state.points+' 颗星 · '+STAR_RATE+' 星换 1 钻。许愿和申请保存在本浏览器，给老师看就好。</p>'+head+wishInbox()+
+ (active.length?sections.map(([title,lo,hi])=>{
+ const group=active.filter(x=>x.cost>=lo&&x.cost<=hi);if(!group.length)return '';
+ return '<div class="wish-tier"><h3>'+title+'</h3><span>'+(hi===100?'7 钻起':lo+'～'+hi+' 钻')+'</span></div><div class="wish-grid">'+group.map(r=>{
+ const chosen=r.id===state.wishGoal;
+ return '<article class="wish-card '+(chosen?'chosen':'')+'"><div class="w-main">'+wishArt(r)+'<div><h3>'+esc(r.name)+'</h3><b>'+islandArt(10)+' '+r.cost+' 钻石</b><small> · '+wishLimits[r.limit||'any']+'</small></div></div><p>'+esc(wishHint(r))+'</p><div class="wish-buttons"><button data-action="wish-goal" data-id="'+esc(r.id)+'" aria-pressed="'+chosen+'" '+(holdReason(r)&&!chosen?'disabled':'')+'>'+(chosen?'取消目标':'设为目标')+'</button>'+wishAction(r)+'</div></article>'
+ }).join('')+'</div>'
+ }).join(''):'<p>还没有上架的奖励，可以先写个小心愿。</p>')+
+ '<p class="tiny">设为目标不扣钻。申请后暂扣钻石，老师确认发放后才算领取。取消申请会退回原数钻石。</p>'+redemptionPanel()+rewardLedger()+'</section>'
+}
+function wishConvert(id){
+ const r=state.rewardList.find(x=>x.id===id&&!x.archived);
+ if(!r||holdReason(r)||leftToEarn(r)||state.gems>=r.cost)return;
+ askExchange();rewardDialog.fromWish=true;$('#gemAmount').value=r.cost-state.gems;
+ $('#gemAmount').insertAdjacentHTML('afterend','<p class="tiny">已填好「'+esc(r.name)+'」还差的钻石数。这里只换钻石，之后再申请领取。</p>')
 }
 function rewardFeedback(r){
  if(r.status!=='correct')return r.status==='wrong'||r.status==='skipped'?'<span class="reward-answer-note muted">'+(r.rewarded?'不扣星星 · 继续巩固':'不扣星星 · 首次订正 +1 星星')+'</span>':'';
@@ -1619,6 +1814,7 @@ function validRewardBackup(v){
  if(v.rewardList.some(x=>!isRecord(x)||typeof x.id!=='string'||typeof x.name!=='string'||!x.name.trim()||!goodInt(x.cost)||x.cost<1||x.cost>100)||new Set(v.rewardList.map(x=>x.id)).size!==v.rewardList.length)return false;
  if(Object.entries(v.log).some(([id,r])=>!isRecord(r)||!['correct','wrong','skipped','pending'].includes(r.status)||typeof r.at!=='string')||Object.values(v.errors).some(x=>!isRecord(x)))return false;
  if(v.redemptions.some(x=>!isRecord(x)||typeof x.name!=='string'||!goodInt(x.cost)||x.cost<1||typeof x.at!=='string'))return false;
+ if(!validWishData(v))return false;
  if(!v.rewardVersion)return true;
  if(v.rewardVersion!==REWARD_VERSION||typeof v.walletId!=='string'||!v.walletId||!goodInt(v.rev)||!isRecord(v.rewardBaseline)||!Array.isArray(v.rewardEvents)||!isRecord(v.studyDays)||!isRecord(v.subjectStreaks)||!goodInt(v.subjectStreaks.math)||!goodInt(v.subjectStreaks.english))return false;
  if(Object.values(v.studyDays).some(d=>!isRecord(d)||['math','english','corrections','review'].some(k=>!Array.isArray(d[k])||d[k].some(id=>typeof id!=='string')||new Set(d[k]).size!==d[k].length)))return false;
@@ -1631,7 +1827,7 @@ function validRewardBackup(v){
  return true
 }
 function canRestoreBackup(v){
- const blank=Object.keys(state.log).length===0&&Object.keys(state.awards).length===0&&state.points===0&&state.gems===0&&state.rewardEvents.length===0&&state.redemptions.length===0&&state.rewardList.length===2;
+ const blank=Object.keys(state.log).length===0&&Object.keys(state.awards).length===0&&state.points===0&&state.gems===0&&state.rewardEvents.length===0&&state.redemptions.length===0&&blankWishMenu();
  if(blank)return true;
  if(v.rewardVersion!==REWARD_VERSION||v.walletId!==state.walletId||JSON.stringify(v.rewardBaseline)!==JSON.stringify(state.rewardBaseline)||v.rewardEvents.length<state.rewardEvents.length)return false;
  if(!state.rewardEvents.every((e,i)=>JSON.stringify(e)===JSON.stringify(v.rewardEvents[i])))return false;
@@ -1652,7 +1848,7 @@ async function importRewardBackup(){
  if(!rewardCheck())return;
  if(!canRestoreBackup(v)){toast('备份较旧或来自不同进度，不能覆盖现有奖励。请导入较新的同一份记录，或在空白浏览器查看。');return}
  const before=state;
- state=migrateRewards({...defaultState(),...v});state.rev=rewardRevision;state.resume=null;state.directResume=state.directResume||{};session=null;
+ state=migrateRewards({...defaultState(),...v});initWishMenu(state);state.rev=rewardRevision;state.resume=null;state.directResume=state.directResume||{};session=null;
  migrateChecks();syncCatRanks();syncSpaceBadges();syncLegacyRewards();
  if(!persist()){state=before;updateStats();return}
  closeDialog();go('report');toast('学习记录和奖励已恢复')
@@ -1661,8 +1857,8 @@ async function importRewardBackup(){
 function rewardBoot(){
  rewardRevision=safeCount(state.rev);const changed=state.rewardVersion!==REWARD_VERSION;state=migrateRewards(state);
  if(!state.rewardEvents||!state.studyDays||!state.subjectStreaks){toast('奖励数据异常，请使用原备份恢复');return}
- const migrated=migrateChecks();const rank=syncCatRanks(),space=syncSpaceBadges(),legacy=syncLegacyRewards();
- if(migrated||changed||rank||space.length||legacy.length)persist();
+ const wishChanged=initWishMenu(state);const migrated=migrateChecks();const rank=syncCatRanks(),space=syncSpaceBadges(),legacy=syncLegacyRewards();
+ if(wishChanged||migrated||changed||rank||space.length||legacy.length)persist();
  window.addEventListener('storage',e=>{if(e.key===KEY&&readRewardRevision()!==rewardRevision){rewardConflict=true;rewardCheck()}})
 }
 </script>
@@ -1975,7 +2171,7 @@ function enterSubject(sub){
  const z=preferredStop(sub);
  if(z)openStop(sub,z.opts.stop);else openDirect(sub)
 }
-function startFromLink(){let t=location.hash.slice(1);if(t==='closet')return openCloset();
+function startFromLink(){let t=location.hash.slice(1);if(t==='wishes'){go('treasure');requestAnimationFrame(showWishes);return}if(t==='closet')return openCloset();
  const extraIdx=newTripIds.indexOf(t);
  if(extraIdx>=0){openCloset();previewFae(extraIdx);return}
  const n=['snow','magic','coral','strawberry','airship'].indexOf(t);
@@ -2076,7 +2272,7 @@ function spaceAlbum(){
 function confirmSpaceRedeem(id){askSpaceBadge(id)}
 function redeemSpaceBadge(id,token){buySpaceBadge(id,token)}
 
-function treasure(){A.innerHTML='<button class="wardrobe-link" data-action="wardrobe">'+trinket(1)+'<span><b>小猫衣橱</b><small>服饰 · 风景 · 玩伴 · 胸针 · 翅膀 · 环绕</small></span><strong>免费试穿 ›</strong></button>'+rewardTop()+rankOverview()+realRewardShop()+'<div class="heading"><h2>原版星星称号</h2><p>累计星星称号不会因消费而降低</p></div><div class="badges">'+ranks.map((r,i)=>'<div class="badge-card">'+art(r[0],i,state.earned<r[2],['round','shield','gem'][i%3])+'<strong>'+r[1]+'</strong><span class="tiny">'+r[2]+' 累计星</span></div>').join('')+'</div><div class="heading"><h2>原版徽章收藏册</h2><p>七个系列 · 43 枚可收藏徽章</p></div>'+legacyAlbum()+spaceAlbum()}
+function treasure(){A.innerHTML='<button class="wardrobe-link" data-action="wardrobe">'+trinket(1)+'<span><b>小猫衣橱</b><small>服饰 · 风景 · 玩伴 · 胸针 · 翅膀 · 环绕</small></span><strong>免费试穿 ›</strong></button>'+rewardTop()+realRewardShop()+rankOverview()+'<div class="heading"><h2>原版星星称号</h2><p>累计星星称号不会因消费而降低</p></div><div class="badges">'+ranks.map((r,i)=>'<div class="badge-card">'+art(r[0],i,state.earned<r[2],['round','shield','gem'][i%3])+'<strong>'+r[1]+'</strong><span class="tiny">'+r[2]+' 累计星</span></div>').join('')+'</div><div class="heading"><h2>原版徽章收藏册</h2><p>七个系列 · 43 枚可收藏徽章</p></div>'+legacyAlbum()+spaceAlbum()}
 function report(){let pending=Object.entries(state.log).filter(([id,r])=>r.status==='pending'&&stepMap[id]);let records=Object.entries(state.log).filter(([id])=>stepMap[id]);A.innerHTML='<div class="flexline page-heading"><div class="art-heading">'+islandArt(8,'art-title')+'<div><h2>学习报告</h2><p class="muted">按题去重，跳过记为首答未对。缺少首答记录的旧题不计入首答率。</p></div></div><button class="secondary" data-action="teacher">老师复核 '+pending.length+'</button></div><div class="summary-grid">'+['math','english'].map(rateBlock).join('')+'<div class="metric"><strong>'+state.bestStreak+'</strong><span>最佳连胜</span></div></div>'+
 ['math','english'].map(sub=>{let ss=stats(all(sub)),names=sub==='math'?M:E;return '<div class="panel spaced report-panel '+(sub==='english'?'eng':'')+'"><div class="flexline"><h3 class="art-heading">'+islandArt(sub==='math'?3:4,'art-title')+rankName(sub)+'</h3><span class="tiny">'+ss.correct+'正确 · '+ss.wrong+'待重做 · '+ss.pending+'待复核</span></div>'+bookReport(sub)+stopReport(sub)+names.map((n,i)=>{let s=stats(category(sub,i));return '<div style="margin-top:11px"><div class="flexline"><span>'+esc(n)+'</span><span class="tiny">'+s.correct+'/'+s.total+'掌握 · '+s.pending+'待复核</span></div>'+bar(pct(s.correct,s.total))+'</div>'}).join('')+'</div>'}).join('')+
 '<div class="panel spaced"><h3>导出或导入学习记录</h3><p class="tagline">进度仅保存在当前浏览器；换设备前导出 JSON，老师可导入进行复核；已有奖励只接收同一进度的较新备份。CSV 可在 Excel 中整理题目和学生作答。</p><div class="quiz-actions"><button class="secondary" data-action="export-all">导出答题 CSV</button><button class="secondary" data-action="export-json">导出记录 JSON</button><button class="plain" data-action="import">导入记录</button></div></div><div class="heading"><h2>最近作答</h2></div><div class="results">'+(records.length?records.sort((a,b)=>b[1].at.localeCompare(a[1].at)).slice(0,15).map(([id,r])=>'<div class="resultrow"><div><strong>'+esc(stepMap[id].q.id+' '+stepMap[id].s.prompt.slice(0,53))+'</strong><p>'+esc(r.answer)+'</p></div><span class="pill '+(r.status==='correct'?'ok':r.status==='pending'?'':'bad')+'">'+(r.status==='correct'?'正确':r.status==='pending'?'待阅':'错题')+'</span></div>').join(''):'<div class="empty">尚未开始作答。</div>')+'</div>'}
@@ -2144,7 +2340,17 @@ case'import-confirm':importRewardBackup();break;
 case'mark':mark(el.dataset.id,el.dataset.value);break;
 case'gem-exchange':askExchange();break;case'exchange-confirm':exchangeReward(el.dataset.token);break;
 case'reward-manage':case'add-reward':openTeacherGate();break;case'teacher-unlock':unlockRewardTeacher();break;case'teacher-lock':teacherUntil=0;go('treasure');break;
-case'reward-edit':editReward(el.dataset.id);break;case'reward-save':saveEditedReward(el.dataset.id);break;case'reward-archive':archiveReward(el.dataset.id);break;
+case'wish-goal':setWishGoal(el.dataset.id);break;
+case'wish-write':askForWish();break;
+case'wish-send':sendWish();break;
+case'wish-exchange':wishConvert(el.dataset.id);break;
+case'wish-price':if($('#rewardCost')){$('#rewardCost').value=el.dataset.i;pricePreview()}break;
+case'wish-accept':editReward('',-1,el.dataset.id);break;
+case'wish-decline':declineWish(el.dataset.id);break;
+case'wish-decline-save':declineWish(el.dataset.id,true);break;
+case'wish-template':editReward('',+el.dataset.i);break;
+case'wish-jump':showWishes();break;
+case'reward-edit':editReward(el.dataset.id);break;case'reward-save':saveEditedReward(el.dataset.id,el);break;case'reward-archive':archiveReward(el.dataset.id);break;
 case'legacy-buy':askLegacyBadge(el.dataset.id);break;case'legacy-buy-confirm':buyLegacyBadge(el.dataset.id,el.dataset.token);break;
 case'space-redeem':confirmSpaceRedeem(el.dataset.id);break;case'space-redeem-confirm':redeemSpaceBadge(el.dataset.id,el.dataset.token);break;
 case'real-request':case'redeem':askRealReward(el.dataset.id);break;case'real-confirm':requestRealReward(el.dataset.id,el.dataset.token);break;
