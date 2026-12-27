@@ -1538,7 +1538,58 @@ a.cloudwalk{display:flex;position:relative;align-items:center;grid-column:1/-1;w
 .answer-fx-toggle[aria-pressed="false"]:after{content:'';position:absolute;width:24px;height:2px;transform:rotate(-42deg);background:currentColor;border-radius:2px}
 .top-inner .brand{min-width:0}.top-inner .brandname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:520px){.answer-fx-toggle{width:35px;height:35px;flex-basis:35px;font-size:21px}.top-inner .brand .moon{flex-shrink:0}}
-</style></head>
+</style><style>
+/* The writing workshop shares the island's paper and ink palette. */
+.w34 .swBook{--swInk:#284e4a;--swBrown:#805342;--swLine:#e3d5bc;--swGreen:#24645c;color:var(--swInk);background:#fffaf0;border:1px solid var(--swLine);border-radius:22px;box-shadow:0 6px 24px #8b583a0a;padding:clamp(16px,3vw,32px);min-width:0}
+.w34 .swCover{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:linear-gradient(110deg,#ffefdc,#fffdf5 72%);border:1px solid #e5bc92;border-radius:20px;margin:14px 0 18px;padding:14px}
+.w34 .swCoverArt{width:75px;max-width:100%;display:grid;place-items:center}
+.w34 .swCoverArt img,.w34 .swArt img{width:100%;height:auto;max-height:90px;object-fit:contain}
+.w34 .swCover h2{margin:3px 0;color:#984933;font-size:23px}.w34 .swCover p{margin:3px 0;font-size:14px;color:#80604a}.w34 .swCover small{color:#aa6550;font-weight:700}
+.w34 .swNav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.w34 .swNav button:first-child{margin-right:auto}
+.w34 .swTitle{display:flex;gap:18px;justify-content:space-between;align-items:center;min-width:0;margin-bottom:14px}
+.w34 .swTitle small{font-size:13px;color:#97644e;letter-spacing:.02em}.w34 .swTitle h1{font-size:clamp(24px,3.4vw,36px);margin:5px 0;line-height:1.25;color:#25554c;overflow-wrap:anywhere}.w34 .swTitle h1[lang=en]{font-family:Georgia,"Times New Roman",serif}
+.w34 .swTitle p{font-size:15px;color:#7d604c;margin:6px 0}.w34 .swArt{width:76px;max-width:24%;flex:none;display:grid;place-items:center}
+.w34 .swCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.w34 .swTask{background:#fffdf7;color:#224d48;border:1px solid #e3c9aa;border-radius:15px;padding:16px;display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;text-align:left;min-width:0;gap:9px;line-height:1.45;min-height:195px}
+.w34 .swTask small{font-weight:500;font-size:12px;color:#8c654e;line-height:1.45}.w34 .swTask b{font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.25;overflow-wrap:anywhere}.w34 .swTask>span{font-size:15px}
+.w34 .swTask .swCardEnd{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:10px;border-top:1px solid #eee2ce;font-size:12px}.w34 .swCardEnd span{color:#805a46}.w34 .swCardEnd em{color:#a14e39;white-space:nowrap;font-style:normal;font-weight:700}
+.w34 .swTask:hover{border-color:#b47f60;box-shadow:0 3px 9px #79452712}
+.w34 .swLower{padding:16px 18px;margin:15px 0;background:#f3e9d5;border-radius:16px}.w34 .swLower h3,.w34 .swBook h3{font-size:20px;margin:8px 0}.w34 .swLower p{font-size:15px;margin:4px 0 10px}
+.w34 .swPrompt{padding:14px 18px;border:1px solid #ecd5b3;background:#fff2dd;border-radius:14px;margin:12px 0}.w34 .swPrompt b{color:#a24d37}.w34 .swPrompt p{font-size:17px;margin:5px 0 8px;line-height:1.65;color:#4a4c3c}
+.w34 .swChips,.w34 .swStats{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.w34 .swChips span,.w34 .swStats span{background:#fffcf5;color:#855740;border:1px solid #e4c7a5;padding:4px 9px;border-radius:8px;font-size:13px;font-weight:650}
+.w34 .swStats .swMet{background:#e4f0e7;border-color:#b0cfbb;color:#215e46}
+.w34 .swNotice{font-size:15px;color:#664a37;background:#f5e9d6;border-radius:10px;padding:12px 14px;margin:12px 0}
+.w34 .swPlan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.w34 .swNode{background:#fffdf8;padding:15px;border:1px solid #ded0b9;border-radius:15px;min-width:0}
+.w34 .swNodeTitle{display:flex;gap:10px;align-items:center;margin-bottom:7px}.w34 .swNodeTitle>span{display:grid;place-items:center;background:#e7eee4;color:#2b6352;border-radius:9px;width:35px;height:35px;font-weight:800;flex:none}.w34 .swNodeTitle b{font-size:18px;display:block}.w34 .swNodeTitle small{color:#986850}
+.w34 .swHelp{color:#6c594a;font-size:14px;margin:8px 0;display:block}
+.w34 .swNode input{font:inherit;font-size:16px;min-height:45px;padding:9px 12px;border:1px solid #ddc9a9;width:100%;border-radius:10px;background:#fffaf0;color:#26473c}
+.w34 .swDetails,.w34 .swSupport{margin-top:9px;border:1px solid #e4d4bb;border-radius:12px;background:#fffaf0;padding:0 12px;min-width:0}
+.w34 .swDetails summary,.w34 .swSupport summary{cursor:pointer;color:#255f52;line-height:1.45;font-size:15px;font-weight:700;padding:11px 0;min-height:43px;overflow-wrap:anywhere}
+.w34 .swDetails summary small{font-size:11px;margin-left:5px;color:#8f6a55}
+.w34 .swPattern{font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,2.3vw,20px);line-height:1.4;background:#e9f1e6;color:#215c4e;padding:9px 11px;border-radius:9px;margin:4px 0 9px}
+.w34 .swPhrases{font-size:14px;color:#785039;padding:8px 0;border-bottom:1px solid #e5d8bf;line-height:1.7}
+.w34 .swSamples p{font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,2.4vw,20px);line-height:1.5;margin:0;padding:10px 0;border-bottom:1px solid #eee3cc;overflow-wrap:anywhere;color:#254a43}
+.w34 .swSamples p:last-child{border:0}
+.w34 .swSupport{padding:0 14px;margin:13px 0}.w34 .swSupport[open]{padding-bottom:12px}
+.w34 .swMini{display:flex;align-items:baseline;gap:12px;border-top:1px solid #eadac0;padding:8px 0}.w34 .swMini b{font-size:14px;color:#885c43;min-width:5em}.w34 .swMini p{margin:0;line-height:1.5;font-size:15px;overflow-wrap:anywhere;min-width:0}
+.w34 .swLabel{display:block;margin-top:16px;margin-bottom:7px;font-weight:700}
+.w34 .swBook textarea{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.7;width:100%;min-height:230px;resize:vertical;border:1px solid #cdbb9f;border-radius:12px;padding:16px;background:#fffef9;color:#284b45;box-sizing:border-box}
+.w34 .swGiven{border-left:3px solid #c28f5e;background:#f7eddd;border-radius:0 10px 10px 0;padding:10px 13px;margin-top:13px}.w34 .swGiven small{color:#8d644c}.w34 .swGiven p{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.5;margin:4px 0}
+.w34 .swActions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;color:#80634c;font-size:13px}
+.w34 .swRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.w34 .swRow button{flex:1;min-width:110px}
+.w34 .swPaper{background:#fffef9;border:1px solid #e4d4ba;padding:18px;border-radius:13px;margin:12px 0;color:#244842}.w34 .swPaper h2{font:700 23px Georgia,serif;text-align:center;margin:3px 0 15px}.w34 .swPaper p[lang=en]{font:20px/1.7 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}.w34 .swPaper small{color:#946b50}
+.w34 .swChecks{display:grid;gap:7px;margin:10px 0}.w34 .swChecks label{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#f2eadc;font-size:15px;line-height:1.5}.w34 .swChecks input{flex:none;accent-color:#2b7865;width:18px;height:18px;margin:3px 0 0}
+.w34 .swAudit{background:#fff1da;border:1px solid #ecd0a1;border-radius:13px;padding:9px 14px;font-size:15px}.w34 .swAudit p{margin:7px 0;line-height:1.55}.w34 .swAudit mark{background:#ffe2c1;color:#8d402d;padding:2px 4px}
+.w34 .swChoices{display:grid;gap:9px;margin:12px 0}.w34 .swChoice{display:block;min-height:52px;background:#fffdf8;text-align:left;border:1px solid #ddd0b9;padding:12px 16px;font-size:18px;color:#234d45;border-radius:11px;white-space:normal;overflow-wrap:anywhere}
+.w34 .swChoice.correct,.w34 .swExplain.correct{background:#e3f1e6;border-color:#91b9a3;color:#285c44}.w34 .swChoice.wrong,.w34 .swExplain.wrong{background:#ffebdf;border-color:#dfa781;color:#953d2c}
+.w34 .swExplain{border:1px solid #ddd0b9;padding:12px;border-radius:11px;margin:12px 0;line-height:1.5}.w34 .swExplain p{margin:6px 0;font-size:16px}
+.w34 .swDrillEnd{text-align:center}.w34 .swDrillEnd .swArt{margin:auto}
+.w34 .swBook button:focus-visible,.w34 .swBook input:focus-visible,.w34 .swBook textarea:focus-visible,.w34 .swBook summary:focus-visible{outline:2px solid #a66d44;outline-offset:3px}
+@media(max-width:750px){.w34 .swCards{grid-template-columns:1fr}.w34 .swTask{min-height:0}.w34 .swPlan{grid-template-columns:1fr}.w34 .swCover{grid-template-columns:52px 1fr;gap:8px;padding:12px}.w34 .swCoverArt{width:52px}.w34 .swCover button{grid-column:1/-1}.w34 .swCover h2{font-size:20px}.w34 .swCover p{font-size:13px}.w34 .swTitle{gap:8px}.w34 .swArt{width:54px}.w34 .swBook{padding:13px}.w34 .swTitle small{font-size:12px}.w34 .swPrompt{padding:11px}.w34 .swPrompt p{font-size:15px}.w34 .swBook textarea{font-size:18px;min-height:210px;padding:12px}.w34 .swPaper{padding:12px}.w34 .swPaper p[lang=en]{font-size:18px}.w34 .swRow button{min-width:88px}.w34 .swNav{gap:4px}.w34 .swNav button{padding:8px 10px;min-height:39px}.w34 .swMini b{min-width:3.5em}.w34 .swSamples p{font-size:18px}.w34 .swStats span{font-size:12px}}
+
+</style>
+</head>
 <body>
 <header class="topbar"><div class="top-inner">
 <button class="brand" data-action="home"><span class="moon island-art" data-art="0" aria-hidden="true"></span><span class="brandname">梦梦的星光学习岛</span></button>
@@ -2337,7 +2388,7 @@ function enterSubject(sub){
  const z=preferredStop(sub);
  if(z)openStop(sub,z.opts.stop);else openDirect(sub)
 }
-function startFromLink(){let t=location.hash.slice(1);if(t==='friends-plan')return Week34.open();if(t==='math-pen'||t==='english-pen')return Pens.open(t.split('-')[0]);if(t==='wishes'){go('treasure');requestAnimationFrame(showWishes);return}if(t==='closet')return openCloset();
+function startFromLink(){let t=location.hash.slice(1);if(t==='friends-plan')return Week34.open();if(t==='write3'||t==='write4')return Week34.writing(+t.slice(-1));if(t==='math-pen'||t==='english-pen')return Pens.open(t.split('-')[0]);if(t==='wishes'){go('treasure');requestAnimationFrame(showWishes);return}if(t==='closet')return openCloset();
  const extraIdx=newTripIds.indexOf(t);
  if(extraIdx>=0){openCloset();previewFae(extraIdx);return}
  const n=['snow','magic','coral','strawberry','airship'].indexOf(t);
@@ -4662,17 +4713,17 @@ const steps=['单词消消乐','词组消消乐','介词与搭配','语法小医
 const info={3:['友谊花园','Happy together','把朋友间的误会说开','朋友的动作、感受与原因','写朋友的异同和一件小事'],4:['心愿树屋','A better me','为自己定一个小目标','分清平时的习惯和下一步计划','从喜欢的名人写到自己的计划']};
 const entry=(u=3)=>button('open'+u,medal(3)+'<span><b>本周英语 · U3 + U4</b><small>单词消消乐　词组　语法　阅读与表达</small></span><strong>进入 ›</strong>','wEntry');
 function report34(){
- return '<div class="w34 wReport"><h3>本周英语 · Unit 3 / 4</h3>'+[3,4].map(u=>{let l=allU(u),n=l.filter(i=>log(i)).length;return '<h4>'+info[u][1]+' · 首答正确 '+l.filter(i=>log(i)?.firstTry).length+' / '+n+' 次</h4><div class="wStats">'+[...cats,...workshops[u],'final'].map(k=>{let a=ids(u,k);return '<div>'+labels[k]+'<br><b>'+a.filter(ok).length+' / '+a.length+'</b> · 待练 '+a.filter(bad).length+'</div>'}).join('')+'</div><details class="wLesson"><summary>英文回答与易错点 · '+workshops[u].filter(k=>answerText(k).trim()).length+' / '+workshops[u].length+'</summary>'+workshops[u].map(markNotes).join('')+'</details>'+button('write'+u,'查看作品 · '+(state.studioDraft?.[u]?.trim()?'已有草稿':'尚未写作'),'wPlain')}).join('')+'<p>按本周练习独立统计，不改变原来的段位分母。写作由老师查看。</p>'+button('redo','复练错题 · '+wrong().length,'wSoft')+'</div>'}
+ return '<div class="w34 wReport"><h3>本周英语 · Unit 3 / 4</h3>'+[3,4].map(u=>{let l=allU(u),n=l.filter(i=>log(i)).length;return '<h4>'+info[u][1]+' · 首答正确 '+l.filter(i=>log(i)?.firstTry).length+' / '+n+' 次</h4><div class="wStats">'+[...cats,...workshops[u],'final'].map(k=>{let a=ids(u,k);return '<div>'+labels[k]+'<br><b>'+a.filter(ok).length+' / '+a.length+'</b> · 待练 '+a.filter(bad).length+'</div>'}).join('')+'</div><details class="wLesson"><summary>英文回答与易错点 · '+workshops[u].filter(k=>answerText(k).trim()).length+' / '+workshops[u].length+'</summary>'+workshops[u].map(markNotes).join('')+'</details>'+button('write'+u,'查看作品 · '+(Writing34.has(u)?Writing34.draftCount(u)+' / 3 篇草稿':'尚未写作'),'wPlain')}).join('')+'<p>按本周练习独立统计，不改变原来的段位分母。写作由老师查看。</p>'+button('redo','复练错题 · '+wrong().length,'wSoft')+'</div>'}
 const intro=(a,t)=>'<div class="wTrail">'+button(a,'‹ '+t,'wPlain')+button('redo','待订正 '+wrong().length,'wSoft')+'</div>';
 function hub(){
  let h=info[U],l=allU(U);
  return intro('home','学习岛')+'<div class="wHero">'+unitArt(pages['E'+U])+'<div><small>本周英语　/　UNIT '+U+'　·　课本 P'+pages['E'+U].page+'</small><h1>'+h[1]+'</h1><p>'+h[2]+'</p></div><div class="wCount"><b>'+l.filter(ok).length+' / '+l.length+'</b> 已答对'+meter(l)+'</div></div>'+
  '<div class="wTabs">'+[3,4].map(n=>button('open'+n,'Unit '+n+'　'+info[n][0],U===n?'wMain':'wSoft','aria-pressed="'+(U===n)+'"')).join('')+'</div>'+
  '<div class="wOptions">'+button('warm','U1–2 热身 · 6 题','wPlain')+button('mix','双单元挑战 · 12 题','wPlain')+button('book','翻课本复习 ›','wPlain')+'</div>'+
- focusGrid()+'<div class="wGrid">'+steps.map((t,i)=>{let a=ids(U,cats[i]),d=a.filter(ok).length,n=a.filter(bad).length,sub=[a.length+' 条词汇，分轮配对','把动作和意思配成对','放回句子里，找对小词',h[3],U===3?'A seat for May':'A small change',h[4]][i];
- return button('pick'+i,medal(i)+'<span><small>0'+(i+1)+'　'+(i===5?(state.studioDraft?.[U]?.trim()?'已保存草稿':'自由表达'):(d===a.length?'已完成':d+' / '+a.length)+(n?'　待订正 '+n:''))+'</small><b>'+t+'</b><span>'+sub+'</span>'+(i<5?meter(a):'')+'</span><strong>›</strong>','wLevel')}).join('')+'</div>'+
+ Writing34.cover()+focusGrid()+'<div class="wGrid">'+steps.map((t,i)=>{let a=ids(U,cats[i]),d=a.filter(ok).length,n=a.filter(bad).length,sub=[a.length+' 条词汇，分轮配对','把动作和意思配成对','放回句子里，找对小词',h[3],U===3?'A seat for May':'A small change','审题、逐句构思、独立写作'][i];
+ return button('pick'+i,medal(i)+'<span><small>0'+(i+1)+'　'+(i===5?(Writing34.has(U)?Writing34.draftCount(U)+' / 3 篇草稿':'三种考法'):(d===a.length?'已完成':d+' / '+a.length)+(n?'　待订正 '+n:''))+'</small><b>'+t+'</b><span>'+sub+'</span>'+(i<5?meter(a):'')+'</span><strong>›</strong>','wLevel')}).join('')+'</div>'+
  (state.studioRun?.queue?.every(x=>bank[x])&&state.studioRun.queue.length?button('resume','继续上一次 · '+esc(state.studioRun.label)+'　›','wMain wContinue'):'')+
- '<details class="wBox wTeach"><summary>老师备课 · 90 分钟怎么用</summary><p>12 月 28 日 · 五年级英语 · 90 分钟</p><p>0–8 分钟　用 U1–2 热身，抽问 can 和 should 后的形式。错题留到最后再说一遍。</p><p>8–38 分钟　U3 先做第 1 课，追问哪句有 may。再做第 4 课，遮住选项，让她说出两段中的 we 分别是谁。用最后 8 分钟写两句异同，检查 both 和三单。</p><p>38–68 分钟　U4 先做第 1 课，在时间线上区分决定再试和真正入选。再做第 3 课，把 We are going to have … 换成 There is going to be …，换成两场再试一次。第 4 课选做读图。</p><p>68–83 分钟　选一篇作文，先独立写，再做对应单元第 6 课的改错。让她自己指出草稿中一处值得修改的地方。</p><p>83–90 分钟　重练错题。合格标准是能指出原文证据、解释一个干扰项，再独立写出一句同类表达。</p><p>课后　完成另一单元第 4 课的英文回答，订正错题。下次先用新人物、新日期复述两句，再看是否需要回练。</p><p>第 1、2 课使用课本线索和摘句。第 7–9 课是补练，优先选第 8 课做独立阅读，词形薄弱再做第 7 课。单元卷练习依据《自主学习能力测评》《非常海淀》笔试题型另编。客观题计入本周记录，英文回答和作文由老师在本机查看。</p></details>'
+ '<details class="wBox wTeach"><summary>老师备课 · 90 分钟怎么用</summary><p>12 月 28 日 · 五年级英语 · 90 分钟</p><p>0–8 分钟　用 U1–2 热身，抽问 can 和 should 后的形式。错题留到最后再说一遍。</p><p>8–38 分钟　U3 先做第 1 课，追问哪句有 may。再做第 4 课，遮住选项，让她说出两段中的 we 分别是谁。用最后 8 分钟写两句异同，检查 both 和三单。</p><p>38–68 分钟　U4 先做第 1 课，在时间线上区分决定再试和真正入选。再做第 3 课，把 We are going to have … 换成 There is going to be …，换成两场再试一次。第 4 课选做读图。</p><p>68–83 分钟　去写作馆，选一篇单元卷任务。先审题和逐句构思，收起提示独立写，再用自查表和句子改错订正；另一篇留作课后练习。</p><p>83–90 分钟　重练错题。合格标准是能指出原文证据、解释一个干扰项，再独立写出一句同类表达。</p><p>课后　完成另一单元第 4 课的英文回答，订正错题。下次先用新人物、新日期复述两句，再看是否需要回练。</p><p>第 1、2 课使用课本线索和摘句。第 7–9 课是补练，优先选第 8 课做独立阅读，词形薄弱再做第 7 课。单元卷练习依据《自主学习能力测评》《非常海淀》笔试题型另编。客观题计入本周记录，英文回答和作文由老师在本机查看。</p></details>'
 }
 const counts=l=>l.filter(ok).length+' / '+l.length;
 function notePage(){
@@ -4704,11 +4755,209 @@ function markNotes(k){
  const q=lessons[k],a=ids(q.u,k);
  return '<div class="wWork">'+button('line'+k,q.name+' · '+(answerText(k).trim()?'查看回答':'待写'),'wPlain')+(a.some(bad)?'<small>易错点　'+a.filter(bad).map(id=>esc(bank[id].t)).join('、')+'</small>':'')+'</div>'
 }
-function composition(){
- let f=U===3,model=f?['My best friend is Alice. She is eleven years old.','We both like music. I like singing, but she likes playing the piano.','On Fridays, we practise together in the music room.','When I forget the words, she sings the first line with me.','I like her because she always helps me.']:['My favourite sportsperson is Quan Hongchan.','She is good at diving. I like her because she works hard.','I want to be a diver like her. First, I want to get better at swimming.','I am going to take a swimming lesson every Saturday.','After each lesson, I am going to write down one thing I can do better.'];
- let hints=f?['给朋友一个名字，也可以写年龄或性格。','各写一处相同点和不同点。','写清两人什么时候一起做什么。','写一次小困难和朋友的实际行动。','用一件事解释为什么喜欢这位朋友。']:['写明最喜欢的名人。','写特长和欣赏这个人的原因。','把话题从榜样转到自己的目标。','用具体时间和动作落实计划。','说说怎么知道自己有进步。'];
- return intro('map','本周英语')+'<div class="wBox"><small>UNIT '+U+'　/　独立写作 · 单元卷同类任务</small><h2>'+(f?'My best friend':'My favourite famous person')+'</h2><p>'+(f?'给班级友谊墙写一篇介绍。试着写到 50 词，既写你们的异同，也写一件只有你们俩才知道的小事。':'为心愿树写一篇至少 5 句的短文。从一位喜欢的名人说起，再写自己的目标和计划。')+'</p><div class="wPrompts">'+hints.map((t,i)=>'<span>'+(i+1)+'　'+t+'</span>').join('')+'</div><details class="wLesson"><summary>想不到怎么写？打开素材库</summary><p>'+(f?'兴趣　collect stamps / play chess / draw animals<br>互助　share … with … / help … with … / listen to each other<br>对比　We both …　I …, but she …<br>小事　When I …, my friend …':'人物　a writer / a scientist / a basketball player<br>特长　be good at writing / playing basketball<br>目标　I want to be … / get better at …<br>行动　practise … for ten minutes / twice a week / after school')+'</p></details><textarea id="wDraft" lang="en" autocomplete="off" aria-label="我的英语作文" placeholder="在这里写下你的句子…">'+esc(state.studioDraft?.[U]||'')+'</textarea><div class="wTrail"><small id="wSaved" role="status">'+wordTotal(state.studioDraft?.[U]||'')+' · 仅保存在本机</small>'+button('map','保存并返回','wMain')+'</div><h3>交给老师前，自己先读一遍</h3>'+(f?['同一个爱好用 We both like，只有她喜欢用 She likes','like 后写 her，作主语写 she','but 两边真的有对比，because 后有完整原因','用一件具体的事说明朋友的特点']:['说特长时 at 后接名词或动词的 ing 形式','写职业时检查 a 或 an','写计划时有 am / is / are，going to 后是原形','行动有时间或频率，可以回头检查']).map(t=>'<label class="wCheck"><input type="checkbox"> '+t+'</label>').join('')+'<details class="wLesson"><summary>写完再看 · 逐句拆解范文</summary>'+model.map((t,i)=>'<blockquote>'+t+'<small>'+hints[i]+'</small></blockquote>').join('')+'</details>'+button('learnfocus'+U+'5','回到作文改错关','wSoft')+'</div>'
-}
+const promptData=[
+ {id:'3a',u:3,title:'My best friend',cn:'介绍我的好朋友',src:'《自主学习能力测评》U3 · 原卷 P116',require:'使用化名，语句通顺、连贯，不少于 5 句话，写全思维导图的六项内容。',minS:5,minW:0,parts:[
+ ['Who?','朋友是谁？','用化名介绍人物','My best friend is ___.','a good friend of mine 我的一个好朋友','My best friend is Mia.','I have a good friend called Lily.','Ben is my best friend.'],
+ ['How old?','几岁？','说明年龄，也可补充性格','She/He is ___ years old.','kind 友善；helpful 乐于助人；funny 有趣','She is eleven years old.','He is ten years old and very funny.','We are both eleven years old.'],
+ ['What together?','一起做什么？','加入时间、地点或频率','We often ___ together ___.','after school 放学后；in the art room 在美术教室；at weekends 周末','We often read books together after school.','On Sundays, we ride our bikes in the park.','We make cards for our friends in the art room.'],
+ ['How similar?','有什么共同点？','both 放在实义动词前或 be 后','We both like ___.','be interested in 对……感兴趣；both 两者都；like doing 喜欢做','We both like drawing animals.','We are both good at maths.','Both of us love listening to music.'],
+ ['How different?','有什么不同？','用 but 写出真实对比','I like ___, but she/he likes ___.','quiet 安静的；active 活泼的；be good at 擅长','I like singing, but she likes dancing.','I am quiet, but he loves talking.','She is good at drawing, but I am good at sports.'],
+ ['Why?','为什么能成为好朋友？','用一件小事证明，再解释原因','When I ___, she/he ___. / We are good friends because ___.','help each other 互相帮助；share … with … 与……分享；listen to each other 倾听彼此','When I forget my pencil, she shares hers with me.','We are good friends because we listen to each other.','When I feel unhappy, he tells me funny stories.']
+ ],model:'My best friend is Mia. We are both eleven years old. We often make cards together after school. We both enjoy drawing, but I like drawing animals and she likes drawing flowers. When I cannot think of an idea, she gives me some tips. We are best friends because we help each other.',checks:['用化名，年龄交代清楚。','一起做的事、共同点、不同点全部写到了。','用了 because 解释友谊，还有一件具体的小事。','检查 she likes、we both like、help me。']},
+ {id:'3b',u:3,title:'My Best Friend',cn:'把朋友写得更生动',src:'《2026 秋试卷与专项训练》U3 · 写作题（题意整理）',require:'介绍朋友的姓名（练习使用化名）、外貌、性格、异同和体现友谊的一件事。不少于 50 词。',minS:0,minW:50,parts:[
+ ['Profile','基本信息','给化名、年龄或外貌','My best friend is ___. She/He has ___.','long hair 长头发；short hair 短头发；bright eyes 明亮的眼睛','My best friend is Lily. She has long black hair.','Ben is ten years old. He has short hair and big eyes.','I have a friend called Amy. She has a lovely smile.'],
+ ['Character','性格','给性格加一处小细节','She/He is ___ and often ___.','kind 友善；helpful 乐于助人；patient 有耐心','She is helpful and often helps me with maths.','He is funny and makes me laugh.','She is quiet, but she always listens to me.'],
+ ['Similar','相同点','先说共同爱好','We both enjoy ___.','playing badminton 打羽毛球；making things 做手工；reading comics 看漫画','We both enjoy reading comics.','We both love playing badminton.','We are both interested in music.'],
+ ['Different','不同点','用 but 对比能力或爱好','I am good at ___, but she/he is good at ___.','be good at + 名词/动名词','I am good at singing, but she is good at dancing.','I like making cards, but he likes making models.','She enjoys reading, but I enjoy playing sports.'],
+ ['A little story','友谊小事','用 When 引出困难和行动','When I ___, she/he ___.','have trouble with 遇到困难；ask for help 求助；share … with … 分享','When I have trouble with English, she helps me.','When I feel sad, he sits beside me and listens.','When I cannot open my lunch box, she helps me open it.'],
+ ['Ending','结尾','把感受和原因说完整','I like her/him because ___.','trust each other 信任彼此；learn from each other 互相学习','I like her because she always cares about me.','Our friendship is important because we trust each other.','We have different hobbies, but we always help each other.']
+ ],model:'My best friend is Lily. She has long black hair and a lovely smile. She is kind and helpful. We both love music, but I like singing and she likes dancing. We often practise together after school. When I cannot remember a song, she helps me with it. I like her because she always listens to me.',checks:['外貌和性格都写到了。','共同点、不同点和互助小事都写到了。','至少 50 个英文词。','看一看 has、likes、helps，和 because 后的主语、动词。']},
+ {id:'3c',u:3,title:'Nana and Sarah',cn:'根据提示续写友谊作文',src:'《非常海淀》U3 B 卷 · 写作提示整理与仿练',require:'以 Nana 的身份介绍 Sarah。用提示词 read books、sing、draw、learn from each other，写相同点、不同特长、一起做的事和友谊原则。用 and、but、because。续写不少于 50 词（给定部分不计）。',minS:0,minW:50,prefix:'My name is Nana. My best friend is Sarah.',parts:[
+ ['Same hobby','共同点','两人都喜欢读书','We both like ___.','read books 读书；share books 分享书籍','We both like reading books.','We both enjoy reading stories after class.','We often read the same books and talk about them.'],
+ ['Different skills','不同特长','把提示词组织成对比','I am good at ___, but Sarah is good at ___.','singing 唱歌；drawing 绘画；but 但是','I am good at singing, but Sarah is good at drawing.','Sarah can draw well, but I can sing well.','We have different skills. I sing and Sarah draws.'],
+ ['Together','一起做的事','选一个和前句一致的具体活动','We often ___ together ___.','make posters 做海报；share ideas 分享想法','We often make posters together in the art room.','After school, we read stories and share our ideas.','We often sing and draw together at weekends.'],
+ ['Learn from each other','互相学习','说明差异如何变成互助','She helps me ___, and I help her ___.','learn from each other 互相学习；teach someone to do 教某人做某事','She helps me draw, and I help her sing.','Sarah teaches me to draw animals, and I teach her songs.','We learn from each other because we have different skills.'],
+ ['Friendship rules','友谊原则','遇到分歧时怎么相处','When we have different ideas, we ___.','listen to each other 倾听；talk openly 坦率交流；take turns 轮流','When we have different ideas, we listen to each other.','We should talk openly and respect each other.','We can be good friends because we trust each other.']
+ ],model:'We both like reading books. I am good at singing, but Sarah is good at drawing. We often read stories and make posters together after school. Sarah teaches me to draw animals, and I teach her new songs. We learn from each other. When we have different ideas, we listen to each other because friendship is important to us.',checks:['始终用 Nana 的第一人称 I，Sarah 用 she。','四个提示词的意思都有体现。','用了 and、but、because，而且句意合理。','续写至少 50 词，给定开头不计。']},
+ {id:'4a',u:4,title:'My favourite famous person',cn:'从榜样写到自己的目标',src:'《自主学习能力测评》U4 · 原卷 P132',require:'写最喜欢的名人、职业、擅长什么、自己的理想、准备采取的行动。语句通顺、连贯，不少于 5 句话。',minS:5,minW:0,parts:[
+ ['Who?','喜欢哪位名人？','第一句点题','My favourite famous person is ___.','favourite 最喜欢的；famous person 名人','My favourite famous person is Quan Hongchan.','I like Yao Ming very much.','My favourite famous person is Tu Youyou.'],
+ ['What is he/she?','她/他是什么职业？','使用 a/an 加职业；已经退役的人可用 was','She/He is a/an ___.','diver 跳水运动员；basketball player 篮球运动员；scientist 科学家','She is a diver.','He was a basketball player.','She is a scientist.'],
+ ['Good at?','特长与欣赏的原因','be good at 后用名词或 -ing','She/He is good at ___. I like her/him because ___.','diving 跳水；playing basketball 打篮球；doing scientific research 做科学研究','She is good at diving. I like her because she works hard.','He is good at playing basketball.','She is good at doing scientific research. I want to learn from her.'],
+ ['My dream','我想成为什么？','从名人过渡到自己','I want to be a/an ___.','a diver 一名跳水运动员；a player 一名运动员；a scientist 一名科学家','I want to be a diver like her.','I want to be a basketball player.','I want to be a scientist and help people.'],
+ ['My plan','我要怎么努力？','写具体行动、时间或频率','I am going to ___ every ___.','take lessons 上课；practise twice a week 每周练习两次；keep notes 做笔记','I am going to take swimming lessons with my coach every Saturday.','I am going to practise playing basketball twice a week.','I am going to read science books for fifteen minutes every day.'],
+ ['Keep going','怎样坚持？','选加一句具体的记录或鼓励','I am going to ___. / I will ___ even when ___.','write down 记下；try again 再试；keep going 坚持下去','I am going to write down one thing I learn each week.','I will keep practising even when it is hard.','I will ask my teacher for help when I have questions.']
+ ],model:'My favourite famous person is Quan Hongchan. She is a diver and she is good at diving. I like her because she works hard. I want to be a diver like her. I am going to take swimming lessons with my coach every Saturday. I will keep practising even when it is hard.',checks:['人物是谁、职业和特长写清楚。','写了自己的理想，不只是介绍名人。','至少一个行动带有时间或频率。','检查 a/an、good at doing、want to do 和 am going to do。']},
+ {id:'4b',u:4,title:'To be a better me',cn:'成为更好的自己',src:'《2026 秋试卷与专项训练》U4 · 写作题（题意整理）',require:'根据运动、饮食、学习和兴趣四方面写目标及计划，可适当发挥。至少 5 句话，给定开头不计。',minS:5,minW:0,prefix:'To be a better me, I have some goals.',parts:[
+ ['Do exercise','运动','运动目标加具体行动','I want to ___. I am going to ___.','ride a bike 骑自行车；go swimming 游泳；exercise 做运动','I want to get stronger. I am going to ride a bike in the park every Sunday.','I am going to go swimming with my dad twice a week.','I want to run faster, so I am going to run for ten minutes after school.'],
+ ['Eat healthily','饮食','说清吃什么或少吃什么','I am going to eat more ___ and less ___.','eat healthily 吃得健康；vegetables 蔬菜；fruit 水果','I am going to eat more vegetables and fruit every day.','I am going to drink more water and less juice.','I want to eat healthily, so I will eat fewer sweets.'],
+ ['Keep learning','学习','目标与可执行行动','I want to get better at ___. I am going to ___.','get better at 在……方面进步；keep a diary 写日记；read aloud 大声朗读','I want to get better at English. I am going to read English stories for ten minutes every day.','I am going to read one book every month.','I am going to keep an English diary after dinner.'],
+ ['Have fun','兴趣','写一个新的兴趣或技能','For fun, I am going to learn to ___.','learn to paint 学画画；learn to make models 学做模型；take care of 照顾','For fun, I am going to learn to paint.','I want to have a pet and learn to take care of it.','I am going to learn to make paper flowers at weekends.'],
+ ['Review','坚持与回顾','结尾说明怎么坚持','Every ___, I am going to ___.','make a plan 制订计划；try again 再试；never give up 永不放弃','Every Sunday, I am going to check my plan.','I will start with small goals and keep going.','If I miss a day, I will try again the next day.']
+ ],model:'First, I want to get stronger. I am going to ride a bike in the park every Sunday. I will eat more vegetables and fruit to stay healthy. Next, I want to get better at English. I am going to read English stories for ten minutes every day. For fun, I am going to learn to paint. I will check my plan every Sunday.',checks:['运动、健康饮食、学习、兴趣四方面都有。','目标和具体计划有联系。','新写至少 5 句，给定部分不计。','检查 going to 后原形、at 后 -ing、健康饮食的表达。']},
+ {id:'4c',u:4,title:'A Better Me',cn:'新学期的成长计划',src:'《非常海淀》U4 B 卷 · 写作提示整理与仿练',require:'以 Yangyang 的身份写新学期计划，覆盖学习、保持健康、运动、兴趣。列出的提示都要涉及，至少 6 句话；本页按新写 6 句训练。',minS:6,minW:0,prefix:'Hello, I’m Yangyang. I want to do better in the new term.',parts:[
+ ['Study','学习','阅读和英语进步都要写','I am going to read more books and ___.','read more books 多读书；get better at English 提高英语水平','I am going to read more books after school. I want to get better at English.','I want to get better at English, so I will read English books aloud every morning.','I will read more books and practise speaking English every day.'],
+ ['Healthy habits','保持健康','早起和健康饮食都要写','I am going to get up ___ and eat ___.','get up early 早起；eat healthily 健康饮食','I am going to get up early on school days.','I will eat healthily and have more vegetables.','To stay healthy, I will get up early and eat more fruit.'],
+ ['Sports','运动','跑步和学游泳都要写','I am going to go running ___ and learn to swim ___.','go running 去跑步；learn to swim 学游泳','I am going to go running in the park every Friday.','I am going to learn to swim with a coach.','I will go running twice a week and learn to swim on Saturdays.'],
+ ['Fun','兴趣','养宠物和学习画画都要写','For fun, I want to ___ and ___.','have a pet 养宠物；learn to paint 学习画画','For fun, I want to have a pet and learn to paint.','I am going to learn to paint on Sundays. I hope to have a pet one day.','I want to have a pet fish and paint pictures of it.'],
+ ['Keep going','结尾','给新学期一个可以实现的小承诺','I will ___ every week.','make a timetable 制订时间表；check my progress 检查进步','I will check my progress every week.','I am going to start with one small change.','I will keep going and try to be a better me.']
+ ],model:'First, I am going to read more books after school. I want to get better at English, so I will read English stories aloud every day. To stay healthy, I am going to get up early and eat healthily. I am going to go running every Friday. I will learn to swim with a coach on Saturdays. For fun, I want to have a pet and learn to paint. I will check my progress every week.',checks:['学习：多读书，提高英语。','健康：早起，健康饮食。','运动：跑步，学游泳。','兴趣：养宠物，学画画。','新写至少 6 句，检查每个计划的动词形式。']}
+]
+const writeDrills={
+3:[
+ ['三单','My best friend ___ long hair.','has','have','having','My best friend 是一个人。描述外貌用 has long hair。'],
+ ['人称','I like Mia because ___ always helps ___.','she / me','her / I','she / I','she 作主语；help 后接宾格 me。'],
+ ['both','选出“我们都喜欢读故事”。','We both like reading stories.','We both likes reading stories.','We are both like reading stories.','like 是动词，both 放在它前面。We 和 like 搭配。'],
+ ['连词','I like singing, ___ my friend likes dancing.（突出不同）','but','because','or','两个不同爱好形成对比。用 but。'],
+ ['原因','选出完整的原因。I like her because ___.','she listens to me','she listen to me','very kind','because 后接完整句子；she listens。'],
+ ['介词搭配','She often shares her books ___ me.','with','to','for','share something with someone。'],
+ ['情态动词','When I cannot find my pen, she can ___ me one.','lend','lends','to lend','can 后直接接原形。lend 是借出。'],
+ ['代词','I cannot find my pencil, so Lily shares ___ with me.（她自己的铅笔）','hers','her','she','hers 在这里等于 her pencil。'],
+ ['具体细节','哪一句最能说明朋友乐于助人？','When I have trouble with maths, she explains it to me.','She is very nice.','She has long hair.','第一句有困难和实际行动，能说明 helpful。'],
+ ['内容顺序','哪一组句子前后最连贯？','We both like art. We often draw together after school.','We both like art. My schoolbag is blue.','We both like art. She are good at it.','先说共同兴趣，再写一起做的事。']
+],
+4:[
+ ['职业冠词','I want to be ___ scientist.','a','an','the','scientist 的开头是辅音音素，用 a。'],
+ ['擅长','She is good at ___.','diving','dive','to dive','at 是介词，接动作时用 -ing。'],
+ ['愿望','My brother ___ to be a scientist.','wants','want','wanting','主语是一个人，want 变 wants。'],
+ ['计划','My parents and I ___ going to exercise.','are','am','is','My parents and I 相当于 we。'],
+ ['计划动词','She is going to ___ books after dinner.','read','reads','reading','is 已经随主语变化。going to 后用动词原形。'],
+ ['频率','I am going to practise twice ___ week.','a','an','every','twice a week 每周两次。'],
+ ['介词与时长','I am going to read ___ fifteen minutes.','for','at','on','一段时间前用 for。'],
+ ['词性','I want to eat ___.（吃得健康）','healthily','healthy','health','healthily 修饰 eat，healthy 修饰名词。'],
+ ['坚持','I will keep ___ even when it is hard.','trying','try','to try','will 后用 keep，keep 后接 trying。'],
+ ['行动具体','哪一句同时有行动、时长和频率？','I am going to read for ten minutes every day.','I want to get better at English.','I am going to read more.','第一句交代读书、10 分钟和每天，计划可执行。']
+]}
+
+const Writing34=(()=>{
+ const tasks=u=>promptData.filter(p=>p.u===u);
+ let task=null, mode='plan', drill=null, wrongOnly=false;
+ const E=esc, B=(a,t,c='swBtn',attrs='')=>button('essay:'+a,t,c,attrs);
+ const editStore=()=>state.studioWritingV2??={drafts:{},plans:{},checks:{},drills:{}};
+ const readStore=()=>state.studioWritingV2||{};
+ const primary=p=>p.id.endsWith('a');
+ const draft=p=>String(primary(p)?state.studioDraft?.[p.u]||'':readStore().drafts?.[p.id]||'');
+ const notes=p=>readStore().plans?.[p.id]||{};
+ const checks=p=>readStore().checks?.[p.id]||[];
+ const drillState=u=>readStore().drills?.[u]||{};
+ const wordN=t=>(t.match(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g)||[]).length;
+ function sentenceN(t){return (t.replace(/\b(Mr|Mrs|Ms|Dr)\./gi,'$1').match(/[^.!?]*[A-Za-z][^.!?]*[.!?]+(?=\s|$|["”'])/g)||[]).length}
+ const requirements=p=>[p.minS?'至少 '+p.minS+' 句':'',p.minW?'至少 '+p.minW+' 词':'',p.prefix?'给定开头单独显示':''].filter(Boolean).join(' · ');
+ const has=u=>tasks(u).some(p=>draft(p).trim());
+ const draftCount=u=>tasks(u).filter(p=>draft(p).trim()).length;
+ const planCount=p=>p.parts.filter((_,i)=>String(notes(p)[i]||'').trim()).length;
+ const doneCount=u=>Object.keys(drillState(u)).filter(i=>drillState(u)[i]?.ok).length;
+ const wrongCount=u=>Object.keys(drillState(u)).filter(i=>drillState(u)[i]?.wrong).length;
+ const localLabel='作品保存在本机 · 老师讲评';
+ const phrases=p=>p.parts.map((v,i)=>'<details class="swDetails"><summary><span>'+E(v[1])+'</span><small>词组与 '+(v.length-5)+' 个例句</small></summary><p class="swHelp">'+E(v[2])+'</p><div class="swPattern" lang="en">'+E(v[3])+'</div><div class="swPhrases">'+E(v[4])+'</div><div class="swSamples">'+v.slice(5).map(s=>'<p lang="en">'+E(s)+'</p>').join('')+'</div></details>').join('');
+ const full=p=>[p.prefix,draft(p).trim()].filter(Boolean).join(' ');
+ const stats=p=>{const t=draft(p),n=wordN(t),s=sentenceN(t);return '<span class="'+(p.minW&&n>=p.minW?'swMet':'')+'">'+n+' 词'+(p.minW?' / 至少 '+p.minW:'')+'</span><span class="'+(p.minS&&s>=p.minS?'swMet':'')+'">'+s+' 句（粗略）'+(p.minS?' / 至少 '+p.minS:'')+'</span>'};
+ function cover(){
+  return '<div class="swCover"><div class="swCoverArt">'+medal(5)+'</div><div><small>UNIT '+U+' · 作文专项</small><h2>'+(U===3?'友谊写作馆':'心愿写作馆')+'</h2><p>3 种考法 · 构思与逐句训练 · '+draftCount(U)+' / 3 篇草稿</p></div>'+B('home','去写作文 ›','wMain')+'</div>'
+ }
+ function header(p){return '<div class="swTitle"><div><small>'+E(p.src)+'</small><h1 lang="en">'+E(p.title)+'</h1><p>'+E(p.cn)+'</p></div><div class="swArt">'+medal(5)+'</div></div><div class="swPrompt"><b>审题</b><p>'+E(p.require)+'</p><div class="swChips">'+requirements(p).split(' · ').map(x=>'<span>'+E(x)+'</span>').join('')+'</div></div>'}
+ function home(){
+  return '<div class="swBook"><div class="swTitle"><div><small>UNIT '+U+' · 写作专项</small><h1>'+(U===3?'友谊写作馆':'心愿写作馆')+'</h1><p>'+(U===3?'写清人物、异同和友谊的小事。':'写清目标、行动和坚持的方法。')+'</p></div><div class="swArt">'+medal(5)+'</div></div><div class="swCards">'+tasks(U).map((p,i)=>B('task:'+p.id,'<small>'+E(p.src)+'</small><b lang="en">'+E(p.title)+'</b><span>'+E(p.cn)+'</span><div class="swCardEnd"><span>'+E(requirements(p))+'</span><em>'+(draft(p).trim()?'继续写 ›':planCount(p)?'继续构思 ›':'开始 ›')+'</em></div>','swTask')).join('')+'</div><div class="swLower"><h3>容易丢分的表达</h3><p>每道题都有解释。首答错误会加入本专项错题，下次独立答对后移出。</p><div class="swRow">'+B('drill','句子改错 · '+writeDrills[U].length+' 题','wMain')+B('drillwrong','待订正 · '+wrongCount(U),'wSoft')+'</div><small>已掌握 '+doneCount(U)+' / '+writeDrills[U].length+' 个表达 · 独立于段位积分</small></div><button type="button" class="wB wPlain" data-w34="learnfocus'+U+'5">回到课文配套作文改错 ›</button></div>';
+ }
+ function planner(p){
+  return '<div class="swBook">'+header(p)+'<div class="swNotice">先用中文或英文记关键词。可以打开例句找灵感，再写自己的内容。</div><div class="swPlan">'+p.parts.map((v,i)=>'<section class="swNode"><div class="swNodeTitle"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+E(v[1])+'</b><small lang="en">'+E(v[0])+'</small></div></div><label class="swHelp" for="sw-note-'+i+'">'+E(v[2])+'</label><input id="sw-note-'+i+'" data-sw-note="'+i+'" type="text" maxlength="320" placeholder="记下自己的想法…" value="'+E(notes(p)[i]||'')+'"><details class="swDetails"><summary>句型、词组与例句</summary><div class="swPattern" lang="en">'+E(v[3])+'</div><div class="swPhrases">'+E(v[4])+'</div><div class="swSamples">'+v.slice(5).map(s=>'<p lang="en">'+E(s)+'</p>').join('')+'</div></details></section>').join('')+'</div><div class="swActions"><span id="swPlanSaved" role="status">'+planCount(p)+' / '+p.parts.length+' 项有想法</span>'+B('draft','进入整篇写作 ›','wMain')+'</div></div>';
+ }
+ function warnings(text){
+  const rules=[
+  [/\b(?:can|could|should|must|will|would|may|might)\s+to\s+[a-z]+/i,'情态动词后通常直接接动词原形，检查多余的 to。'],
+  [/\b(?:can|could|should|must|will|would|may|might)\s+(?:likes|helps|makes|reads|runs|watches|plays|goes|has|is|eats|writes|draws)\b/i,'检查情态动词后的三单或 be 动词形式。'],
+  [/\b(?:I\s+is|I\s+are|we\s+is|we\s+am|they\s+is|she\s+are|he\s+are)\b/i,'检查主语与 be 动词是否搭配。'],
+  [/\b(?:I|we|they|you)\s+(?:wants|likes|helps|goes|reads|makes)\b/i,'I、we、they、you 作主语的一般现在时通常用动词原形。'],
+  [/\b(?:she|he)\s+(?:like|want|help|share|have)\b/i,'检查一般现在时中 he/she 后面的第三人称单数形式。'],
+  [/\bgoing\s+to\s+(?:reads|plays|practises|makes|helps|swims|watches|goes|eats)\b/i,'be going to 后要接原形，检查多余的 s/es。'],
+  [/\bgood\s+at\s+(?:play|sing|draw|dive|swim|run|read|write)\b/i,'be good at 后面接动作时通常用 -ing 形式。'],
+  [/\b(?:I|we|she|he|they)\s+going\s+to\s+/i,'检查 going to 前是否漏写 am / is / are。'],
+  [/\b(?:a|an)\s+(?:books|friends|players|scientists|cats)\b/i,'检查 a/an 后是否误用了复数。'],
+  [/\b(?:want|wants)\s+to\s+(?:am|is|are)\b/i,'want to be + 职业或状态，检查 be 的形式。'],
+  [/\b(?:a\s+artist|an\s+scientist|an\s+player|an\s+diver|an\s+teacher)\b/i,'检查职业前的 a/an，应根据开头的音素选择。']
+  ];
+  return rules.filter(([re])=>re.test(text)).map(([re,tip])=>({word:text.match(re)[0],tip}));
+ }
+ function audit(p){
+  const t=draft(p).trim(),a=warnings(t),n=wordN(t),s=sentenceN(t);
+  if(!t)return '<p>写下自己的句子后，可以在这里检查常见词形。</p>';
+  let list=[];
+  if(p.minS&&s<p.minS)list.push('按句末标点粗略统计，目前还差 '+(p.minS-s)+' 句。请补足内容并检查标点。');
+  if(p.minW&&n<p.minW)list.push('目前还差 '+(p.minW-n)+' 个英文词。优先补足题目要求的内容。');
+  if(!/[.!?]["”']?$/.test(t))list.push('末尾似乎缺少句末标点，请检查是否写成完整句子。');
+  return '<div class="swAudit">'+list.map(v=>'<p>'+E(v)+'</p>').join('')+a.map(({word,tip})=>'<p><mark lang="en">'+E(word)+'</mark><br>'+E(tip)+'</p>').join('')+(!list.length&&!a.length?'<p>暂时没发现已设置的常见错误。还要自己读一遍，看看有没有漏题、拼写错误或不自然的表达。</p>':'')+'</div><small>这里只检查简单规则，不能代替老师批改或给作文打分。</small>'
+ }
+ function draftPage(p,exam){
+  const n=notes(p);
+  return '<div class="swBook">'+header(p)+'<div class="swRow">'+B(exam?'draft':'exam',exam?'返回有提示练习':'切换独立写作',exam?'wSoft':'wPlain')+B('plan','回到构思','wSoft')+'</div>'+(exam?'<p class="swNotice">独立写作：先只看题目，不显示素材和范文。仍可随时保存，不设倒计时。</p>':'<details class="swSupport"><summary>查看我的构思与逐句表达</summary>'+p.parts.map((v,i)=>'<div class="swMini"><b>'+E(v[1])+'</b><p>'+E(n[i]||'还没有填写想法')+'</p></div>').join('')+phrases(p)+'</details>')+(p.prefix?'<div class="swGiven"><small>给定开头（会包含在预览中）</small><p lang="en">'+E(p.prefix)+'</p></div>':'')+'<label for="swDraft" class="swLabel">我的作文</label><textarea id="swDraft" lang="en" maxlength="6000" autocomplete="off" spellcheck="true" placeholder="在这里写自己的英文句子…">'+E(draft(p))+'</textarea><div class="swActions"><div id="swStats" class="swStats">'+stats(p)+'</div><span id="swSaved" role="status">'+localLabel+'</span></div><div class="swRow">'+B('review','检查并预览 ›','wMain')+B('copy','复制全文','wSoft')+'</div></div>';
+ }
+ function review(p){
+  const marked=checks(p);
+  return '<div class="swBook">'+header(p)+'<div class="swPaper"><h2 lang="en">'+E(p.title)+'</h2><p lang="en">'+E(full(p)||'（还未写作）')+'</p><div class="swStats">'+stats(p)+'</div></div><h3>逐项自查</h3><div class="swChecks">'+p.checks.map((s,i)=>'<label><input type="checkbox" data-sw-check="'+i+'" '+(marked.includes(i)?'checked':'')+'><span>'+E(s)+'</span></label>').join('')+'</div><small id="swCheckSaved">'+marked.length+' / '+p.checks.length+' 项已自查</small><h3>检查常见错误</h3>'+audit(p)+'<details class="swSupport"><summary>写完对照范文</summary><p class="swHelp">读完例文后，找出自己的文章中最值得保留的句子，再补一个自己的细节。</p><div class="swPaper"><p lang="en">'+E([p.prefix,p.model].filter(Boolean).join(' '))+'</p><small>示例 · '+wordN(p.model)+' 词（不计给定开头）</small></div></details><div class="swRow">'+B('draft','返回修改','wMain')+B('copy','复制作品','wSoft')+B('home','其他作文','wPlain')+'</div></div>'
+ }
+ function initDrill(only){
+  const a=writeDrills[U].map((_,i)=>i).filter(i=>!only||drillState(U)[i]?.wrong);
+  wrongOnly=only;if(!a.length){toast('目前没有待订正的句子题');return false}
+  drill={ids:a,i:0,answers:[],order:null,chosen:null};nextOpts();mode='drill';return true
+ }
+ function nextOpts(){const id=drill.ids[drill.i];drill.order=shuffle(writeDrills[U][id].slice(2,5));drill.chosen=null}
+ function drillPage(){
+  const r=drill,l=r.ids.length;
+  if(r.i>=l)return '<div class="swBook swDrillEnd"><div class="swArt">'+medal(4)+'</div><h2>练习完成</h2><p>本轮答对 '+r.answers.filter(Boolean).length+' / '+l+' 题</p><p>待订正 '+wrongCount(U)+' 题</p><div class="swRow">'+B('drillwrong','再练错题','wMain')+B('home','回到作文','wSoft')+'</div></div>';
+  const id=r.ids[r.i],q=writeDrills[U][id],checked=r.chosen!==null;
+  return '<div class="swBook"><div class="swTitle"><div><small>'+(wrongOnly?'错题复练':'句子改错')+' · '+(r.i+1)+' / '+l+'</small><h2>'+E(q[0])+'</h2></div></div><div class="swPrompt"><p lang="en">'+E(q[1])+'</p></div><div class="swChoices">'+r.order.map((v,i)=>B('choose:'+i,E(v),'swChoice '+(checked&&v===q[2]?'correct':checked&&v===r.chosen?'wrong':''),checked?'disabled':'')).join('')+'</div>'+(checked?'<div class="swExplain '+(r.chosen===q[2]?'correct':'wrong')+'"><b>'+(r.chosen===q[2]?'答对了！':'再记一下正确表达')+'</b><p lang="en">'+E(q[2])+'</p><p>'+E(q[5])+'</p></div>'+B('advance','下一题 ›','wMain'):'')+'</div>';
+ }
+ function show(){const top=intro('map','本周英语')+'<div class="swNav">'+B('home','‹ 作文题库','wPlain')+[3,4].map(u=>B('unit:'+u,'Unit '+u,u===U?'wMain':'wSoft')).join('')+'</div>';
+  return top+(mode==='home'||!task&&mode!=='drill'?home():mode==='plan'?planner(task):mode==='draft'?draftPage(task,false):mode==='exam'?draftPage(task,true):mode==='review'?review(task):drillPage())
+ }
+ function setDraft(p,v){if(primary(p)){state.studioDraft??={};state.studioDraft[p.u]=v}else{const x=editStore();x.drafts??={};x.drafts[p.id]=v}}
+ function field(e){
+  if(view!=='write'||!task)return;let t=e.target;
+  if(t.id==='swDraft'){
+   if(!rewardCheck())return;const x=editStore();if(x.checks)delete x.checks[task.id];setDraft(task,t.value);
+   const s= A.querySelector('#swStats'),v=A.querySelector('#swSaved');
+   if(s)s.innerHTML=stats(task);
+   if(v)v.textContent=persist()?'草稿已保存在本机':'保存失败，请复制草稿';
+  } else if(t.matches('[data-sw-note]')){
+   if(!rewardCheck())return;
+   const x=editStore();x.plans??={};x.plans[task.id]??={};x.plans[task.id][t.dataset.swNote]=t.value;
+   A.querySelector('#swPlanSaved').textContent=persist()?planCount(task)+' / '+task.parts.length+' 项想法已保存':'保存失败，请保留本页';
+  } else if(t.matches('[data-sw-check]')){
+   if(e.type!=='change'||!rewardCheck())return;
+   const x=editStore();x.checks??={};let arr=new Set(checks(task)),i=Number(t.dataset.swCheck);t.checked?arr.add(i):arr.delete(i);x.checks[task.id]=[...arr];
+   A.querySelector('#swCheckSaved').textContent=persist()?arr.size+' / '+task.checks.length+' 项已自查':'保存失败';
+  }
+ }
+ async function copy(){
+  if(!draft(task).trim()){toast('先写下自己的作文');return}
+  const val=task.title+'\n\n'+full(task);
+  try{await navigator.clipboard.writeText(val);toast('已复制全文');return}catch{}
+  let t=document.createElement('textarea');t.value=val;t.style.position='fixed';t.style.inset='0 auto auto 0';t.style.opacity='0';document.body.append(t);t.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();if(ok)toast('已复制全文');else showDialog('<h2>长按复制作品</h2><textarea readonly style="width:100%;min-height:180px" onclick="this.select()">'+E(val)+'</textarea>')
+ }
+ function reset(){task=null;mode='home';drill=null}
+ function act(a){
+  let [name,arg]=a.split(':');
+  if(name==='copy'){copy();return}
+  if(name==='home'){reset()}
+  else if(name==='unit'){U=Number(arg);reset()}
+  else if(name==='task'){task=tasks(U).find(p=>p.id===arg);if(!task)return;mode=draft(task).trim()?'draft':'plan'}
+  else if(['plan','draft','exam','review'].includes(name)){if(!task)return;mode=name}
+  else if(name==='drill'||name==='drillwrong'){if(!initDrill(name==='drillwrong'))return}
+  else if(name==='choose'&&drill?.chosen===null){
+   let id=drill.ids[drill.i],q=writeDrills[U][id],v=drill.order[Number(arg)];if(!v)return;
+   drill.chosen=v;let ok=v===q[2];drill.answers.push(ok);
+   let x=editStore();x.drills??={};x.drills[U]??={};x.drills[U][id]={ok,wrong:!ok};persist();draw(false);return;
+  }
+  else if(name==='advance'&&drill?.chosen!==null){drill.i++;if(drill.i<drill.ids.length)nextOpts()}
+  else return;
+  if(view!=='write')jump('write');else draw();
+ }
+ A.addEventListener('input',field);
+ A.addEventListener('change',e=>{if(e.target.matches('[data-sw-check]'))field(e)});
+ return {show,cover,has,draftCount,reset,act}
+})();
+
+function composition(){return Writing34.show()}
 const wordTotal=s=>(s.match(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g)||[]).length+' 词';
 function display(html,top=true){
  A.innerHTML='<div class="w34 unit'+U+'">'+html+'</div>';
@@ -4783,7 +5032,8 @@ function action(a){
  if(a==='map'){jump('map');return}
  if(a==='book'){bookGo('E'+U);return}
  if(a.startsWith('open')){openNote=0;jump('map',+a.slice(-1));return}
- if(a.startsWith('write')){jump('write',+a.slice(-1));return}
+ if(a.startsWith('essay:')){Writing34.act(a.slice(6));return}
+ if(a.startsWith('write')){Writing34.reset();jump('write',+a.slice(-1));return}
  if(a==='resume'){
  run=JSON.parse(JSON.stringify(state.studioRun));
  if(run.how==='ask'&&!run.feedback){
@@ -4802,7 +5052,7 @@ function action(a){
  if(a==='context'){start34('use',run.miss.map(i=>bank[i].link).filter(Boolean));return}
  if(a.startsWith('pick')){
  let i=+a[4],k=cats[i];
- if(i===5)return jump('write');
+ if(i===5){Writing34.reset();return jump('write')}
  if(i===3)return jump('notes');
  let l=ids(U,k);start34(k,k==='read'?l:shuffle(l).sort((a,b)=>Number(ok(a))-Number(ok(b))),i<2?'pair':'ask');return
  }
@@ -4821,7 +5071,7 @@ A.addEventListener('click',e=>{let b=e.target.closest('[data-w34]');if(b&&!b.dis
 A.addEventListener('input',e=>{if(!['wDraft','wLine'].includes(e.target.id)||!rewardCheck())return;
  if(e.target.id==='wLine'){state.studioLines??={};state.studioLines[focusKey]=e.target.value;$('#wLineSaved').textContent=persist()?'回答已保存在本机 · 请老师讲评':'未能保存，请复制回答';return}
  state.studioDraft??={};state.studioDraft[U]=e.target.value;$('#wSaved').textContent=persist()?wordTotal(e.target.value)+' · 草稿已保存在本机':'未能保存，请复制草稿'});
-return {draw,entry,report34,open:()=>jump('map',3)}
+return {draw,entry,report34,open:()=>jump('map',3),writing:u=>{Writing34.reset();jump('write',u)}}
 })();
 
 rewardBoot();updateStats();render();
