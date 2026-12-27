@@ -96,7 +96,9 @@ h1.wide{font-size:clamp(40px,11vw,67px)}
 @media(min-width:561px){#scene{width:min(100%,68svh)}}
 @media(max-width:560px){#title{margin-top:0}#play.guess #phrase{font-size:22px}#play.guess #scene{margin-bottom:-20px}#play.guess #cn{margin:3px 0 8px}.soundbar{padding-bottom:0}.soundbar button{min-height:35px}.index{min-height:38px}#tip{font-size:14px}.guess #answers{gap:5px}header{padding-top:9px}}
 @media(min-width:561px) and (max-height:820px){#scene{width:min(100%,56svh)}}
-.island-nav{display:flex;padding:0 5px}
+.island-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 5px}
+.practice-link{display:inline-flex;align-items:center;min-height:36px;padding:5px 11px;color:#fffaf0;background:#255e59;border-radius:18px;text-decoration:none;font-size:14px;font-weight:700}
+.practice-link:hover{background:#316d63}
 .island-nav .islandBack{display:inline-flex;align-items:center;min-height:34px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
 .island-nav .islandBack:hover{text-decoration:underline}
 .soundbar{margin:7px 0 0;padding:0 4px;gap:7px}
@@ -108,7 +110,7 @@ h1.wide{font-size:clamp(40px,11vw,67px)}
 </style>
 <main>
 <header><div class="brand"><svg class="paw" viewBox="0 0 40 40" fill="#b86643"><ellipse cx="7" cy="17" rx="4" ry="5.5" transform="rotate(-28 7 17)"/><ellipse cx="15" cy="9" rx="4" ry="6"/><ellipse cx="26" cy="9" rx="4" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="5.5" transform="rotate(28 34 17)"/><path d="M9 27Q20 6 31 27Q36 38 23 35Q20 34 17 35Q4 38 9 27" fill="#2c7169"/><path fill="#ffe7a6" d="M20 20q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7"/></svg>梦梦的介词云游记</div>
-<div class="tabs"><button id="learn" aria-pressed="true">看动画</button><button id="quiz" aria-pressed="false">猜介词</button></div></header><div class="island-nav"><a class="islandBack" href="../?v=cloud48#english">‹ 返回英语</a></div>
+<div class="tabs"><button id="learn" aria-pressed="true">看动画</button><button id="quiz" aria-pressed="false">猜介词</button></div></header><div class="island-nav"><a class="islandBack" href="../?v=cloud48#english">‹ 返回英语</a><a class="practice-link" href="./practice/">做选择题 · 48 题</a></div>
 
 <section id="play">
 <button id="index" class="index" aria-label="打开介词目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span id="count"></span></button>
@@ -1272,6 +1274,8 @@ function frameClock(now){
  }
  requestAnimationFrame(frameClock)
 }
-show(0);requestAnimationFrame(frameClock)
+const requestedScene=Number(new URLSearchParams(location.search).get('scene'))
+show(Number.isInteger(requestedScene)&&requestedScene>=1&&requestedScene<=cards.length?requestedScene-1:0)
+requestAnimationFrame(frameClock)
 
 </script></html>
