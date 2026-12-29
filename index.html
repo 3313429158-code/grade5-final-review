@@ -1625,7 +1625,8 @@ function migrateRewards(v){
  v.redemptions=(Array.isArray(v.redemptions)?v.redemptions:[]).filter(x=>x?.name&&goodInt(x.cost)).map((x,i)=>({...x,id:'historic-'+i,kind:'historic',status:'historic'}));
  return v
 }
-function readRewardRevision(){try{return safeCount(JSON.parse(localStorage.getItem(KEY)||'null')?.rev)}catch(_){return 0}}
+let rewardRawCache, rewardRawRev=0;
+function readRewardRevision(){try{const raw=localStorage.getItem(KEY);if(raw!==rewardRawCache){rewardRawCache=raw;rewardRawRev=safeCount(JSON.parse(raw||'null')?.rev)}return rewardRawRev}catch(_){return 0}}
 function rewardCheck(){
  if(rewardConflict||readRewardRevision()!==rewardRevision){
  rewardConflict=true;showDialog('<h2>另一窗口更新了学习进度</h2><p>请刷新后继续，避免旧窗口覆盖积分、错题和兑换记录。</p><div class="quiz-actions"><button class="primary" data-action="reward-reload">刷新并同步</button></div>');return false
@@ -1634,7 +1635,7 @@ function rewardCheck(){
 function saveRewardState(){
  if(!rewardCheck())return false;
  const old=state.rev;state.rev=rewardRevision+1;
- try{localStorage.setItem(KEY,JSON.stringify(state));rewardRevision=state.rev;updateStats();return true}
+ try{const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);rewardRawCache=raw;rewardRawRev=state.rev;rewardRevision=state.rev;updateStats();return true}
  catch(_){state.rev=old;toast('本设备无法保存进度，请及时导出学习记录。');updateStats();return false}
 }
 function walletChange(id,type,label,stars=0,gems=0){
@@ -1677,14 +1678,26 @@ function rewardSign(){
  render();toast('签到成功，获得 2 星星！')
  }
 }
+function hardAnswer(q,s){return [q.difficulty,s.difficulty].some(d=>d==='拔高'||d==='精选提升')}
+function rewardDeltaText(delta,correct){return delta>0?'+'+delta+' 星星':delta<0?delta+' 星星':correct?'本题已得过星星':'星星余额为 0'}
+function deductWrong(id,label){const loss=Math.min(5,state.points);return loss&&walletChange('wrong:'+id+':'+rewardId(),'wrong',label,-loss,0)?-loss:0}
+function extraPracticeReward(key,label,ok,legacyWrong=false){
+ state.practiceRewards??={};const p=state.practiceRewards[key]||{},id='practice:'+key;
+ const credited=p.rewarded===true||state.rewardEvents.some(e=>e.id===id),hadWrong=!!(p.hadWrong||legacyWrong);
+ let delta=0;
+ if(ok&&!credited){const value=hadWrong?1:2;if(walletChange(id,'answer',label+(hadWrong?' · 订正':' · 首答正确'),value,0))delta=value}
+ else if(!ok)delta=deductWrong(key,label+' · 错误');
+ state.practiceRewards[key]={rewarded:credited||delta>0,hadWrong:hadWrong||!ok,status:ok?'correct':'wrong'};
+ return delta
+}
 function rewardAnswer(q,s,status,answer,extra={}){if(q.ink)Pens.mark(q,s,status);
- let prev=state.log[s.id],credited=rankCredited(s.id),newCorrect=status==='correct'&&!credited;
- let first=newCorrect&&!prev,stars=newCorrect?(first?2:1):0;
- let record={status,answer,at:new Date().toISOString(),attempts:(prev?.attempts||0)+1,rewarded:!!credited||newCorrect,firstTry:prev?prev.firstTry:first,...extra,rewardStars:0,rewardBonus:0};
+ let prev=state.log[s.id],credited=rankCredited(s.id)||state.rewardEvents.some(e=>e.id==='answer:'+s.id),newCorrect=status==='correct'&&!credited;
+ let hadWrong=!!(prev?.hadWrong||prev?.status==='wrong'||prev?.status==='skipped'||state.errors[s.id]?.active),first=newCorrect&&!hadWrong,stars=newCorrect?(first?(hardAnswer(q,s)?5:2):1):0;
+ let record={status,answer,at:new Date().toISOString(),attempts:(prev?.attempts||0)+1,rewarded:!!credited,firstTry:prev?.firstTry||first,...extra,hadWrong:hadWrong||status==='wrong'||status==='skipped',rewardStars:0,rewardBonus:0};
  state.log[s.id]=record;
  if(status==='correct'){
    if(newCorrect&&walletChange('answer:'+s.id,'answer',rankName(q.sub)+(first?'首答正确':'错题订正')+' · '+s.id,stars,0)){
-     record.rewardStars=stars;record.rewardBonus=noteStudy(q.sub,s.id,first?'first':'correction')
+     record.rewarded=true;record.rewardStars=stars;record.rewardBonus=noteStudy(q.sub,s.id,first?'first':'correction')
    }else if(credited&&RANK_STEPS[q.sub].every(rankCredited)){noteStudy(q.sub,s.id,'review')}
    if(state.errors[s.id]){state.errors[s.id].active=false;state.errors[s.id].resolved=record.at}
    if(first){
@@ -1694,6 +1707,7 @@ function rewardAnswer(q,s,status,answer,extra={}){if(q.ink)Pens.mark(q,s,status)
    }
  }
  if(status==='wrong'||status==='skipped'){
+    if(status==='wrong')record.rewardStars=deductWrong(s.id,rankName(q.sub)+'答错 · '+s.id);
    if(!credited){state.subjectStreaks[q.sub]=0;state.streak=0}
    let err=state.errors[s.id]||{count:0};state.errors[s.id]={...err,active:true,count:(err.count||0)+1,lastAnswer:answer,at:record.at}
  }
@@ -1996,7 +2010,7 @@ function rewardLedger(){
 function rewardTop(){
  let d=todayStudy(),collected=LEGACY_BADGES.badges.filter(b=>legacyOwned(b.id)).length+SPACE_BADGES.filter(spaceOwned).length,pending=state.redemptions.filter(x=>x.kind==='real'&&x.status==='pending').length;
  const tasks=[['数学新题',d.math.length,10,3,'math'],['英语新题',d.english.length,10,3,'english'],['错题修复',d.corrections.length,3,2,'fix']];
- return '<section class="reward-vault"><div class="reward-vault-head"><div class="art-heading">'+islandArt(7,'art-title')+'<h2>我的百宝阁</h2></div><button class="secondary" data-action="sign" '+(signedToday()||!eligibleSign()?'disabled':'')+'>'+ (signedToday()?'今日已签到':eligibleSign()?'领取签到星星 +2':'新题答对后签到')+'</button></div><div class="reward-balance-grid"><div class="reward-balance stars">'+islandArt(9,'art-inline')+'<strong>'+state.points+'</strong><span>可用星星</span></div><div class="reward-balance gems">'+islandArt(10,'art-inline')+'<strong>'+state.gems+'</strong><span>可用钻石</span></div><div class="reward-balance collection">'+islandArt(7,'art-inline')+'<strong>'+collected+' / 43</strong><span>徽章收藏</span></div></div><div class="reward-vault-foot"><button class="secondary" data-action="wish-jump">心愿小铺 ↓</button><span>累计获得 '+state.earned+' 星星'+(pending?' · '+pending+' 项待领取':'')+'</span><button class="primary" data-action="gem-exchange" '+(state.points<STAR_RATE?'disabled':'')+'>20 星星换 1 钻石</button></div></section><div class="heading"><h2>今日学习挑战</h2><p>完成自动领取，每日各限一次</p></div><section class="reward-task-grid">'+tasks.map(([name,n,goal,stars,type])=>'<article class="reward-task '+type+'"><div class="reward-task-head"><strong>'+name+'</strong><span class="reward-task-prize">'+(n>=goal?'已达成':'+'+stars+' 星星')+'</span></div><div class="reward-task-value">'+Math.min(n,goal)+' <span>/ '+goal+' 题</span></div><div class="reward-mini-track"><i style="width:'+Math.min(n/goal*100,100)+'%"></i></div></article>').join('')+'</section><details class="reward-rules"><summary>怎样获得奖励？</summary><div><p>新题一次答对得 2 颗星，错题或跳过后首次订正得 1 颗星。已经答对的题反复练习不再得星。错题不倒扣星星，数学、英语连胜分别记录。</p><p>比如今天数学 10 道新题全部首答正确，得 20 颗星，加挑战 3 颗、签到 2 颗，共 25 颗。可换 1 钻，还剩 5 颗星。目标按现有钻石和星星合计，花掉后会跟着变。</p><p>段位按答对过的不同题累计，重复作答、消费星星或钻石不会改变已获得的段位。徽章只能收藏一次。</p></div></details>'
+ return '<section class="reward-vault"><div class="reward-vault-head"><div class="art-heading">'+islandArt(7,'art-title')+'<h2>我的百宝阁</h2></div><button class="secondary" data-action="sign" '+(signedToday()||!eligibleSign()?'disabled':'')+'>'+ (signedToday()?'今日已签到':eligibleSign()?'领取签到星星 +2':'新题答对后签到')+'</button></div><div class="reward-balance-grid"><div class="reward-balance stars">'+islandArt(9,'art-inline')+'<strong>'+state.points+'</strong><span>可用星星</span></div><div class="reward-balance gems">'+islandArt(10,'art-inline')+'<strong>'+state.gems+'</strong><span>可用钻石</span></div><div class="reward-balance collection">'+islandArt(7,'art-inline')+'<strong>'+collected+' / 43</strong><span>徽章收藏</span></div></div><div class="reward-vault-foot"><button class="secondary" data-action="wish-jump">心愿小铺 ↓</button><span>累计获得 '+state.earned+' 星星'+(pending?' · '+pending+' 项待领取':'')+'</span><button class="primary" data-action="gem-exchange" '+(state.points<STAR_RATE?'disabled':'')+'>20 星星换 1 钻石</button></div></section><div class="heading"><h2>今日学习挑战</h2><p>完成自动领取，每日各限一次</p></div><section class="reward-task-grid">'+tasks.map(([name,n,goal,stars,type])=>'<article class="reward-task '+type+'"><div class="reward-task-head"><strong>'+name+'</strong><span class="reward-task-prize">'+(n>=goal?'已达成':'+'+stars+' 星星')+'</span></div><div class="reward-task-value">'+Math.min(n,goal)+' <span>/ '+goal+' 题</span></div><div class="reward-mini-track"><i style="width:'+Math.min(n/goal*100,100)+'%"></i></div></article>').join('')+'</section><details class="reward-rules"><summary>怎样获得奖励？</summary><div><p>普通新题首答正确 +2 星星；标注「拔高」或「精选提升」的新题 +5；答错 −5（最低扣至 0），跳过不扣分；未领取过奖励的错题首次订正 +1；已领取过奖励的题不重复加分。消消乐和作文改错独立结算，数学、英语连胜分别记录。</p><p>比如今天数学 10 道新题全部首答正确，得 20 颗星，加挑战 3 颗、签到 2 颗，共 25 颗。可换 1 钻，还剩 5 颗星。目标按现有钻石和星星合计，花掉后会跟着变。</p><p>段位按答对过的不同题累计，重复作答、消费星星或钻石不会改变已获得的段位。徽章只能收藏一次。</p></div></details>'
 }
 function showWishes(){
  const block=$('#wish-shop');if(block)block.scrollIntoView({block:'start'})
@@ -2033,7 +2047,7 @@ function wishConvert(id){
  $('#gemAmount').insertAdjacentHTML('afterend','<p class="tiny">已填好「'+esc(r.name)+'」还差的钻石数。这里只换钻石，之后再申请领取。</p>')
 }
 function rewardFeedback(r){
- if(r.status!=='correct')return r.status==='wrong'||r.status==='skipped'?'<span class="reward-answer-note muted">'+(r.rewarded?'不扣星星 · 继续巩固':'不扣星星 · 首次订正 +1 星星')+'</span>':'';
+ if(r.status!=='correct'){let note=r.status==='wrong'?rewardDeltaText(r.rewardStars||0,false)+(r.rewarded?' · 继续巩固':' · 首次订正 +1 星星'):r.status==='skipped'?'跳过不扣星星 · 未领奖题首次订正 +1':r.status==='pending'?'待老师复核后计分':'';return note?'<span class="reward-answer-note muted">'+note+'</span>':'';}
  const stars=safeCount(r.rewardStars),bonus=safeCount(r.rewardBonus);
  return '<span class="reward-answer-note">'+(stars?'+'+stars+' 星星'+(bonus?' · 挑战额外 +'+bonus:''):'本题已得过星星')+'</span>'
 }
@@ -2114,7 +2128,11 @@ const ranks=[['🌱','萌芽学徒',0],['🍀','森林学者',20],['🦊','智�
 const defaultState=()=>({v:1,points:0,gems:0,earned:0,log:{},errors:{},awards:{},signed:{},daily:{},rewardList:[{id:'r1',name:'自选一个小奖励',cost:3},{id:'r2',name:'兑换一次特别活动',cost:8}],redemptions:[],streak:0,bestStreak:0,resume:null,directResume:{}});
 const KEY='mengmeng-star-island-20261221-v1';
 let state=defaultState();try{let v=JSON.parse(localStorage.getItem(KEY));if(v?.v===1)state={...state,...v}}catch(_){}
-function persist(){return saveRewardState()}
+let draftSaveTimer=null;
+function persist(){clearTimeout(draftSaveTimer);draftSaveTimer=null;return saveRewardState()}
+function scheduleDraftSave(){clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(()=>{draftSaveTimer=null;saveRewardState()},450)}
+function flushDraftSave(){if(draftSaveTimer!==null)persist()}
+window.addEventListener('pagehide',flushDraftSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDraftSave()});
 function updateStats(){$('#pointStat').textContent=state.points;$('#gemStat').textContent=state.gems}
 let screen='home', day=0, subject='math', filter='all', session=null, ticker=null, match=null, toastTimer;
 try {const now=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'}); const n=Number(now.slice(-2))-21;if(n>=0)day=Math.min(n,DAYS.length-1);}catch(_){}
@@ -2421,7 +2439,7 @@ function levels(sub){subject=sub;let names=sub==='math'?M:E,icons=sub==='math'?M
 (sub==='english'?'<div class="panel flexline" style="background:#e1f3e9;margin-bottom:15px"><div><h3 class="art-heading"><span class="island-art art-title" data-art="13" aria-hidden="true"></span>单词消消乐</h3><p class="tiny">配对中文与英文，5对一轮</p></div><button class="primary" data-action="match-start">开始配对</button></div>':'')+
 '<div class="grid">'+names.map((name,c)=>{let ids=category(sub,c),p=progress(ids),s=stats(ids);let mark=mastery(ids)===100;return '<button class="level" data-action="level" data-sub="'+sub+'" data-i="'+c+'">'+topicArt(sub,c)+'<h3>'+esc(name)+'</h3><p>'+esc(desc[c])+'</p>'+bar(p)+'<div class="level-meta"><span>'+ids.length+' 道题</span><span>'+(mark?'✓ 全部掌握':s.done+'/'+s.total+' 步')+'</span></div></button>'}).join('')+'</div><div class="panel spaced flexline"><div><h3>全题库练习</h3><p class="tiny">每轮随机选取 8 组优质题，优先练未掌握的试卷改编题。</p></div><button class="secondary" data-action="all" data-sub="'+sub+'">随机练习</button></div>'}
 function start(ids,label,opts={}){ids=[...new Set(ids)].filter(x=>byId[x]);if(!ids.length){toast('暂无题目');return}let queue=[];ids.forEach(id=>byId[id].steps.forEach(s=>queue.push(s.id)));if(opts.errors)queue=queue.filter(x=>state.errors[x]?.active);if(opts.rankOnly)queue=queue.filter(x=>RANK_STEP_SETS[opts.sub].has(x)&&!rankCredited(x));if(!queue.length){toast('本组没有待回练错题');return}session={ids,queue,index:0,label,sub:opts.sub||byId[ids[0]].sub,opts,records:{},finished:false,draft:{},selected:null,submitted:false,showScratch:false};screen='quiz';saveResume();render();window.scrollTo(0,0)}
-function saveResume(){if(session&&!session.finished){let saved={...session,showScratch:false,savedTime:Date.now()};if(session.opts.algebra){state.algebraRun=saved}else if(session.opts.ink){state.inkRuns??={};state.inkRuns[session.opts.ink]=saved}else if(session.opts.book){state.bkRuns??={};state.bkRuns[session.opts.book+session.opts.kind]=saved}else if(Number.isInteger(session.opts?.stop)){state.islandStops??={};state.islandStops[routeKey(session.sub,session.opts.stop)]=saved}else if(session.opts?.direct){if(!state.directResume||typeof state.directResume!=='object')state.directResume={};state.directResume[session.sub]=saved;state.resume=null}else state.resume=saved;persist()}}
+function saveResume(defer=false){if(session&&!session.finished){let saved={...session,showScratch:false,savedTime:Date.now()};if(session.opts.algebra){state.algebraRun=saved}else if(session.opts.ink){state.inkRuns??={};state.inkRuns[session.opts.ink]=saved}else if(session.opts.book){state.bkRuns??={};state.bkRuns[session.opts.book+session.opts.kind]=saved}else if(Number.isInteger(session.opts?.stop)){state.islandStops??={};state.islandStops[routeKey(session.sub,session.opts.stop)]=saved}else if(session.opts?.direct){if(!state.directResume||typeof state.directResume!=='object')state.directResume={};state.directResume[session.sub]=saved;state.resume=null}else state.resume=saved;defer?scheduleDraftSave():persist()}}
 function resume(){if(!state.resume)return;session=state.resume;screen='quiz';render();window.scrollTo(0,0)}
 function current(){return stepMap[session.queue[session.index]]}
 function questionInput(s){let draft=session.draft||{};if(s.mode==='choice'){let opts=session.orders?.[s.id]||s.opts||[];return '<div class="options">'+opts.map((v,i)=>'<button class="opt '+(session.selected===v?'selected ':'')+(session.submitted&&equal(v,s.expected,'text')?'correct ':'')+(session.submitted&&session.selected===v&&!equal(v,s.expected,'text')?'wrong':'')+'" data-action="choose" data-opt="'+esc(v)+'" '+(session.submitted?'disabled':'')+' aria-pressed="'+(session.selected===v?'true':'false')+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(v)+'</span></button>').join('')+'</div>'}
@@ -2441,7 +2459,7 @@ if(q.sub==='math'&&(last||(!s.explain&&r.status!=='correct'))&&q.explain&&q.expl
 if(q.ink)info+=Pens.advice(q,r);if(r.fields)info+='<p>'+r.fields.map(f=>esc(f.label)+'：'+(f.correct?'✓':'×')).join('　')+'</p>';
 if(r.status==='wrong'||r.status==='skipped')info+='<label class="tiny" for="reason">错因（可选）</label><select id="reason" data-reason="'+esc(s.id)+'" style="width:100%;padding:8px;border-radius:8px"><option value="">选择错因</option>'+((q.algebra?['加乘混淆','隐藏系数1','同类项判断','小数计算','运算顺序','分配律','审题','粗心']:q.sub==='math'?['审题','数量关系','图形理解','计算','单位','粗心']:['单词','词组','语法','阅读理解','拼写','粗心']).map(x=>'<option '+(state.errors[s.id]?.reason===x?'selected':'')+'>'+x+'</option>').join(''))+'</select>';
 return '<div class="feedback '+cls+'"><div class="reward-answer-head">'+trinket(cls==='correct'?4:5,'cheer')+'<strong>'+label+'</strong>'+rewardFeedback(r)+'</div>'+info+'</div>'}
-function startClock(){let end=session.endAt||Date.now()+15000;session.endAt=end;function tick(){let el=$('#clock');if(!el){stopTimer();return}let left=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=left?'⏳ '+left+'s':'⏳ 加油！不限时';el.classList.toggle('low',left<6);if(left===0)stopTimer()}tick();ticker=setInterval(tick,250)}
+function startClock(){let end=session.endAt||Date.now()+15000;session.endAt=end;function tick(){let el=$('#clock');if(!el){stopTimer();return}let left=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=left?'⏳ '+left+'s':'⏳ 加油！不限时';el.classList.toggle('low',left<6);if(left===0)stopTimer()}tick();ticker=setInterval(tick,1000)}
 function setupCanvas(){let c=$('#draw');if(!c)return;let ctx=c.getContext('2d'),drawing=false;ctx.lineWidth=3;ctx.strokeStyle='#4d458d';ctx.lineCap='round';let pos=ev=>{let r=c.getBoundingClientRect();return [(ev.clientX-r.left)*c.width/r.width,(ev.clientY-r.top)*c.height/r.height]};c.addEventListener('pointerdown',ev=>{drawing=true;c.setPointerCapture(ev.pointerId);ctx.beginPath();ctx.moveTo(...pos(ev));ev.preventDefault()});c.addEventListener('pointermove',ev=>{if(drawing){ctx.lineTo(...pos(ev));ctx.stroke()}});c.addEventListener('pointerup',()=>{drawing=false;session.sketch=c.toDataURL('image/png');saveResume()});c.addEventListener('pointercancel',()=>drawing=false);if(session.sketch){let i=new Image;i.onload=()=>ctx.drawImage(i,0,0);i.src=session.sketch}}
 function norm(x){return String(x??'').normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[.!?。！？]+$/g,'').trim()}
 function mathnorm(x){return String(x??'').normalize('NFKC').replace(/²/g,'^2').replace(/−|–|—/g,'-').replace(/×|·/g,'*').replace(/÷/g,'/').replace(/\s+/g,'').toLowerCase()}
@@ -2517,9 +2535,9 @@ function csvCell(v){let a=String(v??'');if(/^[=+\-@]/.test(a))a="'"+a;return '"'
 function exportCSV(onlyErrors){let rows=[['科目','题号','题目背景','题目','学生作答','正确答案','错因','解析','状态','时间']];let es=onlyErrors?errorEntries().filter(([id,r])=>filter==='all'||filter==='resolved'&&!r.active||stepMap[id].q.sub===filter):Object.entries(state.log);es.forEach(([id,r])=>{if(!stepMap[id])return;let{q,s}=stepMap[id],l=state.log[id];rows.push([q.sub==='math'?'数学':'英语',id,q.context,s.prompt,onlyErrors?r.lastAnswer:r.answer,s.answer,state.errors[id]?.reason||'',s.explain||q.explain,onlyErrors?(r.active?'待订正':'已订正'):({correct:'正确',wrong:'错误',pending:'待复核',skipped:'未作答'}[l?.status]||''),r.at])});download('梦梦_'+(onlyErrors?'错题本':'答题报告')+'.csv','\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('已生成导出文件')}
 function showDialog(html){$('#overlay').innerHTML='<div class="dialog"><div>'+html+'</div></div>'}
 function closeDialog(){$('#overlay').innerHTML=''}
-function setMatch(){DeckVoice.reset();let words=shuffle(BANK.filter(q=>q.sub==='english'&&q.cat===0)).slice(0,5);match={words,tiles:shuffle(words.flatMap(q=>[{id:q.id,lang:'cn',label:q.steps[0].prompt.split('：')[1]},{id:q.id,lang:'en',label:q.answer}])),picked:null,gone:[],mistakes:new Set()};screen='match';render();window.scrollTo(0,0)}
-function renderMatch(){if(!match){go('english');return}let done=match.gone.length/2;A.innerHTML='<div class="quiz-head"><button class="back" data-action="match-back">‹ 返回</button>'+bar(done*20)+'<strong>'+done+' / 5</strong></div><div class="panel"><h2 class="art-heading"><span class="island-art art-title" data-art="13" aria-hidden="true"></span>单词消消乐</h2><p class="muted">点一个中文，再点对应的英文。点卡片听英语。</p>'+DeckVoice.toolbar()+'<div class="matchboard">'+match.tiles.map((t,i)=>'<button class="tile '+(t.lang==='en'?'en ':'')+(match.picked===i?'selected ':'')+(match.gone.includes(i)?'gone':'')+'" '+(match.gone.includes(i)?'disabled':'')+' data-action="tile" data-i="'+i+'">'+esc(t.label)+'</button>').join('')+'</div>'+(done===5?'<div class="feedback correct"><strong>全部消除！</strong><p>错配的单词可以在错题本通过选择题重新练习。</p></div><div class="quiz-actions"><button class="secondary" data-action="match-back">返回</button><button class="primary" data-action="match-start">再来一轮</button></div>':'')+'</div>'}
-function tile(i){if(!match||match.gone.includes(i))return;let chosen=match.tiles[i];if(!chosen)return;let word=match.tiles.find(t=>t.id===chosen.id&&t.lang==='en')?.label,first=match.picked;if(first===null||first===i){DeckVoice.tap(word,chosen.lang==='en');match.picked=first===i?null:i;renderMatch();return}let a=match.tiles[first],b=match.tiles[i];if(a.lang===b.lang){DeckVoice.tap(word,chosen.lang==='en');match.picked=i;renderMatch();return}if(a.id===b.id){match.gone.push(first,i);toast('配对成功！');if(match.gone.length===10&&match.mistakes.size===0){if(award('match5','词汇配对高手',1))persist()}}else{let cn=a.lang==='cn'?a:b,en=a.lang==='en'?a:b;match.mistakes.add(cn.id);let q=byId[cn.id],s=q?.steps?.[0];if(s&&!state.errors[s.id]?.active)logAttempt(q,s,'wrong',en.label,{from:'单词配对'});toast('再试一次，注意词义！')}match.picked=null;renderMatch();DeckVoice.result(a.id===b.id?'correct':'wrong',word,chosen.lang==='en')}
+function setMatch(){DeckVoice.reset();let words=shuffle(BANK.filter(q=>q.sub==='english'&&q.cat===0)).sort((a,b)=>Number(!!state.practiceRewards?.['match:'+a.id]?.rewarded)-Number(!!state.practiceRewards?.['match:'+b.id]?.rewarded)).slice(0,5);match={words,tiles:shuffle(words.flatMap(q=>[{id:q.id,lang:'cn',label:q.steps[0].prompt.split('：')[1]},{id:q.id,lang:'en',label:q.answer}])),picked:null,gone:[],mistakes:new Set()};screen='match';render();window.scrollTo(0,0)}
+function renderMatch(){if(!match){go('english');return}let done=match.gone.length/2;A.innerHTML='<div class="quiz-head"><button class="back" data-action="match-back">‹ 返回</button>'+bar(done*20)+'<strong>'+done+' / 5</strong></div><div class="panel"><h2 class="art-heading"><span class="island-art art-title" data-art="13" aria-hidden="true"></span>单词消消乐</h2><p class="muted">点一个中文，再点对应的英文。点卡片听英语。</p>'+DeckVoice.toolbar()+'<div class="matchboard">'+match.tiles.map((t,i)=>'<button class="tile '+(t.lang==='en'?'en ':'')+(match.picked===i?'selected ':'')+(match.gone.includes(i)?'gone':'')+'" '+(match.gone.includes(i)?'disabled':'')+' data-action="tile" data-i="'+i+'">'+esc(t.label)+'</button>').join('')+'</div>'+(done===5?'<div class="feedback correct"><strong>全部消除！</strong><p>配对单独计分；首次答对 +2，错配后首次订正 +1，已领奖的配对不重复加分。</p></div><div class="quiz-actions"><button class="secondary" data-action="match-back">返回</button><button class="primary" data-action="match-start">再来一轮</button></div>':'')+'</div>'}
+function tile(i){if(!match||match.gone.includes(i))return;let chosen=match.tiles[i];if(!chosen)return;let word=match.tiles.find(t=>t.id===chosen.id&&t.lang==='en')?.label,first=match.picked;if(first===null||first===i){DeckVoice.tap(word,chosen.lang==='en');match.picked=first===i?null:i;renderMatch();return}let a=match.tiles[first],b=match.tiles[i];if(a.lang===b.lang){DeckVoice.tap(word,chosen.lang==='en');match.picked=i;renderMatch();return}if(a.id===b.id){match.gone.push(first,i);const delta=extraPracticeReward('match:'+a.id,'单词消消乐 · '+a.id,true);if(match.gone.length===10&&match.mistakes.size===0)award('match5','词汇配对高手',1);persist();toast('配对成功！'+rewardDeltaText(delta,true))}else{let cn=a.lang==='cn'?a:b,en=a.lang==='en'?a:b;match.mistakes.add(cn.id);const delta=extraPracticeReward('match:'+cn.id,'单词消消乐 · '+cn.id,false);persist();toast('再试一次，注意词义！'+rewardDeltaText(delta,false))}match.picked=null;renderMatch();DeckVoice.result(a.id===b.id?'correct':'wrong',word,chosen.lang==='en')}
 function filteredRetry(onlyId){
  const arr=onlyId?[onlyId]:activeErrors().filter(([id])=>filter==='math'||filter==='english'?stepMap[id].q.sub===filter:true).map(x=>x[0]);
  if(!arr.length){toast('暂无待回练题');return}
@@ -2530,7 +2548,7 @@ function filteredRetry(onlyId){
 }
 function startDay(sub){let ids=getDay(day,sub);let wrong=activeErrors().filter(([id])=>stepMap[id].q.sub===sub).sort((a,b)=>sub==='english'?Number(stepMap[b[0]].q.cat===2)-Number(stepMap[a[0]].q.cat===2):0).slice(0,2).map(([id])=>stepMap[id].q.id);let unfinished=ids.filter(id=>progress([id])<100);start(unfinished.length?[...unfinished,...wrong]:ids,'12月'+(21+day)+'日 '+(sub==='math'?'数学':'英语'),{daily:day,sub})}
 function setLevel(sub,c){let pool=BANK.filter(q=>q.sub===sub&&q.cat===c),p=pool.filter(q=>q.paper),other=pool.filter(q=>!q.paper),un=p.filter(q=>mastery([q.id])<100);let chosen=un.length?freshPick(un,8):other.some(q=>mastery([q.id])<100)?freshPick(other,8):freshPick(p.length?p:other,8);start(chosen.map(q=>q.id),(sub==='math'?M:E)[c],{sub,level:c,timed:sub==='english'&&c===2})}
-document.addEventListener('input',ev=>{if(screen!=='quiz'||!session)return;let el=ev.target;if(el.dataset.field!==undefined&&!session.submitted){session.draft[el.dataset.field]=el.value;saveResume()}if(el.id==='working'){session.working=el.value;saveResume()}})
+document.addEventListener('input',ev=>{if(screen!=='quiz'||!session)return;let el=ev.target;if(el.dataset.field!==undefined&&!session.submitted){session.draft[el.dataset.field]=el.value;saveResume(true)}if(el.id==='working'){session.working=el.value;saveResume(true)}})
 document.addEventListener('change',ev=>{if(ev.target.dataset.reason){let r=state.errors[ev.target.dataset.reason];if(r){r.reason=ev.target.value;persist()}}})
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&screen==='quiz'&&ev.target.tagName==='INPUT'){ev.preventDefault();if(!session.submitted)submit();else next()}})
 document.addEventListener('click',ev=>{let el=ev.target.closest('[data-action]');if(!el||el.disabled)return;let ac=el.dataset.action;if(ac==='reward-reload'){location.reload();return}if(!rewardCheck())return;if(ac.startsWith('alg-'))return Algebra.action(ac.slice(4),el);if(['book','book-run','listen','bk-match','bk-mask','bk-paper'].includes(ac))return bkAction(ac,el);switch(ac){
@@ -2563,7 +2581,7 @@ case'day':day=+el.dataset.i;home();break;case'sign':sign();break;
 case'start-day':startDay(el.dataset.sub);break;case'term':startTerm(el.dataset.sub);break;case'unit':startUnit(el.dataset.sub,el.dataset.unit);break;case'level':setLevel(el.dataset.sub,+el.dataset.i);break;
 case'all':{let pool=BANK.filter(q=>q.sub===el.dataset.sub),p=pool.filter(q=>q.paper),u=p.filter(q=>mastery([q.id])<100);start(freshPick(u.length?u:p,8).map(q=>q.id),'试卷精选随机练习',{sub:el.dataset.sub});break}
 case'resume':resume();break;case'exitquiz':saveResume();go('home');break;
-case'choose':if(!session.submitted){session.selected=el.dataset.opt;saveResume();A.querySelectorAll('[data-action="choose"]').forEach(b=>{let selected=b.dataset.opt===session.selected;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))})}break;
+case'choose':if(!session.submitted){session.selected=el.dataset.opt;saveResume(true);A.querySelectorAll('[data-action="choose"]').forEach(b=>{let selected=b.dataset.opt===session.selected;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))})}break;
 case'submit':submit();break;case'skip':submit(true);break;case'next':next();break;
 case'scratch':session.showScratch=!session.showScratch;quiz();break;case'clearcanvas':{let c=$('#draw');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);session.sketch=null;saveResume();break}
 case'filter':filter=el.dataset.value;render();break;
@@ -4868,7 +4886,7 @@ const Writing34=(()=>{
  }
  function header(p){return '<div class="swTitle"><div><small>'+E(p.src)+'</small><h1 lang="en">'+E(p.title)+'</h1><p>'+E(p.cn)+'</p></div><div class="swArt">'+medal(5)+'</div></div><div class="swPrompt"><b>审题</b><p>'+E(p.require)+'</p><div class="swChips">'+requirements(p).split(' · ').map(x=>'<span>'+E(x)+'</span>').join('')+'</div></div>'}
  function home(){
-  return '<div class="swBook"><div class="swTitle"><div><small>UNIT '+U+' · 写作专项</small><h1>'+(U===3?'友谊写作馆':'心愿写作馆')+'</h1><p>'+(U===3?'写清人物、异同和友谊的小事。':'写清目标、行动和坚持的方法。')+'</p></div><div class="swArt">'+medal(5)+'</div></div><div class="swCards">'+tasks(U).map((p,i)=>B('task:'+p.id,'<small>'+E(p.src)+'</small><b lang="en">'+E(p.title)+'</b><span>'+E(p.cn)+'</span><div class="swCardEnd"><span>'+E(requirements(p))+'</span><em>'+(draft(p).trim()?'继续写 ›':planCount(p)?'继续构思 ›':'开始 ›')+'</em></div>','swTask')).join('')+'</div><div class="swLower"><h3>容易丢分的表达</h3><p>每道题都有解释。首答错误会加入本专项错题，下次独立答对后移出。</p><div class="swRow">'+B('drill','句子改错 · '+writeDrills[U].length+' 题','wMain')+B('drillwrong','待订正 · '+wrongCount(U),'wSoft')+'</div><small>已掌握 '+doneCount(U)+' / '+writeDrills[U].length+' 个表达 · 独立于段位积分</small></div><button type="button" class="wB wPlain" data-w34="learnfocus'+U+'5">回到课文配套作文改错 ›</button></div>';
+  return '<div class="swBook"><div class="swTitle"><div><small>UNIT '+U+' · 写作专项</small><h1>'+(U===3?'友谊写作馆':'心愿写作馆')+'</h1><p>'+(U===3?'写清人物、异同和友谊的小事。':'写清目标、行动和坚持的方法。')+'</p></div><div class="swArt">'+medal(5)+'</div></div><div class="swCards">'+tasks(U).map((p,i)=>B('task:'+p.id,'<small>'+E(p.src)+'</small><b lang="en">'+E(p.title)+'</b><span>'+E(p.cn)+'</span><div class="swCardEnd"><span>'+E(requirements(p))+'</span><em>'+(draft(p).trim()?'继续写 ›':planCount(p)?'继续构思 ›':'开始 ›')+'</em></div>','swTask')).join('')+'</div><div class="swLower"><h3>容易丢分的表达</h3><p>每道题都有解释。首答错误会加入本专项错题，下次独立答对后移出。</p><div class="swRow">'+B('drill','句子改错 · '+writeDrills[U].length+' 题','wMain')+B('drillwrong','待订正 · '+wrongCount(U),'wSoft')+'</div><small>已掌握 '+doneCount(U)+' / '+writeDrills[U].length+' 个表达 · 星星独立计分 · 不影响学科段位</small></div><button type="button" class="wB wPlain" data-w34="learnfocus'+U+'5">回到课文配套作文改错 ›</button></div>';
  }
  function planner(p){
   return '<div class="swBook">'+header(p)+'<div class="swNotice">先用中文或英文记关键词。可以打开例句找灵感，再写自己的内容。</div><div class="swPlan">'+p.parts.map((v,i)=>'<section class="swNode"><div class="swNodeTitle"><span>'+String(i+1).padStart(2,'0')+'</span><div><b>'+E(v[1])+'</b><small lang="en">'+E(v[0])+'</small></div></div><label class="swHelp" for="sw-note-'+i+'">'+E(v[2])+'</label><input id="sw-note-'+i+'" data-sw-note="'+i+'" type="text" maxlength="320" placeholder="记下自己的想法…" value="'+E(notes(p)[i]||'')+'"><details class="swDetails"><summary>句型、词组与例句</summary><div class="swPattern" lang="en">'+E(v[3])+'</div><div class="swPhrases">'+E(v[4])+'</div><div class="swSamples">'+v.slice(5).map(s=>'<p lang="en">'+E(s)+'</p>').join('')+'</div></details></section>').join('')+'</div><div class="swActions"><span id="swPlanSaved" role="status">'+planCount(p)+' / '+p.parts.length+' 项有想法</span>'+B('draft','进入整篇写作 ›','wMain')+'</div></div>';
@@ -4916,7 +4934,7 @@ const Writing34=(()=>{
   const r=drill,l=r.ids.length;
   if(r.i>=l)return '<div class="swBook swDrillEnd"><div class="swArt">'+medal(4)+'</div><h2>练习完成</h2><p>本轮答对 '+r.answers.filter(Boolean).length+' / '+l+' 题</p><p>待订正 '+wrongCount(U)+' 题</p><div class="swRow">'+B('drillwrong','再练错题','wMain')+B('home','回到作文','wSoft')+'</div></div>';
   const id=r.ids[r.i],q=writeDrills[U][id],checked=r.chosen!==null;
-  return '<div class="swBook"><div class="swTitle"><div><small>'+(wrongOnly?'错题复练':'句子改错')+' · '+(r.i+1)+' / '+l+'</small><h2>'+E(q[0])+'</h2></div></div><div class="swPrompt"><p lang="en">'+E(q[1])+'</p></div><div class="swChoices">'+r.order.map((v,i)=>B('choose:'+i,E(v),'swChoice '+(checked&&v===q[2]?'correct':checked&&v===r.chosen?'wrong':''),checked?'disabled':'')).join('')+'</div>'+(checked?'<div class="swExplain '+(r.chosen===q[2]?'correct':'wrong')+'"><b>'+(r.chosen===q[2]?'答对了！':'再记一下正确表达')+'</b><p lang="en">'+E(q[2])+'</p><p>'+E(q[5])+'</p></div>'+B('advance','下一题 ›','wMain'):'')+'</div>';
+  return '<div class="swBook"><div class="swTitle"><div><small>'+(wrongOnly?'错题复练':'句子改错')+' · '+(r.i+1)+' / '+l+'</small><h2>'+E(q[0])+'</h2></div></div><div class="swPrompt"><p lang="en">'+E(q[1])+'</p></div><div class="swChoices">'+r.order.map((v,i)=>B('choose:'+i,E(v),'swChoice '+(checked&&v===q[2]?'correct':checked&&v===r.chosen?'wrong':''),checked?'disabled':'')).join('')+'</div>'+(checked?'<div class="swExplain '+(r.chosen===q[2]?'correct':'wrong')+'"><b>'+(r.chosen===q[2]?'答对了！':'再记一下正确表达')+' · '+rewardDeltaText(r.delta||0,r.chosen===q[2])+'</b><p lang="en">'+E(q[2])+'</p><p>'+E(q[5])+'</p></div>'+B('advance','下一题 ›','wMain'):'')+'</div>';
  }
  function show(){const top=intro('map','本周英语')+'<div class="swNav">'+B('home','‹ 作文题库','wPlain')+[3,4].map(u=>B('unit:'+u,'Unit '+u,u===U?'wMain':'wSoft')).join('')+'</div>';
   return top+(mode==='home'||!task&&mode!=='drill'?home():mode==='plan'?planner(task):mode==='draft'?draftPage(task,false):mode==='exam'?draftPage(task,true):mode==='review'?review(task):drillPage())
@@ -4958,7 +4976,7 @@ const Writing34=(()=>{
   else if(name==='choose'&&drill?.chosen===null){
    let id=drill.ids[drill.i],q=writeDrills[U][id],v=drill.order[Number(arg)];if(!v)return;
    drill.chosen=v;let ok=v===q[2];drill.answers.push(ok);
-   let x=editStore();x.drills??={};x.drills[U]??={};x.drills[U][id]={ok,wrong:!ok};persist();draw(false);return;
+   let x=editStore();x.drills??={};x.drills[U]??={};drill.delta=extraPracticeReward('writing-drill:'+U+':'+id,'Unit '+U+' 作文改错 · '+id,ok,!!x.drills[U][id]?.wrong);x.drills[U][id]={ok,wrong:!ok};persist();draw(false);DeckVoice.result(ok?'correct':'wrong');return;
   }
   else if(name==='advance'&&drill?.chosen!==null){drill.i++;if(drill.i<drill.ids.length)nextOpts()}
   else return;
@@ -4992,7 +5010,7 @@ function pairs(){
  const tile=(id,col)=>{let gone=r.solved.includes(id),sel=r.picked===id&&col==='L',miss=mark?.id===id&&col==='L';
  return button('tile'+col+id,gone?'✓':esc(col==='L'?bank[id].cn:bank[id].a),'wTile '+(sel?'wSel ':miss?'wMiss ':'')+(gone?'wGone':''),(gone||mark?'disabled ':'')+'aria-pressed="'+sel+'"')};
  return intro('map','本周英语')+'<div class="wBox wPairs"><div class="wTrail"><h2>'+esc(r.label)+'</h2><b>'+(r.pos+r.solved.length)+' / '+r.queue.length+'</b></div><p>先点左边中文，再选右边英文。也可以先点英文，只听发音。</p>'+DeckVoice.toolbar()+'<div class="wBoard">'+r.left.map((id,i)=>tile(id,'L')+tile(r.right[i],'R')).join('')+'</div>'+
- (mark?'<div class="wExplain wOops" role="status"><b>你选了 '+esc(bank[mark.other].a)+'，它表示“'+esc(bank[mark.other].cn)+'”。</b><p>'+esc(bank[mark.id].why)+'</p>'+button('clear','知道了，再配一次','wMain')+'</div>':done?'<div class="wFoot">'+esc(r.last)+'</div>'+button('advance',r.pos+r.left.length<r.queue.length?'下一组 ›':'查看本轮结果','wMain wContinue'):'<div class="wFoot" role="status">'+(esc(r.last)||'配对成功后卡片会变成对勾')+'</div>')+'</div>'
+ (mark?'<div class="wExplain wOops" role="status"><b>你选了 '+esc(bank[mark.other].a)+'，它表示“'+esc(bank[mark.other].cn)+'”。 · '+rewardDeltaText(mark.earned||0,false)+'</b><p>'+esc(bank[mark.id].why)+'</p>'+button('clear','知道了，再配一次','wMain')+'</div>':done?'<div class="wFoot">'+esc(r.last)+'</div>'+button('advance',r.pos+r.left.length<r.queue.length?'下一组 ›':'查看本轮结果','wMain wContinue'):'<div class="wFoot" role="status">'+(esc(r.last)||'配对成功后卡片会变成对勾')+'</div>')+'</div>'
 }
 function attempt(id,answ){
  let it=bank[id],right=answ===it.a;
@@ -5005,8 +5023,8 @@ function matchTile(col,id){
  if(col==='L'){DeckVoice.tap(bank[id].a,false);r.picked=id;r.last='找一找，“'+bank[id].cn+'”用英语怎么说？';draw(false);return}
  if(!r.picked){DeckVoice.tap(bank[id].a,true);return}
  let a=r.picked;r.picked=null;
- if(a===id){r.solved.push(id);let score=r.miss.includes(id)?0:attempt(a,bank[id].a).earned;r.last='✓ '+bank[a].a+'　'+bank[a].cn+'　'+bank[a].demo+(score?'　+'+score+' 星星':'')+(r.miss.includes(id)?'　稍后独立复练':'')}
- else{if(!r.miss.includes(a))attempt(a,bank[id].a);r.feedback={id:a,other:id}}
+ if(a===id){r.solved.push(id);let score=attempt(a,bank[id].a).earned;r.last='✓ '+bank[a].a+'　'+bank[a].cn+'　'+bank[a].demo+'　'+rewardDeltaText(score,true)}
+ else{let result=attempt(a,bank[id].a);r.feedback={id:a,other:id,earned:result.earned}}
  save();draw(false);DeckVoice.result(a===id?'correct':'wrong',bank[id].a,true);if(r.feedback||r.solved.length===r.left.length)A.querySelector('.wExplain,.wContinue')?.scrollIntoView({block:'nearest'})
 }
 function prepare(){run.pick=null;run.feedback=null;run.order=shuffle(bank[run.queue[run.pos]].s.opts)}
@@ -5016,7 +5034,7 @@ function question(){
  return intro('map','本周英语')+'<div class="wTrail"><b>'+esc(r.label)+'</b><span>'+(r.pos+1)+' / '+r.queue.length+'</span></div><div class="wMeter"><i style="width:'+((r.pos+(f?1:0))/r.queue.length*100)+'%"></i></div><div class="'+(it.ctx?'wSplit':'')+'">'+
  textPanel(it.ctx,lessons[it.k]?.src)+
  '<div class="wBox"><small>'+title+'</small><h2>'+esc(it.p)+'</h2><div class="wAnswers">'+r.order.map((t,i)=>button('choose'+i,'<b>'+'ABC'[i]+'</b><span>'+esc(t)+'</span>',f?(it.a===t?'wGood':r.pick===i?'wMiss':''):r.pick===i?'wSel':'',(f?'disabled ':'')+'aria-pressed="'+(r.pick===i)+'"')).join('')+'</div>'+
- (f?'<div role="status" class="wExplain '+(f.right?'':'wOops')+'"><b>'+(f.right?'答对了！'+(f.earned?' +'+f.earned+' 星星':' 已复习'):'再看一看 · '+esc(it.a))+'</b><p>'+esc(it.why)+'</p></div>'+button('advance',r.pos+1===r.queue.length?'查看本轮结果':'下一题 ›','wMain wContinue'):button('check','确认答案','wMain wContinue',r.pick===null?'disabled':''))+'</div></div>'
+ (f?'<div role="status" class="wExplain '+(f.right?'':'wOops')+'"><b>'+(f.right?'答对了！':'再看一看 · '+esc(it.a))+' · '+rewardDeltaText(f.earned||0,f.right)+'</b><p>'+esc(it.why)+'</p></div>'+button('advance',r.pos+1===r.queue.length?'查看本轮结果':'下一题 ›','wMain wContinue'):button('check','确认答案','wMain wContinue',r.pick===null?'disabled':''))+'</div></div>'
 }
 function advance(){
  DeckVoice.stop();
