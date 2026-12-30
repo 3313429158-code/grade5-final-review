@@ -66,7 +66,7 @@ const app = document.getElementById("app");
 const storageKey = "star-island:english-paper-35:v1";
 const current = load();
 const letters = "ABC";
-function fresh(){return {answers:{},notes:{},index:0,phase:"home"};}
+function fresh(){return {answers:{},notes:{},index:0,phase:"home",rewardBatch:null};}
 function load(){
   try{
     const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -81,7 +81,7 @@ function load(){
       return [[q.id,{mistake:note.mistake.slice(0,240),rule:note.rule.slice(0,240),
         done:note.done===true && !!note.mistake.trim() && !!note.rule.trim()}]];
     }));
-    return {answers,notes,index:saved.index,phase};
+    const rewardBatch=phase==="report"&&typeof saved.rewardBatch?.token==="string"?saved.rewardBatch:null;return {answers,notes,index:saved.index,phase,rewardBatch};
   }catch{return fresh();}
 }
 function save(){
@@ -95,7 +95,7 @@ const count = () => Object.keys(current.answers).length;
 function groupCount(i){return questions.filter(q=>q.topic===i).length;}
 function home(){
   return `<p class="eyeline">英语综合练习</p><h1>原题重测</h1>
-    <p class="lede">35 道拍照原题，按考点重排。交卷后看详细解析，给每道错题写一条订正笔记。</p>
+    <p class="lede">35 道拍照原题，按考点重排。交卷后结算星星并查看详细解析，给每道错题写一条订正笔记。答对 +2，答错 −2。</p>
     <section class="sheet"><h2>练习顺序</h2>
     <ul class="topics">${topics.map((name,i)=>`<li>${name}<span>${groupCount(i)} 题</span></li>`).join("")}</ul>
     <button type="button" class="button" data-action="start">${count() ? "继续重做" : "开始重做"}</button></section>`;
@@ -125,9 +125,9 @@ function result(){
   const remaining = incorrect.filter(q=>!isCorrected(q));
   return `<p class="eyeline">已交卷</p><h1>重测结果</h1>
     <section class="sheet"><h2>本次正确率</h2><p class="score">${(correct/maximum*100).toFixed(1)}%</p>
-    <p>答对 ${correct} / ${maximum} 题</p>
+    <p>答对 ${correct} / ${maximum} 题</p><p id="reward-result" role="status" class="hint"></p><button data-action="reward-retry" id="reward-retry" class="button alt" hidden>重试积分同步</button>
     <ul class="topics">${topics.map((name,i)=>`<li>${name}<span>${groupCount(i)-incorrect.filter(q=>q.topic===i).length} / ${groupCount(i)}</span></li>`).join("")}</ul>
-    <button class="button alt" data-action="restart" ${remaining.length?"disabled":""}>再做一遍</button></section>
+    <button class="button alt" data-action="restart" ${remaining.length||rewardPending()?"disabled":""}>再做一遍</button></section>
     <section class="sheet"><h2>${incorrect.length?"错题订正（"+incorrect.length+" 题）":"35 题全对"}</h2>
     ${incorrect.length?`<p id="note-progress" class="note-progress" role="status">已订正 ${incorrect.length-remaining.length} / ${incorrect.length} 题</p>
     <p class="muted">先读每题的解析，再用自己的话写下错因和下次的判断方法。全部保存后，可以再做一遍。</p>
@@ -173,10 +173,29 @@ function updateCorrectionProgress(form,done){
     ? `订正完成，共 ${completed} 题`
     : `已订正 ${completed} / ${incorrect.length} 题`;
   app.querySelector('[data-action="next-note"]').hidden=allDone;
-  app.querySelector('[data-action="restart"]').disabled=!allDone;
+  app.querySelector('[data-action="restart"]').disabled=!allDone||rewardPending();
 }
+
+let rewardSyncing=false, walletFrame=null;
+function rewardPending(){return !!current.rewardBatch&&!current.rewardBatch.result?.ok}
+function showReward(){const el=document.getElementById("reward-result"),retry=document.getElementById("reward-retry");if(!el||!retry)return;let t=current.rewardBatch,r=t?.result;
+ if(!t){el.textContent="此前成绩保留，下一轮交卷后开始积分结算。";retry.hidden=true;return}
+ if(r?.ok){el.textContent="星星已结算 · 本卷净得 "+(r.delta>0?"+":"")+r.delta+" · 当前余额 "+r.points;retry.hidden=true;const restart=app.querySelector('[data-action="restart"]');if(restart)restart.disabled=wrongQuestions().some(q=>!isCorrected(q));return}
+ el.textContent=rewardSyncing?"正在同步积分，答案已保存…":"答案已保存，积分暂未同步。";retry.hidden=rewardSyncing}
+function wallet(){try{return walletFrame?.contentWindow?.MengmengGrammarWallet}catch{return null}}
+function rewardToken(){return 'grammar-'+(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))}
+function syncReward(force=false){
+ if(!rewardPending()||rewardSyncing){showReward();return}
+ if(!save()){showReward();return}
+ rewardSyncing=true;showReward();const batch=current.rewardBatch;
+ const done=()=>{try{if(current.rewardBatch!==batch)return;const w=wallet();const r=w?.submit(batch.token,current.answers);if(r?.ok){batch.result=r;save()}}catch{}finally{rewardSyncing=false;showReward()}};
+ if(wallet()&&!force){done();return}
+ if(walletFrame)walletFrame.remove();walletFrame=document.createElement("iframe");walletFrame.title="学习岛积分同步";walletFrame.hidden=true;walletFrame.setAttribute("aria-hidden","true");walletFrame.src="../?grammar-wallet=1&v=20261230"+(force?"&retry="+Date.now():"");walletFrame.onload=done;walletFrame.onerror=()=>{rewardSyncing=false;showReward()};document.body.append(walletFrame);
+ setTimeout(()=>{if(rewardSyncing&&current.rewardBatch===batch){rewardSyncing=false;showReward()}},12000)
+}
+
 function render(focus=false){
-  app.innerHTML = current.phase==="home" ? home() : current.phase==="quiz" ? quiz() : result();
+  app.innerHTML = current.phase==="home" ? home() : current.phase==="quiz" ? quiz() : result();if(current.phase==="report"){showReward();if(rewardPending())syncReward()}
   if (focus){
     (app.querySelector("legend")||app.querySelector("h1")).setAttribute("tabindex","-1");
     (app.querySelector("legend")||app.querySelector("h1")).focus({preventScroll:true});
@@ -241,7 +260,7 @@ app.addEventListener("click",event=>{
         document.getElementById("status").textContent=`还有 ${maximum-count()} 题未答，已跳到第一道未答题。`;
         break;
       }
-      current.phase="report";save();render(true);break;
+      current.phase="report";current.rewardBatch={token:rewardToken(),result:null};save();render(true);break;
     }
     case "next-note":{
       const next=wrongQuestions().find(q=>!isCorrected(q));
@@ -253,7 +272,9 @@ app.addEventListener("click",event=>{
       }
       break;
     }
-    case "restart":
+    case "reward-retry": syncReward(true);break;
+     case "restart":
+       if(rewardPending()){showReward();break;}
       if (window.confirm("重新开始会清空本次答案和订正笔记。确定再做一遍吗？")){
         Object.assign(current,fresh());
         current.phase="quiz";save();render(true);
