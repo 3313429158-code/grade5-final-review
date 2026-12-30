@@ -75,7 +75,7 @@ h1 span{font:600 14px/1.5 sans-serif;color:#98503e;display:inline-block;vertical
 <div id="meter" hidden><i id="fill"></i></div>
 <section id="panel">
 <div id="prompt"></div><div id="sentence" lang="en"></div><div id="meaning"></div>
-<div id="buttons"></div><div id="note" role="status"></div>
+<div id="buttons"></div><div style="font-size:14px;color:#725035;text-align:center;margin:6px auto" role="status"><span id="lanternPoints">整题答对 +2 星星，选错一次 −2 星星</span> <button type="button" id="syncLantern" hidden>重新同步</button></div><div id="note" role="status"></div>
 <div id="row"><button id="aux" hidden></button><button class="action" id="next"></button></div>
 </section>
 <div id="trophy"></div><div id="tips"></div>
@@ -657,7 +657,41 @@ function run(z,review=false,all=false){
  at=again=0;question()
 }
 const why={can:'有本领或获准做',will:'将要做或作出承诺',should:'建议这样做',must:'必须做',may:'可能发生或获得许可',might:'也许会发生',could:'过去有能力，或是客气地请求',would:'礼貌请求或表达意愿',shall:'和 we 搭配时常用来提议',did:'询问过去的事情',need:'询问是否有必要','won’t':'不会去做或不愿做','mustn’t':'禁止做','needn’t':'不必做','shouldn’t':'劝对方不要做','can’t':'做不到或不允许做'}
+const lanternCheck=(()=>{
+ const box='mengmeng-lantern-outbox-v1',line=$('lanternPoints'),retry=$('syncLantern');
+ let out=[],frame=null,seq=0,ready=false;
+ try{const a=JSON.parse(localStorage.getItem(box)||'[]');if(Array.isArray(a))out=a.filter(v=>v&&typeof v.token==='string'&&Number.isInteger(v.index)&&v.index>=0&&v.index<32&&typeof v.ok==='boolean')}catch{}
+ function saveOut(){try{localStorage.setItem(box,JSON.stringify(out))}catch{}}
+ function pending(){line.textContent=out.length?'还有 '+out.length+' 次答题待同步':'整题答对 +2 星星，选错一次 −2 星星';retry.hidden=false}
+ function sync(){
+  try{
+   const wallet=frame?.contentWindow?.MengmengLanternWallet;
+   if(!wallet){if(ready||out.length)pending();return}
+   let balance=wallet.balance(),total=0,count=0;
+   if(!balance.ok)return pending();
+   while(out.length){
+    const item=out[0],res=wallet.record(item.token,item.index,item.ok);
+    if(!res.ok)return pending();
+    if(!res.duplicate){count++;total+=res.delta}
+    balance=res;out.shift();saveOut()
+   }
+   retry.hidden=true;
+   line.textContent=(count?(count>1?'已同步 '+count+' 次 · ':'')+(total>0?'+':'')+total+' 星星': '整题答对 +2，选错一次 −2')+' · 共有 '+balance.points+' 星星'
+  }catch{pending()}
+ }
+ function connect(){
+  ready=false;frame?.remove();const f=document.createElement('iframe');frame=f;f.hidden=true;f.title='学习岛星星同步';f.src='../?lantern-wallet=1&v=20261230b';
+  f.onload=()=>{if(frame===f){ready=true;sync()}};f.onerror=pending;document.body.append(f);
+  setTimeout(()=>{if(frame===f&&!ready)pending()},10000)
+ }
+ retry.onclick=()=>{if(ready&&frame?.contentWindow?.MengmengLanternWallet)sync();else connect()};
+ window.addEventListener('pageshow',sync);
+ connect();
+ return (index,ok)=>{out.push({token:'lantern-'+Date.now().toString(36)+'-'+(++seq)+'-'+Math.random().toString(36).slice(2),index,ok});saveOut();sync()}
+})();
 function fail(b,feedback){
+ if(b.disabled||part===2)return;
+ lanternCheck(queue[at],false);
  b.disabled=true;b.className='miss';miss=true;wrong.add(queue[at]);save()
  $('retry').textContent='错题 '+wrong.size
  $('note').textContent=feedback+' 再试一次。'
@@ -706,7 +740,7 @@ function question(){
 function success(m,tip){
  if(part===2)return;part=2
  const id=queue[at];if(miss)again++;else wrong.delete(id)
- lit.add(id);save();status();$('buttons').replaceChildren();$('fill').style.width=(at+1)/queue.length*100+'%'
+ lit.add(id);save();status();lanternCheck(id,true);$('buttons').replaceChildren();$('fill').style.width=(at+1)/queue.length*100+'%'
  $('label').textContent=miss?'改对了 · 已收进错题':'答对了 · 花灯亮啦'
  $('note').textContent=tip;$('sentence').classList.remove('enter');void $('sentence').offsetWidth;$('sentence').classList.add('enter')
  link('next',at+1===queue.length?'看花灯':'下一题 ›',()=>{at++;if(at===queue.length)finish();else question()})
